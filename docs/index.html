@@ -112,6 +112,12 @@ tr:last-child td { border-bottom: 0; }
 td:last-child { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
 .table-scroll { overflow-x: auto; }
 
+.dims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.dims a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--ink); }
+.dims img { aspect-ratio: 4 / 3; object-fit: contain; background: #f5f5f3; width: 100%; }
+.dims span { display: block; padding: 10px 14px; font-size: 14px; border-top: 1px solid var(--line); }
+.dims a:hover { border-color: var(--accent); }
+td.num { font-family: var(--mono); font-size: 14px; color: var(--ink); }
 .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
 .card h3 { margin: 0 0 8px; font-size: 17px; }
@@ -122,9 +128,39 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
 
 @media (max-width: 860px) {
   .variants, .grid2, .cols { grid-template-columns: 1fr; }
+  .dims { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* gallery */
+.shot-link { display: block; cursor: zoom-in; }
+.lb { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; max-width: none; max-height: none;
+  background: #0e0e10; color: #ececec; overflow: hidden; }
+.lb::backdrop { background: rgba(0, 0, 0, 0.6); }
+.lb[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); }
+.lb-top, .lb-thumbs { min-width: 0; }
+.lb-top { display: flex; align-items: center; gap: 14px; padding: 12px 16px; }
+.lb-count { font-family: var(--mono); font-size: 13px; color: #a2a2a8; min-width: 56px; }
+.lb-cap { flex: 1; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-top a, .lb-top button { color: #ececec; background: transparent; border: 1px solid #3a3a40; border-radius: 8px;
+  padding: 7px 12px; font: inherit; font-size: 14px; text-decoration: none; cursor: pointer; }
+.lb-top a:hover, .lb-top button:hover { border-color: #ececec; }
+.lb-stage { position: relative; overflow: auto; display: grid; place-items: center; min-height: 0; }
+.lb-stage img { max-width: calc(100vw - 32px); max-height: calc(100vh - 150px); object-fit: contain; cursor: zoom-in; }
+.lb-stage.zoom { place-items: start; }
+.lb-stage.zoom img { max-width: none; max-height: none; cursor: zoom-out; }
+.lb-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 48px; height: 64px; border-radius: 10px;
+  border: 1px solid #3a3a40; background: rgba(20, 20, 24, 0.7); color: #ececec; font-size: 26px; cursor: pointer; }
+.lb-nav:hover { border-color: #ececec; }
+.lb-prev { left: 12px; } .lb-next { right: 12px; }
+.lb-thumbs { display: flex; gap: 6px; padding: 10px 16px 14px; overflow-x: auto; justify-content: center; }
+.lb-thumbs button { flex: 0 0 auto; width: 64px; height: 48px; padding: 0; border: 2px solid transparent; border-radius: 6px;
+  background: #222 center / cover no-repeat; cursor: pointer; opacity: 0.6; }
+.lb-thumbs button[aria-current="true"] { border-color: var(--accent); opacity: 1; }
+.lb-thumbs button:hover { opacity: 1; }
+.lb :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 600px) { .lb-nav { width: 40px; height: 52px; } .lb-top a { display: none; } }
 </style>
 </head>
 <body>
@@ -134,6 +170,7 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
     <nav class="nav" aria-label="Sections">
       <a href="#designs">Designs</a>
       <a href="#faceplates">Faceplates</a>
+      <a href="#sizes">Sizes</a>
       <a href="#assembly">Assembly</a>
       <a href="#downloads">Downloads</a>
       <a href="#parts">Parts</a>
@@ -155,7 +192,7 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
       <a class="btn btn-ghost" href="#designs">Choose a design</a>
       <a class="btn btn-ghost" href="https://github.com/crxssrazr93/omi-devkit2-designs">Source on GitHub</a>
     </div>
-    <figure><img src="img/hero.jpg" alt="The six variants closed: triangle with arc reactor and Tron Ares faces, circle with arc reactor and Tron Legacy faces, rectangle with the spider web face in two lengths" width="1920" height="960"></figure>
+    <figure><a href="#designs" data-open-group="hero"><img src="img/hero.jpg" alt="The six variants closed: triangle with arc reactor and Tron Ares faces, circle with arc reactor and Tron Legacy faces, rectangle with the spider web face in two lengths" width="1920" height="960"></a></figure>
   </div>
 
   <div id="designs">
@@ -171,7 +208,8 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
     <div class="variants">
       <article class="variant" data-variant>
         <div class="shot">
-          <img src="img/triangle_closed.jpg" data-white="img/triangle_closed.jpg" data-black="img/triangle_closed_inv.jpg" alt="Triangle v2 plus, Arc reactor face, closed" loading="lazy">
+          <a class="shot-link" href="img/triangle_closed.jpg" data-gallery="triangle" data-caption="Triangle v2 plus, Arc reactor face: white case, black inlay"><img src="img/triangle_closed.jpg" alt="Triangle v2 plus, Arc reactor face, closed" loading="lazy"></a>
+          <a hidden href="img/triangle_closed_inv.jpg" data-gallery="triangle" data-caption="Triangle v2 plus, Arc reactor face: black case, white inlay"></a>
           <div class="swatches" role="group" aria-label="Colours">
             <button class="sw sw-white is-on" data-c="white" aria-pressed="true" title="White case, black inlay"></button>
             <button class="sw sw-black" data-c="black" aria-pressed="false" title="Black case, white inlay"></button>
@@ -181,10 +219,12 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
           <h3>Arc reactor face</h3>
           <p class="size">46.9 x 48.5 x 13.4 mm <span>with the lanyard tab</span></p>
           <div class="thumbs">
-            <a href="img/triangle_top.jpg" target="_blank" rel="noopener"><img src="img/triangle_top.jpg" alt="Top view" loading="lazy"><span>Top</span></a>
-            <a href="img/triangle_open.jpg" target="_blank" rel="noopener"><img src="img/triangle_open.jpg" alt="Open, parts inside" loading="lazy"><span>Inside</span></a>
-            <a href="img/triangle_exploded.jpg" target="_blank" rel="noopener"><img src="img/triangle_exploded.jpg" alt="Exploded" loading="lazy"><span>Exploded</span></a>
-            <a href="img/triangle_dims.jpg" target="_blank" rel="noopener"><img src="img/triangle_dims.jpg" alt="Dimensions with mm rulers" loading="lazy"><span>Sizes</span></a>
+            <a href="img/triangle_top.jpg" data-gallery="triangle" data-caption="Triangle v2 plus, Arc reactor face: straight down"><img src="img/triangle_top.jpg" alt="Top view" loading="lazy"><span>Top</span></a>
+            <a hidden href="img/triangle_top_inv.jpg" data-gallery="triangle" data-caption="Triangle v2 plus, Arc reactor face: straight down, inverted colours"></a>
+            <a href="img/triangle_open.jpg" data-gallery="triangle" data-caption="Triangle v2 plus, Arc reactor face: lid off, parts inside"><img src="img/triangle_open.jpg" alt="Open, parts inside" loading="lazy"><span>Inside</span></a>
+            <a href="img/triangle_exploded.jpg" data-gallery="triangle" data-caption="Triangle v2 plus, Arc reactor face: exploded, bottom to top"><img src="img/triangle_exploded.jpg" alt="Exploded" loading="lazy"><span>Exploded</span></a>
+            <a hidden href="img/triangle_line.jpg" data-gallery="triangle" data-caption="Triangle v2 plus, Arc reactor face: exploded in a line, lid on the left"></a>
+            <a href="img/triangle_dims.jpg" data-gallery="triangle" data-caption="Triangle v2 plus, Arc reactor face: sizes in mm (click the image to zoom)"><img src="img/triangle_dims.jpg" alt="Dimensions with mm rulers" loading="lazy"><span>Sizes</span></a>
           </div>
           <div class="actions">
             <a class="btn" href="https://github.com/crxssrazr93/omi-devkit2-designs/releases/latest/download/triangle-arc-reactor.zip">Download this variant <small>7.3 MB</small></a>
@@ -194,7 +234,8 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
       </article>
       <article class="variant" data-variant>
         <div class="shot">
-          <img src="img/triangle_tron_closed.jpg" data-white="img/triangle_tron_closed.jpg" data-black="img/triangle_tron_closed_inv.jpg" alt="Triangle v2 plus, Tron Ares face, closed" loading="lazy">
+          <a class="shot-link" href="img/triangle_tron_closed.jpg" data-gallery="triangle_tron" data-caption="Triangle v2 plus, Tron Ares face: white case, black inlay"><img src="img/triangle_tron_closed.jpg" alt="Triangle v2 plus, Tron Ares face, closed" loading="lazy"></a>
+          <a hidden href="img/triangle_tron_closed_inv.jpg" data-gallery="triangle_tron" data-caption="Triangle v2 plus, Tron Ares face: black case, white inlay"></a>
           <div class="swatches" role="group" aria-label="Colours">
             <button class="sw sw-white is-on" data-c="white" aria-pressed="true" title="White case, black inlay"></button>
             <button class="sw sw-black" data-c="black" aria-pressed="false" title="Black case, white inlay"></button>
@@ -204,10 +245,12 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
           <h3>Tron Ares face</h3>
           <p class="size">46.9 x 48.5 x 13.4 mm <span>with the lanyard tab</span></p>
           <div class="thumbs">
-            <a href="img/triangle_tron_top.jpg" target="_blank" rel="noopener"><img src="img/triangle_tron_top.jpg" alt="Top view" loading="lazy"><span>Top</span></a>
-            <a href="img/triangle_tron_open.jpg" target="_blank" rel="noopener"><img src="img/triangle_tron_open.jpg" alt="Open, parts inside" loading="lazy"><span>Inside</span></a>
-            <a href="img/triangle_tron_exploded.jpg" target="_blank" rel="noopener"><img src="img/triangle_tron_exploded.jpg" alt="Exploded" loading="lazy"><span>Exploded</span></a>
-            <a href="img/triangle_tron_dims.jpg" target="_blank" rel="noopener"><img src="img/triangle_tron_dims.jpg" alt="Dimensions with mm rulers" loading="lazy"><span>Sizes</span></a>
+            <a href="img/triangle_tron_top.jpg" data-gallery="triangle_tron" data-caption="Triangle v2 plus, Tron Ares face: straight down"><img src="img/triangle_tron_top.jpg" alt="Top view" loading="lazy"><span>Top</span></a>
+            <a hidden href="img/triangle_tron_top_inv.jpg" data-gallery="triangle_tron" data-caption="Triangle v2 plus, Tron Ares face: straight down, inverted colours"></a>
+            <a href="img/triangle_tron_open.jpg" data-gallery="triangle_tron" data-caption="Triangle v2 plus, Tron Ares face: lid off, parts inside"><img src="img/triangle_tron_open.jpg" alt="Open, parts inside" loading="lazy"><span>Inside</span></a>
+            <a href="img/triangle_tron_exploded.jpg" data-gallery="triangle_tron" data-caption="Triangle v2 plus, Tron Ares face: exploded, bottom to top"><img src="img/triangle_tron_exploded.jpg" alt="Exploded" loading="lazy"><span>Exploded</span></a>
+            <a hidden href="img/triangle_tron_line.jpg" data-gallery="triangle_tron" data-caption="Triangle v2 plus, Tron Ares face: exploded in a line, lid on the left"></a>
+            <a href="img/triangle_tron_dims.jpg" data-gallery="triangle_tron" data-caption="Triangle v2 plus, Tron Ares face: sizes in mm (click the image to zoom)"><img src="img/triangle_tron_dims.jpg" alt="Dimensions with mm rulers" loading="lazy"><span>Sizes</span></a>
           </div>
           <div class="actions">
             <a class="btn" href="https://github.com/crxssrazr93/omi-devkit2-designs/releases/latest/download/triangle-tron-ares.zip">Download this variant <small>7.7 MB</small></a>
@@ -228,7 +271,8 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
     <div class="variants">
       <article class="variant" data-variant>
         <div class="shot">
-          <img src="img/circle_closed.jpg" data-white="img/circle_closed.jpg" data-black="img/circle_closed_inv.jpg" alt="Circle, Arc reactor face, closed" loading="lazy">
+          <a class="shot-link" href="img/circle_closed.jpg" data-gallery="circle" data-caption="Circle, Arc reactor face: white case, black inlay"><img src="img/circle_closed.jpg" alt="Circle, Arc reactor face, closed" loading="lazy"></a>
+          <a hidden href="img/circle_closed_inv.jpg" data-gallery="circle" data-caption="Circle, Arc reactor face: black case, white inlay"></a>
           <div class="swatches" role="group" aria-label="Colours">
             <button class="sw sw-white is-on" data-c="white" aria-pressed="true" title="White case, black inlay"></button>
             <button class="sw sw-black" data-c="black" aria-pressed="false" title="Black case, white inlay"></button>
@@ -238,10 +282,12 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
           <h3>Arc reactor face</h3>
           <p class="size">43.5 x 50.0 x 15.5 mm <span>with the lanyard tab</span></p>
           <div class="thumbs">
-            <a href="img/circle_top.jpg" target="_blank" rel="noopener"><img src="img/circle_top.jpg" alt="Top view" loading="lazy"><span>Top</span></a>
-            <a href="img/circle_open.jpg" target="_blank" rel="noopener"><img src="img/circle_open.jpg" alt="Open, parts inside" loading="lazy"><span>Inside</span></a>
-            <a href="img/circle_exploded.jpg" target="_blank" rel="noopener"><img src="img/circle_exploded.jpg" alt="Exploded" loading="lazy"><span>Exploded</span></a>
-            <a href="img/circle_dims.jpg" target="_blank" rel="noopener"><img src="img/circle_dims.jpg" alt="Dimensions with mm rulers" loading="lazy"><span>Sizes</span></a>
+            <a href="img/circle_top.jpg" data-gallery="circle" data-caption="Circle, Arc reactor face: straight down"><img src="img/circle_top.jpg" alt="Top view" loading="lazy"><span>Top</span></a>
+            <a hidden href="img/circle_top_inv.jpg" data-gallery="circle" data-caption="Circle, Arc reactor face: straight down, inverted colours"></a>
+            <a href="img/circle_open.jpg" data-gallery="circle" data-caption="Circle, Arc reactor face: lid off, parts inside"><img src="img/circle_open.jpg" alt="Open, parts inside" loading="lazy"><span>Inside</span></a>
+            <a href="img/circle_exploded.jpg" data-gallery="circle" data-caption="Circle, Arc reactor face: exploded, bottom to top"><img src="img/circle_exploded.jpg" alt="Exploded" loading="lazy"><span>Exploded</span></a>
+            <a hidden href="img/circle_line.jpg" data-gallery="circle" data-caption="Circle, Arc reactor face: exploded in a line, lid on the left"></a>
+            <a href="img/circle_dims.jpg" data-gallery="circle" data-caption="Circle, Arc reactor face: sizes in mm (click the image to zoom)"><img src="img/circle_dims.jpg" alt="Dimensions with mm rulers" loading="lazy"><span>Sizes</span></a>
           </div>
           <div class="actions">
             <a class="btn" href="https://github.com/crxssrazr93/omi-devkit2-designs/releases/latest/download/circle-arc-reactor.zip">Download this variant <small>8.9 MB</small></a>
@@ -251,7 +297,8 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
       </article>
       <article class="variant" data-variant>
         <div class="shot">
-          <img src="img/circle_tron_closed.jpg" data-white="img/circle_tron_closed.jpg" data-black="img/circle_tron_closed_inv.jpg" alt="Circle, Tron Legacy face, closed" loading="lazy">
+          <a class="shot-link" href="img/circle_tron_closed.jpg" data-gallery="circle_tron" data-caption="Circle, Tron Legacy face: white case, black inlay"><img src="img/circle_tron_closed.jpg" alt="Circle, Tron Legacy face, closed" loading="lazy"></a>
+          <a hidden href="img/circle_tron_closed_inv.jpg" data-gallery="circle_tron" data-caption="Circle, Tron Legacy face: black case, white inlay"></a>
           <div class="swatches" role="group" aria-label="Colours">
             <button class="sw sw-white is-on" data-c="white" aria-pressed="true" title="White case, black inlay"></button>
             <button class="sw sw-black" data-c="black" aria-pressed="false" title="Black case, white inlay"></button>
@@ -261,10 +308,12 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
           <h3>Tron Legacy face</h3>
           <p class="size">43.5 x 50.0 x 15.5 mm <span>with the lanyard tab</span></p>
           <div class="thumbs">
-            <a href="img/circle_tron_top.jpg" target="_blank" rel="noopener"><img src="img/circle_tron_top.jpg" alt="Top view" loading="lazy"><span>Top</span></a>
-            <a href="img/circle_tron_open.jpg" target="_blank" rel="noopener"><img src="img/circle_tron_open.jpg" alt="Open, parts inside" loading="lazy"><span>Inside</span></a>
-            <a href="img/circle_tron_exploded.jpg" target="_blank" rel="noopener"><img src="img/circle_tron_exploded.jpg" alt="Exploded" loading="lazy"><span>Exploded</span></a>
-            <a href="img/circle_tron_dims.jpg" target="_blank" rel="noopener"><img src="img/circle_tron_dims.jpg" alt="Dimensions with mm rulers" loading="lazy"><span>Sizes</span></a>
+            <a href="img/circle_tron_top.jpg" data-gallery="circle_tron" data-caption="Circle, Tron Legacy face: straight down"><img src="img/circle_tron_top.jpg" alt="Top view" loading="lazy"><span>Top</span></a>
+            <a hidden href="img/circle_tron_top_inv.jpg" data-gallery="circle_tron" data-caption="Circle, Tron Legacy face: straight down, inverted colours"></a>
+            <a href="img/circle_tron_open.jpg" data-gallery="circle_tron" data-caption="Circle, Tron Legacy face: lid off, parts inside"><img src="img/circle_tron_open.jpg" alt="Open, parts inside" loading="lazy"><span>Inside</span></a>
+            <a href="img/circle_tron_exploded.jpg" data-gallery="circle_tron" data-caption="Circle, Tron Legacy face: exploded, bottom to top"><img src="img/circle_tron_exploded.jpg" alt="Exploded" loading="lazy"><span>Exploded</span></a>
+            <a hidden href="img/circle_tron_line.jpg" data-gallery="circle_tron" data-caption="Circle, Tron Legacy face: exploded in a line, lid on the left"></a>
+            <a href="img/circle_tron_dims.jpg" data-gallery="circle_tron" data-caption="Circle, Tron Legacy face: sizes in mm (click the image to zoom)"><img src="img/circle_tron_dims.jpg" alt="Dimensions with mm rulers" loading="lazy"><span>Sizes</span></a>
           </div>
           <div class="actions">
             <a class="btn" href="https://github.com/crxssrazr93/omi-devkit2-designs/releases/latest/download/circle-tron-legacy.zip">Download this variant <small>7.5 MB</small></a>
@@ -285,7 +334,8 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
     <div class="variants">
       <article class="variant" data-variant>
         <div class="shot">
-          <img src="img/rectangle_502030_closed.jpg" data-white="img/rectangle_502030_closed.jpg" data-black="img/rectangle_502030_closed_inv.jpg" alt="Rectangle, Spider web face, 502030 battery, closed" loading="lazy">
+          <a class="shot-link" href="img/rectangle_502030_closed.jpg" data-gallery="rectangle_502030" data-caption="Rectangle, Spider web face, 502030 battery: white case, black inlay"><img src="img/rectangle_502030_closed.jpg" alt="Rectangle, Spider web face, 502030 battery, closed" loading="lazy"></a>
+          <a hidden href="img/rectangle_502030_closed_inv.jpg" data-gallery="rectangle_502030" data-caption="Rectangle, Spider web face, 502030 battery: black case, white inlay"></a>
           <div class="swatches" role="group" aria-label="Colours">
             <button class="sw sw-white is-on" data-c="white" aria-pressed="true" title="White case, black inlay"></button>
             <button class="sw sw-black" data-c="black" aria-pressed="false" title="Black case, white inlay"></button>
@@ -295,10 +345,12 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
           <h3>Spider web face, 502030 battery</h3>
           <p class="size">40.5 x 66.8 x 7.4 mm <span>with the lanyard tab</span></p>
           <div class="thumbs">
-            <a href="img/rectangle_502030_top.jpg" target="_blank" rel="noopener"><img src="img/rectangle_502030_top.jpg" alt="Top view" loading="lazy"><span>Top</span></a>
-            <a href="img/rectangle_502030_open.jpg" target="_blank" rel="noopener"><img src="img/rectangle_502030_open.jpg" alt="Open, parts inside" loading="lazy"><span>Inside</span></a>
-            <a href="img/rectangle_502030_exploded.jpg" target="_blank" rel="noopener"><img src="img/rectangle_502030_exploded.jpg" alt="Exploded" loading="lazy"><span>Exploded</span></a>
-            <a href="img/rectangle_502030_dims.jpg" target="_blank" rel="noopener"><img src="img/rectangle_502030_dims.jpg" alt="Dimensions with mm rulers" loading="lazy"><span>Sizes</span></a>
+            <a href="img/rectangle_502030_top.jpg" data-gallery="rectangle_502030" data-caption="Rectangle, Spider web face, 502030 battery: straight down"><img src="img/rectangle_502030_top.jpg" alt="Top view" loading="lazy"><span>Top</span></a>
+            <a hidden href="img/rectangle_502030_top_inv.jpg" data-gallery="rectangle_502030" data-caption="Rectangle, Spider web face, 502030 battery: straight down, inverted colours"></a>
+            <a href="img/rectangle_502030_open.jpg" data-gallery="rectangle_502030" data-caption="Rectangle, Spider web face, 502030 battery: lid off, parts inside"><img src="img/rectangle_502030_open.jpg" alt="Open, parts inside" loading="lazy"><span>Inside</span></a>
+            <a href="img/rectangle_502030_exploded.jpg" data-gallery="rectangle_502030" data-caption="Rectangle, Spider web face, 502030 battery: exploded, bottom to top"><img src="img/rectangle_502030_exploded.jpg" alt="Exploded" loading="lazy"><span>Exploded</span></a>
+            <a hidden href="img/rectangle_502030_line.jpg" data-gallery="rectangle_502030" data-caption="Rectangle, Spider web face, 502030 battery: exploded in a line, lid on the left"></a>
+            <a href="img/rectangle_502030_dims.jpg" data-gallery="rectangle_502030" data-caption="Rectangle, Spider web face, 502030 battery: sizes in mm (click the image to zoom)"><img src="img/rectangle_502030_dims.jpg" alt="Dimensions with mm rulers" loading="lazy"><span>Sizes</span></a>
           </div>
           <div class="actions">
             <a class="btn" href="https://github.com/crxssrazr93/omi-devkit2-designs/releases/latest/download/rectangle-502030.zip">Download this variant <small>8.8 MB</small></a>
@@ -308,7 +360,8 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
       </article>
       <article class="variant" data-variant>
         <div class="shot">
-          <img src="img/rectangle_502040_closed.jpg" data-white="img/rectangle_502040_closed.jpg" data-black="img/rectangle_502040_closed_inv.jpg" alt="Rectangle, Spider web face, 502040 battery, closed" loading="lazy">
+          <a class="shot-link" href="img/rectangle_502040_closed.jpg" data-gallery="rectangle_502040" data-caption="Rectangle, Spider web face, 502040 battery: white case, black inlay"><img src="img/rectangle_502040_closed.jpg" alt="Rectangle, Spider web face, 502040 battery, closed" loading="lazy"></a>
+          <a hidden href="img/rectangle_502040_closed_inv.jpg" data-gallery="rectangle_502040" data-caption="Rectangle, Spider web face, 502040 battery: black case, white inlay"></a>
           <div class="swatches" role="group" aria-label="Colours">
             <button class="sw sw-white is-on" data-c="white" aria-pressed="true" title="White case, black inlay"></button>
             <button class="sw sw-black" data-c="black" aria-pressed="false" title="Black case, white inlay"></button>
@@ -318,10 +371,12 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
           <h3>Spider web face, 502040 battery</h3>
           <p class="size">40.5 x 76.8 x 7.4 mm <span>with the lanyard tab</span></p>
           <div class="thumbs">
-            <a href="img/rectangle_502040_top.jpg" target="_blank" rel="noopener"><img src="img/rectangle_502040_top.jpg" alt="Top view" loading="lazy"><span>Top</span></a>
-            <a href="img/rectangle_502040_open.jpg" target="_blank" rel="noopener"><img src="img/rectangle_502040_open.jpg" alt="Open, parts inside" loading="lazy"><span>Inside</span></a>
-            <a href="img/rectangle_502040_exploded.jpg" target="_blank" rel="noopener"><img src="img/rectangle_502040_exploded.jpg" alt="Exploded" loading="lazy"><span>Exploded</span></a>
-            <a href="img/rectangle_502040_dims.jpg" target="_blank" rel="noopener"><img src="img/rectangle_502040_dims.jpg" alt="Dimensions with mm rulers" loading="lazy"><span>Sizes</span></a>
+            <a href="img/rectangle_502040_top.jpg" data-gallery="rectangle_502040" data-caption="Rectangle, Spider web face, 502040 battery: straight down"><img src="img/rectangle_502040_top.jpg" alt="Top view" loading="lazy"><span>Top</span></a>
+            <a hidden href="img/rectangle_502040_top_inv.jpg" data-gallery="rectangle_502040" data-caption="Rectangle, Spider web face, 502040 battery: straight down, inverted colours"></a>
+            <a href="img/rectangle_502040_open.jpg" data-gallery="rectangle_502040" data-caption="Rectangle, Spider web face, 502040 battery: lid off, parts inside"><img src="img/rectangle_502040_open.jpg" alt="Open, parts inside" loading="lazy"><span>Inside</span></a>
+            <a href="img/rectangle_502040_exploded.jpg" data-gallery="rectangle_502040" data-caption="Rectangle, Spider web face, 502040 battery: exploded, bottom to top"><img src="img/rectangle_502040_exploded.jpg" alt="Exploded" loading="lazy"><span>Exploded</span></a>
+            <a hidden href="img/rectangle_502040_line.jpg" data-gallery="rectangle_502040" data-caption="Rectangle, Spider web face, 502040 battery: exploded in a line, lid on the left"></a>
+            <a href="img/rectangle_502040_dims.jpg" data-gallery="rectangle_502040" data-caption="Rectangle, Spider web face, 502040 battery: sizes in mm (click the image to zoom)"><img src="img/rectangle_502040_dims.jpg" alt="Dimensions with mm rulers" loading="lazy"><span>Sizes</span></a>
           </div>
           <div class="actions">
             <a class="btn" href="https://github.com/crxssrazr93/omi-devkit2-designs/releases/latest/download/rectangle-502040.zip">Download this variant <small>8.8 MB</small></a>
@@ -336,10 +391,36 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
   <section id="faceplates">
     <h2>Faceplates</h2>
     <p class="sub">The faceplate is the lid's top, recessed and filled with a second colour. With a white case the pattern is black; the inverted version (black case, white inlay) works just as well. Three quarter, top down and side views.</p>
-    <figure class="wide"><a href="img/faceplates.jpg" target="_blank" rel="noopener"><img src="img/faceplates.jpg" alt="All six faceplates in both colourways, three views each" loading="lazy"></a>
-      <figcaption>Click to open full size.</figcaption></figure>
-    <figure class="wide"><a href="img/comparison.jpg" target="_blank" rel="noopener"><img src="img/comparison.jpg" alt="The four case shapes side by side" loading="lazy"></a>
+    <figure class="wide"><a href="img/faceplates.jpg" data-gallery="faceplates" data-caption="All six faceplates in both colourways: three quarter, top down and side (click the image to zoom)"><img src="img/faceplates.jpg" alt="All six faceplates in both colourways, three views each" loading="lazy"></a>
+      <figcaption>Click to open the gallery.</figcaption></figure>
+    <figure class="wide"><a href="img/comparison.jpg" data-gallery="faceplates" data-caption="The four case shapes side by side, closed"><img src="img/comparison.jpg" alt="The four case shapes side by side" loading="lazy"></a>
       <figcaption>The four case shapes side by side, closed.</figcaption></figure>
+  </section>
+
+  <section id="sizes">
+    <h2>Sizes</h2>
+    <p class="sub">Overall sizes in mm, lanyard tab included. Each sheet shows the case from the top, the front and the side at the same scale, with mm rulers along the bottom and the left; the red mark is the exact size.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Design</th><th scope="col">Face</th><th scope="col">Width</th><th scope="col">Length</th><th scope="col">Height</th></tr></thead>
+        <tbody>
+        <tr><td>Triangle v2 plus</td><td>Arc reactor face</td><td class="num">46.9</td><td class="num">48.5</td><td class="num">13.4</td></tr>
+        <tr><td>Triangle v2 plus</td><td>Tron Ares face</td><td class="num">46.9</td><td class="num">48.5</td><td class="num">13.4</td></tr>
+        <tr><td>Circle</td><td>Arc reactor face</td><td class="num">43.5</td><td class="num">50.0</td><td class="num">15.5</td></tr>
+        <tr><td>Circle</td><td>Tron Legacy face</td><td class="num">43.5</td><td class="num">50.0</td><td class="num">15.5</td></tr>
+        <tr><td>Rectangle</td><td>Spider web face, 502030 battery</td><td class="num">40.5</td><td class="num">66.8</td><td class="num">7.4</td></tr>
+        <tr><td>Rectangle</td><td>Spider web face, 502040 battery</td><td class="num">40.5</td><td class="num">76.8</td><td class="num">7.4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="dims">
+      <a href="img/triangle_dims.jpg" data-gallery="sizes" data-caption="Triangle v2 plus, Arc reactor face: 46.9 x 48.5 x 13.4 mm (click the image to zoom)"><img src="img/triangle_dims.jpg" alt="Triangle v2 plus, Arc reactor face, dimension sheet" loading="lazy"><span>Triangle v2 plus, Arc reactor face</span></a>
+      <a href="img/triangle_tron_dims.jpg" data-gallery="sizes" data-caption="Triangle v2 plus, Tron Ares face: 46.9 x 48.5 x 13.4 mm (click the image to zoom)"><img src="img/triangle_tron_dims.jpg" alt="Triangle v2 plus, Tron Ares face, dimension sheet" loading="lazy"><span>Triangle v2 plus, Tron Ares face</span></a>
+      <a href="img/circle_dims.jpg" data-gallery="sizes" data-caption="Circle, Arc reactor face: 43.5 x 50.0 x 15.5 mm (click the image to zoom)"><img src="img/circle_dims.jpg" alt="Circle, Arc reactor face, dimension sheet" loading="lazy"><span>Circle, Arc reactor face</span></a>
+      <a href="img/circle_tron_dims.jpg" data-gallery="sizes" data-caption="Circle, Tron Legacy face: 43.5 x 50.0 x 15.5 mm (click the image to zoom)"><img src="img/circle_tron_dims.jpg" alt="Circle, Tron Legacy face, dimension sheet" loading="lazy"><span>Circle, Tron Legacy face</span></a>
+      <a href="img/rectangle_502030_dims.jpg" data-gallery="sizes" data-caption="Rectangle, Spider web face, 502030 battery: 40.5 x 66.8 x 7.4 mm (click the image to zoom)"><img src="img/rectangle_502030_dims.jpg" alt="Rectangle, Spider web face, 502030 battery, dimension sheet" loading="lazy"><span>Rectangle, Spider web face, 502030 battery</span></a>
+      <a href="img/rectangle_502040_dims.jpg" data-gallery="sizes" data-caption="Rectangle, Spider web face, 502040 battery: 40.5 x 76.8 x 7.4 mm (click the image to zoom)"><img src="img/rectangle_502040_dims.jpg" alt="Rectangle, Spider web face, 502040 battery, dimension sheet" loading="lazy"><span>Rectangle, Spider web face, 502040 battery</span></a>
+    </div>
   </section>
 
   <section id="assembly">
@@ -351,13 +432,13 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
       <button class="tab" role="tab" aria-selected="false" aria-controls="as-r30" id="t-r30">Rectangle 502030</button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="as-r40" id="t-r40">Rectangle 502040</button>
     </div>
-    <div class="panel" role="tabpanel" id="as-tri" aria-labelledby="t-tri"><figure class="wide"><a href="img/triangle_assembly.jpg" target="_blank" rel="noopener"><img src="img/triangle_assembly.jpg" alt="Triangle assembly sheet" loading="lazy"></a><figcaption>Triangle v2 plus (both faces). Boards side by side, as in Omi's guide.</figcaption></figure></div>
-    <div class="panel" role="tabpanel" id="as-cir" aria-labelledby="t-cir" hidden><figure class="wide"><a href="img/circle_assembly.jpg" target="_blank" rel="noopener"><img src="img/circle_assembly.jpg" alt="Circle assembly sheet" loading="lazy"></a><figcaption>Circle (both faces). The Audio BFF folds under the XIAO; eleven 4 mm links join the pads.</figcaption></figure></div>
-    <div class="panel" role="tabpanel" id="as-r30" aria-labelledby="t-r30" hidden><figure class="wide"><a href="img/rectangle_502030_assembly.jpg" target="_blank" rel="noopener"><img src="img/rectangle_502030_assembly.jpg" alt="Rectangle 502030 assembly sheet" loading="lazy"></a><figcaption>Rectangle with the 502030 battery.</figcaption></figure></div>
-    <div class="panel" role="tabpanel" id="as-r40" aria-labelledby="t-r40" hidden><figure class="wide"><a href="img/rectangle_502040_assembly.jpg" target="_blank" rel="noopener"><img src="img/rectangle_502040_assembly.jpg" alt="Rectangle 502040 assembly sheet" loading="lazy"></a><figcaption>Rectangle with the 502040 battery.</figcaption></figure></div>
+    <div class="panel" role="tabpanel" id="as-tri" aria-labelledby="t-tri"><figure class="wide"><a href="img/triangle_assembly.jpg" data-gallery="assembly" data-caption="Triangle v2 plus: assembly sheet (click the image to zoom)"><img src="img/triangle_assembly.jpg" alt="Triangle assembly sheet" loading="lazy"></a><figcaption>Triangle v2 plus (both faces). Boards side by side, as in Omi's guide.</figcaption></figure></div>
+    <div class="panel" role="tabpanel" id="as-cir" aria-labelledby="t-cir" hidden><figure class="wide"><a href="img/circle_assembly.jpg" data-gallery="assembly" data-caption="Circle: assembly sheet (click the image to zoom)"><img src="img/circle_assembly.jpg" alt="Circle assembly sheet" loading="lazy"></a><figcaption>Circle (both faces). The Audio BFF folds under the XIAO; eleven 4 mm links join the pads.</figcaption></figure></div>
+    <div class="panel" role="tabpanel" id="as-r30" aria-labelledby="t-r30" hidden><figure class="wide"><a href="img/rectangle_502030_assembly.jpg" data-gallery="assembly" data-caption="Rectangle 502030: assembly sheet (click the image to zoom)"><img src="img/rectangle_502030_assembly.jpg" alt="Rectangle 502030 assembly sheet" loading="lazy"></a><figcaption>Rectangle with the 502030 battery.</figcaption></figure></div>
+    <div class="panel" role="tabpanel" id="as-r40" aria-labelledby="t-r40" hidden><figure class="wide"><a href="img/rectangle_502040_assembly.jpg" data-gallery="assembly" data-caption="Rectangle 502040: assembly sheet (click the image to zoom)"><img src="img/rectangle_502040_assembly.jpg" alt="Rectangle 502040 assembly sheet" loading="lazy"></a><figcaption>Rectangle with the 502040 battery.</figcaption></figure></div>
     <div class="grid2">
-      <figure class="wide"><a href="img/wiring_side_by_side.jpg" target="_blank" rel="noopener"><img src="img/wiring_side_by_side.jpg" alt="Wiring diagram, boards side by side" loading="lazy"></a><figcaption>Wiring, triangle and rectangle.</figcaption></figure>
-      <figure class="wide"><a href="img/wiring_folded.jpg" target="_blank" rel="noopener"><img src="img/wiring_folded.jpg" alt="Wiring diagram, BFF folded under the XIAO" loading="lazy"></a><figcaption>Wiring, circle.</figcaption></figure>
+      <figure class="wide"><a href="img/wiring_side_by_side.jpg" data-gallery="assembly" data-caption="Wiring, triangle and rectangle (boards side by side) (click the image to zoom)"><img src="img/wiring_side_by_side.jpg" alt="Wiring diagram, boards side by side" loading="lazy"></a><figcaption>Wiring, triangle and rectangle.</figcaption></figure>
+      <figure class="wide"><a href="img/wiring_folded.jpg" data-gallery="assembly" data-caption="Wiring, circle (Audio BFF folded under the XIAO) (click the image to zoom)"><img src="img/wiring_folded.jpg" alt="Wiring diagram, BFF folded under the XIAO" loading="lazy"></a><figcaption>Wiring, circle.</figcaption></figure>
     </div>
   </section>
 
@@ -419,9 +500,18 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
 <script>
 document.querySelectorAll("[data-variant]").forEach(function (card) {
   var img = card.querySelector(".shot img");
+  var main = card.querySelector(".shot-link"), alt = card.querySelector(".shot a[hidden]");
   card.querySelectorAll(".sw").forEach(function (b) {
     b.addEventListener("click", function () {
-      img.src = img.dataset[b.dataset.c];
+      var want = b.dataset.c === "black";
+      var showing = main.getAttribute("href") !== alt.getAttribute("href") && card.dataset.c === "black";
+      if (want !== showing) {
+        var h = main.getAttribute("href"), c = main.dataset.caption;
+        main.setAttribute("href", alt.getAttribute("href")); main.dataset.caption = alt.dataset.caption;
+        alt.setAttribute("href", h); alt.dataset.caption = c;
+        img.src = main.getAttribute("href");
+        card.dataset.c = want ? "black" : "white";
+      }
       card.querySelectorAll(".sw").forEach(function (o) {
         var on = o === b;
         o.classList.toggle("is-on", on);
@@ -447,6 +537,86 @@ tabs.forEach(function (t, i) {
   });
   t.tabIndex = i === 0 ? 0 : -1;
 });
+</script>
+
+<dialog class="lb" id="lb" aria-label="Image gallery">
+  <div class="lb-top">
+    <span class="lb-count" id="lb-count"></span>
+    <span class="lb-cap" id="lb-cap"></span>
+    <a id="lb-orig" href="#" target="_blank" rel="noopener">Full size</a>
+    <button type="button" id="lb-close" aria-label="Close">Close</button>
+  </div>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-thumbs" id="lb-thumbs"></div>
+  <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous image">&#8249;</button>
+  <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next image">&#8250;</button>
+</dialog>
+
+<script>
+(function () {
+  var dlg = document.getElementById("lb"), img = document.getElementById("lb-img"), stage = document.getElementById("lb-stage");
+  var cap = document.getElementById("lb-cap"), count = document.getElementById("lb-count"), orig = document.getElementById("lb-orig");
+  var strip = document.getElementById("lb-thumbs");
+  var items = [], at = 0;
+  function group(name) {
+    if (name === "hero") {
+      return Array.prototype.map.call(document.querySelectorAll(".shot-link"), function (a) { return { src: a.getAttribute("href"), cap: a.dataset.caption }; });
+    }
+    return Array.prototype.map.call(document.querySelectorAll('a[data-gallery="' + name + '"]'), function (a) {
+      return { src: a.getAttribute("href"), cap: a.dataset.caption || "" };
+    });
+  }
+  function show(i) {
+    at = (i + items.length) % items.length;
+    var it = items[at];
+    stage.classList.remove("zoom");
+    img.src = it.src; img.alt = it.cap;
+    cap.textContent = it.cap; count.textContent = (at + 1) + " / " + items.length;
+    orig.href = it.src;
+    Array.prototype.forEach.call(strip.children, function (b, k) { b.setAttribute("aria-current", k === at ? "true" : "false"); });
+    var cur = strip.children[at]; if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+    [at + 1, at - 1].forEach(function (k) { var n = items[(k + items.length) % items.length]; if (n) { var p = new Image(); p.src = n.src; } });
+  }
+  function open(list, i) {
+    items = list; strip.innerHTML = "";
+    items.forEach(function (it, k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.style.backgroundImage = "url('" + it.src + "')"; b.setAttribute("aria-label", it.cap || ("Image " + (k + 1)));
+      b.addEventListener("click", function () { show(k); });
+      strip.appendChild(b);
+    });
+    var many = items.length > 1;
+    document.getElementById("lb-prev").hidden = !many; document.getElementById("lb-next").hidden = !many; strip.hidden = !many;
+    if (!dlg.open) dlg.showModal();
+    show(i);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-gallery], a[data-open-group]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (a.dataset.openGroup) { open(group(a.dataset.openGroup), 0); return; }
+    var list = group(a.dataset.gallery), href = a.getAttribute("href"), idx = 0;
+    list.forEach(function (it, k) { if (it.src === href) idx = k; });
+    open(list, idx);
+  });
+  document.getElementById("lb-prev").addEventListener("click", function () { show(at - 1); });
+  document.getElementById("lb-next").addEventListener("click", function () { show(at + 1); });
+  document.getElementById("lb-close").addEventListener("click", function () { dlg.close(); });
+  img.addEventListener("click", function () { stage.classList.toggle("zoom"); });
+  stage.addEventListener("click", function (e) { if (e.target === stage) dlg.close(); });
+  dlg.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { show(at + 1); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { show(at - 1); e.preventDefault(); }
+  });
+  dlg.addEventListener("close", function () { img.removeAttribute("src"); });
+  var x0 = null;
+  stage.addEventListener("touchstart", function (e) { if (!stage.classList.contains("zoom")) x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+  });
+})();
 </script>
 </body>
 </html>
