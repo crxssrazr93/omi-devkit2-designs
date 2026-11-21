@@ -1,0 +1,26 @@
+{
+ "triangle": {
+  "wire_bat_plus": 26.5,
+  "wire_bat_minus": 25.2,
+  "wire_spk_a": 26.1,
+  "wire_spk_b": 26.3
+ },
+ "circle": {
+  "wire_bat_plus": 19.6,
+  "wire_bat_minus": 21.5,
+  "wire_spk_a": 22.6,
+  "wire_spk_b": 22.9
+ },
+ "rectangle_502030": {
+  "wire_bat_plus": 13.9,
+  "wire_bat_minus": 13.6,
+  "wire_spk_a": 40.2,
+  "wire_spk_b": 40.3
+ },
+ "rectangle_502040": {
+  "wire_bat_plus": 13.9,
+  "wire_bat_minus": 13.6,
+  "wire_spk_a": 50.1,
+  "wire_spk_b": 50.2
+ }
+}

@@ -1,0 +1,5 @@
+NOT TESTED
+
+None of these designs has been printed, assembled or used yet. The fits, the wiring and
+the acoustics are checked in the CAD model only. Check everything (especially the wiring and
+the battery polarity) before you rely on it. Use at your own risk.

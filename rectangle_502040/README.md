@@ -1,0 +1,25 @@
+# Rectangle, 502040 battery (alternative)
+
+> **Not tested.** None of these designs has been printed, assembled or used yet. The fits, the wiring and the acoustics are checked in the model only. Treat everything here as a starting point and check it before you rely on it.
+
+The same thin rectangle as `../rectangle`, built around a 502040 LiPo (5.0 x 20 x 40 mm, typically 400 to 500 mAh) instead of the 502030 (about 250 to 300 mAh). That is roughly 1.6 times the battery life.
+
+![Views](renders/contact_sheet.png)
+
+## What changes
+
+| | Rectangle (502030) | This version (502040) |
+| --- | --- | --- |
+| Outside | 40.5 x 60.3 x 7.4 mm | 40.5 x 70.3 x 7.4 mm |
+| Battery | 502030, 30.5 mm with the protection board | 502040, 40.5 mm with the protection board |
+| Layout | boards at the USB end, battery and speaker below | the same; the battery and the speaker chamber move 10 mm further down |
+
+Everything else is identical: the thickness, the spider web faceplate with its black inlay, the microSD door in the back, the phone style speaker grille in the end wall, the snap fit lid and the lanyard tab. Assembly is the same as in `../rectangle/README.md`.
+
+Measure the actual battery before printing. 502040 cells vary by about 1 mm in length depending on the protection board; if yours is longer than 40.5 mm, change its length in `BAT_L` (in `../rectangle/omi_rect.py`, the `"502040"` entry) and rebuild.
+
+## Files
+
+* `build.py` builds this version from `../rectangle/omi_rect.py` with the battery set to 502040.
+* `export/` holds the print files: `base`, `lid_high_tolerance`, `lid_low_tolerance`, `speaker_back_cover`, `sd_door`, `lid_inlay` (black web inlay; STEP and STL, lids already turned top face down).
+* `omi_rect_502040.FCStd` is the FreeCAD model with the components as references.
