@@ -38,7 +38,7 @@ def steps(slug):
     if slug == "triangle":
         return prep + [
             ("Join the boards", "Lay both boards face up side by side. Solder the 6 joined edge pads (A0 to SCL onto D0 to D5)."),
-            ("Button", "Glue the 4 x 4 button on the XIAO shield by the joined edge; solder its legs to the joined edge pads (Omi Step 3)."),
+            ("Button", "Glue the 4 x 4 button on the XIAO shield by the joined edge; solder one leg to the SDA-D4 pads and the other to the SCL-D5 pads (Omi Step 3)."),
             ("Far edge wires", "Cut five solid core wires with exactly 34 mm insulated. Join G-GND, 3V-3V3, MO-D10, MI-D9, SCK-D8 (Omi Step 4)."),
             ("Battery", "Cut black to 33 mm and red to 37 mm, strip 1 mm. Red to BAT+, black to BAT- on the XIAO underside. Check polarity twice."),
             ("Clean and test", "Clean off the flux (gently near the mic). Power it over USB-C and test before closing."),
@@ -52,14 +52,14 @@ def steps(slug):
             ("Insulate", "One layer of kapton over the XIAO back and over the BFF back."),
             ("Stack", "BFF face down, XIAO face up on top, USB-C over the PicoBlade end. Gap about 0.8 mm (wires and tape)."),
             ("Link the pads", "Eleven bare 4 mm wire links in the lined up half holes: the 6 joined edge pairs, then the 5 far edge pairs (see the diagram)."),
-            ("Button", "Glue the button on the XIAO shield by the joined edge, legs on the same pads as Omi Step 3."),
+            ("Button", "Glue the button on the XIAO shield by the joined edge; one leg to the SDA-D4 link, the other to the SCL-D5 link (Omi Step 3)."),
             ("Check and test", "Continuity on every link, no shorts to neighbours. Clean flux. Test over USB-C before closing."),
             ("Fit", "Battery between the floor ribs, PCM end to the open side, taped. Stack on top, USB-C in the notch. microSD in through the slot."),
             ("Speaker", "Wires into the notch of the lid box, speaker port up, rim sealed all round. Glue the back cover on; glue the notch."),
             ("Close", "Optional mic foam. Line up with the USB-C notch, press until the four bumps click. Pry notch to open.")]
     return prep + [
         ("Join the boards", "Same as Omi's guide: side by side, 6 joined edge pads soldered, five far edge wires (G-GND, 3V-3V3, MO-D10, MI-D9, SCK-D8)."),
-        ("Button", "Glue the button on the XIAO shield by the joined edge, legs on the joined edge pads (Omi Step 3)."),
+        ("Button", "Glue the button on the XIAO shield by the joined edge; one leg to the SDA-D4 pads, the other to the SCL-D5 pads (Omi Step 3)."),
         ("Battery", f"Thin wire (30 AWG or thinner), about {bat} mm: it runs in the 1.0 mm gap under the XIAO. Red to BAT+, black to BAT-."),
         ("Clean and test", "Clean the flux. Test over USB-C before closing."),
         ("Speaker", "Press it face down onto its ledge, glue the seal plate on, glue the wire notch shut."),

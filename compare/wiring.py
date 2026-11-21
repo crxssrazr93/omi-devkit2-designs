@@ -28,6 +28,7 @@ LONG = (225, 190, 40)       # far edge wires (yellow, as in Omi's photos)
 FOLD = (40, 100, 210)       # far edge links when folded
 RED, BLACK = (210, 40, 40), (30, 30, 30)
 JUMP = (200, 40, 160)
+BTN = (40, 150, 90)          # button legs
 WARN = (180, 40, 40)
 
 BFF_L = ["5V", "G", "3V", "MO", "MI", "SCK", "RX"]
@@ -129,14 +130,22 @@ def diagram(folded):
     # jumper 5V to 3V on the BFF
     p, q = bff[("l", "5V")], bff[("l", "3V")]
     d.line([p, (p[0] - 34, p[1]), (q[0] - 34, q[1]), q], fill=JUMP, width=6, joint="curve")
-    # button on the joined edge (legs on the joined edge pads, Omi Step 3)
+    # button between the D4 and D5 joined edge links (Omi Step 3 photo; DevKit firmware drives D4
+    # high and reads the button on D5). Its legs solder onto those two pad pairs.
     bxm = (bx + BW + xx) / 2
+    y4, y5 = xiao[("l", "D4")][1], xiao[("l", "D5")][1]
     by6 = xiao[("l", "D6")][1]
-    d.rectangle([bxm - 26, by6 + 40, bxm + 26, by6 + 92], fill=(18, 18, 20))
-    d.ellipse([bxm - 10, by6 + 56, bxm + 10, by6 + 76], fill=STEEL)
-    d.line([(bxm - 18, by6 + 40), (bxm - 18, by6 + 6)], fill=GREY, width=4)
-    d.line([(bxm + 18, by6 + 40), (bxm + 18, by6 + 6)], fill=GREY, width=4)
-    d.text((bxm, by6 + 98), "button", fill=INK, font=FS, anchor="mt")
+    top = by6 + 40
+    d.rectangle([bxm - 26, top, bxm + 26, top + 52], fill=(18, 18, 20))
+    d.ellipse([bxm - 10, top + 16, bxm + 10, top + 36], fill=STEEL)
+    l5, l4 = bxm - 14, bxm + 14
+    d.line([(l5, top), (l5, y5)], fill=BTN, width=5)                        # leg to D5
+    d.ellipse([l5 - 7, y5 - 7, l5 + 7, y5 + 7], fill=BTN)
+    d.line([(l4, top), (l4, y5 + 11)], fill=BTN, width=5)                   # leg to D4, hops the D5 link
+    d.arc([l4 - 11, y5 - 11, l4 + 11, y5 + 11], 90, 270, fill=BTN, width=5)
+    d.line([(l4, y5 - 11), (l4, y4)], fill=BTN, width=5)
+    d.ellipse([l4 - 7, y4 - 7, l4 + 7, y4 + 7], fill=BTN)
+    d.text((bxm, top + 58), "button", fill=INK, font=FS, anchor="mt")
     # speaker to the BFF speaker pads
     s1, s2 = speaker(d, 60, by + 560)
     pads = [(bx + 115, by + 38), (bx + 155, by + 38)]
@@ -163,7 +172,7 @@ def diagram(folded):
              + ("  (4 mm vertical links, matched by number)" if folded else "  (34 mm wires)")),
             (JUMP, "Jumper on the BFF: 5V to 3V"),
             (RED, "Speaker: 2 wires to the cut PicoBlade pads"),
-            (GREY, "Button: legs on the joined edge pads (Omi Step 3)"),
+            (BTN, "Button: legs on the SDA-D4 and SCL-D5 joined pads (Omi Step 3); press joins D4 and D5"),
             ((150, 150, 150), "Not connected: XIAO 5V and D7, BFF RX")]
     for i, (c, t) in enumerate(rows):
         y = ly + i * 70

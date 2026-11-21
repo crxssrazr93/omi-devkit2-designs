@@ -75,7 +75,7 @@ Pin map (XIAO pin over BFF pin once stacked):
 | --- | --- |
 | Joined edge (6) | D0 over A0, D1 over A1, D2 over A2, D3 over A3, D4 over SDA, D5 over SCL |
 | Far edge (5) | GND over G, 3V3 over 3V, D10 over MO, D9 over MI, D8 over SCK |
-| Not linked between boards | XIAO 5V, XIAO D7, BFF RX, and the D6 / TX pair (the button legs use the joined edge pads exactly as in the original Step 3) |
+| Not linked between boards | XIAO 5V, XIAO D7, BFF RX, and the D6 / TX pair (the button legs go on the SDA-D4 and SCL-D5 links, as in the original Step 3) |
 | On the BFF | Short jumper from 5V to 3V, as in the current triangle guide |
 
 This is read from the triangle circuit diagram and photos ("top 6 pins" on the joined edge, five long wires on the far edge). Compare it with `pics/circuit.jpg` in the Omi repo before soldering.
@@ -87,7 +87,7 @@ Steps:
 3. **Insulate.** Put one layer of kapton tape over the XIAO back (covering the battery joints) and over the BFF back.
 4. **Stack.** Place the BFF face down. Place the XIAO face up on top of it with the USB-C end over the PicoBlade end. The XIAO D0 to D6 row should sit over the BFF A0 to TX row, and the XIAO 5V to D7 row over the BFF 5V to RX row. Hold the two together with a small clamp or a dot of thin double sided tape. The gap between the two backs should be about 0.8 mm, just the wires and tape. Use thin (30 AWG or thinner) battery wire if yours is thicker.
 5. **Link the pads.** Cut 11 pieces of the solid core wire, about 4 mm each, and strip them fully. Lay one in each pair of lined up half holes and solder it at the XIAO pad and at the BFF pad. Do the 6 joined edge links first, then the 5 far edge links.
-6. **Button** (triangle Step 3). Glue the button on the XIAO shield next to the joined edge, exactly as in the original photos, and solder its legs to the same pads.
+6. **Button** (triangle Step 3). Glue the button on the XIAO shield next to the joined edge, exactly as in the original photos. Solder one leg to the SDA-D4 link and the other to the SCL-D5 link (the DevKit firmware drives D4 high and reads the button on D5).
 7. **Check.** With a multimeter, check each link for continuity to its partner and for no short to its neighbours. Clean off flux (triangle Step 7).
 8. **Test before closing.** Power it over USB-C, flash or run the firmware, and check Bluetooth, the mic, the speaker and the SD card.
 

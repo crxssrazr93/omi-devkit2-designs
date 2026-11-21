@@ -2,7 +2,7 @@
 
   exec(open("/home/crxssrazr93/Desktop/Tools/omi-devkit2/compare/dimensions.py").read())
 
-For every design writes compare/dimensions/<design>.png: the closed case seen from the
+For every design writes compare/dimensions/<design>.png (black case, white inlay): the closed case seen from the
 top, the front (south) and the side (east), all at the same scale, each with a ruler
 along the bottom (horizontal size) and the left (vertical size). The rulers start at the
 case edge, so the reading at the far edge is the size. The lanyard tab is included.
@@ -111,8 +111,8 @@ for label, path in DESIGNS + VARIANTS:
         if o:
             p = sc.addObject("Part::Feature", n)
             p.Shape = o.Shape
-            p.ViewObject.ShapeColor = DARK if n == "lid_inlay" else RED
-            p.ViewObject.LineColor = (0.35, 0.35, 0.37)
+            p.ViewObject.ShapeColor = RED if n == "lid_inlay" else DARK      # black case, white inlay
+            p.ViewObject.LineColor = (0.55, 0.55, 0.58)
             shapes.append(o.Shape)
     sc.recompute()
     bb = shapes[0].BoundBox
