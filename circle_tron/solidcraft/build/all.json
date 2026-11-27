@@ -542,7 +542,7 @@
     "command": "parameters.add",
     "params": {
       "name": "inlay_d",
-      "expression": "0.3 mm"
+      "expression": "0.4 mm"
     }
   },
   {

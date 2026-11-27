@@ -192,7 +192,7 @@ PARAMS = [
     ("hole_d", "1.5 mm"), ("reset_hole_d", "1.2 mm"),
     ("snap_r", "0.6 mm"), ("snap_proud", "0.3 mm"),
     # faceplate
-    ("groove_w", "0.6 mm"), ("groove_d", "0.4 mm"), ("flex_d", "0.5 mm"), ("inlay_d", "0.3 mm"),
+    ("groove_w", "0.6 mm"), ("groove_d", "0.4 mm"), ("flex_d", "0.5 mm"), ("inlay_d", "0.4 mm"),
 ]
 if FACE == "reactor":
     PARAMS += [("reactor_r", "15.8 mm"), ("core_r", "6.5 mm"), ("hole_ring_r", "1.9 mm")]

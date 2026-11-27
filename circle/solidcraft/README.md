@@ -31,23 +31,16 @@ is 26 pieces (the core triangle, the outer band and 24 hole ring segments), the 
 | `reactor_r`, `core_r`, `hole_ring_r` | Arc reactor face |
 | `tron_rim_in`, `tron_inner_r`, `tron_gap`, `tron_rail_y` ... | Tron face |
 
-## Differences from the STEP files
+## Against the FreeCAD version
 
-Checked by volume and bounding box against `../export/*.step`, both measured by SolidCraft (the
-low tolerance lid with `fit` set to 0.25 mm):
+These designs are now the source of the print files in `../export/`. When they replaced the
+FreeCAD script, every part matched its FreeCAD export to within 0.5 mm3 (volume and bounding box,
+both measured by SolidCraft). Since then one change: `inlay_d` went from 0.3 to 0.4 mm, so the
+inlay is exactly two 0.2 mm layers (or a 0.24 mm first layer plus one 0.16 mm layer) and sits
+flush in every slicer. That moved 44.9 mm3 (arc reactor) and 73.8 mm3 (Tron) from each lid to its
+inlay; nothing else changed.
 
-| Part | SolidCraft | Published STEP |
-|---|---|---|
-| Base | 6051.08 mm3 | 6051.08 mm3 |
-| Speaker cover | 167.80 mm3 | 167.80 mm3 |
-| Lid, arc reactor (high tolerance) | 1791.67 mm3 | 1791.71 mm3 |
-| Lid, arc reactor (low tolerance) | 1769.08 mm3 | 1769.11 mm3 |
-| Lid inlay, arc reactor (26 pieces) | 134.62 mm3 | 134.69 mm3 |
-| Lid, Tron (high tolerance) | 1704.22 mm3 | 1704.08 mm3 |
-| Lid, Tron (low tolerance) | 1681.62 mm3 | 1681.48 mm3 |
-| Lid inlay, Tron (4 pieces) | 221.31 mm3 | 221.46 mm3 |
-
-Every part matches to within 0.5 mm3. Rebuilding the circle here also turned up a mistake in the
+Rebuilding the circle here also turned up a mistake in the
 FreeCAD script, since fixed: a 17 mm3 lump of the lanyard tab was left standing inside the
 battery bay, because the cavity cut under the tab was built with its top below the end of its
 curve. The print files from 2026-11-28 on do not have it.

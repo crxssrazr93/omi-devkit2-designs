@@ -22,7 +22,7 @@ With a white case the lights are white on black. The inverted colours (black cas
 
 ## Printing
 
-Print it like `../triangle`. On a multi colour printer (AMS, MMU), load the lid and `lid_inlay` together as one object and give the inlay the second filament; the inlay is the top 0.4 mm of the lid. On a single colour printer, print the lid alone and paint the recessed field.
+Print it like `../triangle`. On a multi colour printer (AMS, MMU), load the lid and `lid_inlay` together as one object and give the inlay the second filament; the inlay is the top 0.4 mm of the lid. On a single colour printer, see the two colour section of `../PRINTING.md` (one filament swap gives the pattern).
 
 ## Files
 

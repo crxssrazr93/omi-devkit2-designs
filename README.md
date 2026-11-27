@@ -31,7 +31,7 @@ The same parts as Omi's Triangle v2 with memory (see [Omi's guide](https://githu
 
 ## Printing
 
-The lids print top face down. The faceplate is a second colour: on a multi colour printer (AMS, MMU) load the lid and its `lid_inlay` together as one object and give the inlay the second filament; on a single colour printer, print the lid alone and paint the recessed areas. Everything else is in each design's README.
+Start with [PRINTING.md](PRINTING.md): a beginner's guide covering material, OrcaSlicer presets for the Bambu Lab A1 and A1 mini, Creality Ender-3 V3 SE and V2 and Prusa MK4S (in [`print_settings/orca/`](print_settings/orca)), the two colour face with or without an AMS, print times, and finishing. The parts are already oriented for printing (lids top face down) and need no supports.
 
 ## Changing a design (SolidCraft)
 

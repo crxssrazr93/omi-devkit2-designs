@@ -1,0 +1,33 @@
+{
+    "type": "process",
+    "name": "Omi DK2 enclosure @Prusa MK4S",
+    "inherits": "0.20mm SPEED @MK4S 0.4",
+    "from": "User",
+    "instantiation": "true",
+    "print_settings_id": "Omi DK2 enclosure @Prusa MK4S",
+    "version": "2.5.2.0",
+    "layer_height": "0.16",
+    "initial_layer_print_height": "0.24",
+    "wall_loops": "3",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "4",
+    "sparse_infill_density": "20%",
+    "sparse_infill_pattern": "gyroid",
+    "wall_generator": "arachne",
+    "precise_outer_wall": "1",
+    "seam_position": "back",
+    "elefant_foot_compensation": "0.1",
+    "elefant_foot_compensation_layers": "1",
+    "enable_support": "0",
+    "brim_type": "no_brim",
+    "enable_overhang_speed": "1",
+    "outer_wall_speed": [
+        "45"
+    ],
+    "inner_wall_speed": [
+        "80"
+    ],
+    "initial_layer_speed": [
+        "25"
+    ]
+}
