@@ -230,11 +230,15 @@ def tri(c, r, rot=-90):
             for i in range(3)]
 
 
-# The inlay bands end at Omi's own groove walls (OMI_OUTER, OMI_PANEL). Drawn exactly there, the recess
-# cut's side faces lie on Omi's and SolidCraft's kernel refuses the cut (coincident edges), so these
-# edges sit 0.02 mm into Omi's grooves: air at the same 0.4 mm depth, so the lids come out the same.
+# The inlay bands end at Omi's own groove walls (OMI_OUTER, OMI_PANEL), as in the FreeCAD script, and
+# both lids get that same recess. On the high tolerance lid those walls are Omi's groove walls, and cut
+# exactly there the recess's side faces lie on Omi's: SolidCraft's kernel refuses that cut (coincident
+# edges). So that lid is cut with a copy of the field whose edges sit 0.02 mm into Omi's grooves (air
+# at the same 0.4 mm depth, so the lid comes out the same). The low tolerance lid's grooves sit
+# elsewhere, so it takes the inlay itself.
 INLAY_OUTER = offset_poly(OMI_OUTER, 0.02)
 INLAY_PANEL = offset_poly(OMI_PANEL, -0.02)
+LID_HI, LID_LO = "Lid (high tolerance)", "Lid (low tolerance)"
 
 
 # ------------------------------------------------------------ parameters
@@ -377,21 +381,24 @@ def stage_reactor():
     for lid in LIDS:
         c.append(ext(f"Faceplate grooves ({lid})", "groove_d + 1 mm", "cut", [lid], sketch="Faceplate grooves", **thin))
     # dark inlay: the band inside the frame groove, and the button panel round the core triangle
-    s = Sk(c, "Inlay field", offset="lid_top - inlay_d")
-    s.poly([P(p) for p in offset_poly(TOP_OUTLINE, 1.6 + 0.3)])
-    s.poly([P(p) for p in INLAY_OUTER])
-    s.poly([P(p) for p in INLAY_PANEL])
-    s.poly([P(p) for p in offset_poly(tri(TRI_C, 4.5), -0.3)])
-    s.finish()
-    c.append(ext("Inlay field", "inlay_d", "new", body_name="Lid inlay"))
+    for sk, body, outer, panel in (("Inlay field", "Lid inlay", OMI_OUTER, OMI_PANEL),
+                                   ("Recess field (high tolerance lid)", "Recess tool", INLAY_OUTER, INLAY_PANEL)):
+        s = Sk(c, sk, offset="lid_top - inlay_d")
+        s.poly([P(p) for p in offset_poly(TOP_OUTLINE, 1.6 + 0.3)])
+        s.poly([P(p) for p in outer])
+        s.poly([P(p) for p in panel])
+        s.poly([P(p) for p in offset_poly(tri(TRI_C, 4.5), -0.3)])
+        s.finish()
+        c.append(ext(sk, "inlay_d", "new", body_name=body))
     F = ["Lid inlay", "Lid inlay (2)"]
+    T = ["Recess tool", "Recess tool (2)"]
     s = Sk(c, "Hole rims", offset="lid_top - 2 mm")
     for h in LID_HOLES:
         s.circle(P(h), "hole_rim")
     s.finish()
-    c.append(ext("Hole rims", "5 mm", "cut", F))
-    for lid in LIDS:
-        c.append(combine(f"Inlay recess ({lid})", lid, F, keep=True))
+    c.append(ext("Hole rims", "5 mm", "cut", F + T))
+    c.append(combine(f"Inlay recess ({LID_HI})", LID_HI, T))
+    c.append(combine(f"Inlay recess ({LID_LO})", LID_LO, F, keep=True))
     c.append(move("Lids back to Omi's print orientation", LIDS, MI))
     c.append(move("Inlay to the lids' print orientation", F, MI))
     return c
@@ -435,32 +442,37 @@ def stage_tron():
     c = []
     c.append(move("Lids onto the base (faceplate frame)", LIDS, M))
     # dark inlay field: inside the edge, less Omi's outer hinge groove ring, plus the button panel
-    s = Sk(c, "Inlay field", offset="lid_top - inlay_d")
-    s.poly([P(p) for p in offset_poly(TOP_OUTLINE, 0.6)])
-    s.poly([P(p) for p in INLAY_OUTER])
-    s.poly([P(p) for p in INLAY_PANEL])
-    s.finish()
-    c.append(ext("Inlay field", "inlay_d", "new", body_name="Lid inlay"))
+    for sk, body, outer, panel in (("Inlay field", "Lid inlay", OMI_OUTER, OMI_PANEL),
+                                   ("Recess field (high tolerance lid)", "Recess tool", INLAY_OUTER, INLAY_PANEL)):
+        s = Sk(c, sk, offset="lid_top - inlay_d")
+        s.poly([P(p) for p in offset_poly(TOP_OUTLINE, 0.6)])
+        s.poly([P(p) for p in outer])
+        s.poly([P(p) for p in panel])
+        s.finish()
+        c.append(ext(sk, "inlay_d", "new", body_name=body))
     # the lights stay lid colour: outer bars (broken at the holes), the core outline, rims round the holes.
     # One tool body: its pieces are joined to a carrier disc above the lid top.
     c.append(cmd("solid.cylinder", radius="30 mm", height="0.1 mm", base=[0, mm(TRI_C[1]), "lid_top + 0.6 mm"],
                  operation="new", body_name="Tron lights", name="Tron lights carrier"))
     L = ["Tron lights"]
     one = {"touching": "one_body"}
+    # each bar is its straight pieces with a disc at every end and corner: round joints, as the FreeCAD
+    # script's offset. A thin extrude chains pieces that meet into one mitred bar, so the pieces go in two
+    # sketches, alternate pieces in each, and none of them meet within a sketch.
     bars = tron_bars()
-    s = Sk(c, "Light bars", offset="lid_top - inlay_d - 0.5 mm")
-    ids = []
+    for k in (0, 1):
+        name = f"Light bars ({'odd' if k else 'even'} pieces)"
+        s = Sk(c, name, offset="lid_top - inlay_d - 0.5 mm")
+        ids = [s.line(P(run[i]), P(run[i + 1])) for run in bars for i in range(k, len(run) - 1, 2)]
+        s.finish()
+        c.append(ext(name, "inlay_d + 1.5 mm", "join", L, curves=ids, thin=True, thickness="tron_bar_w",
+                     side="center", **one))
+    s = Sk(c, "Light bar joints", offset="lid_top - inlay_d - 0.5 mm")
     for run in bars:
-        ids += s.poly([P(p) for p in run], closed=False)
-    s.finish()
-    c.append(ext("Light bars", "inlay_d + 1.5 mm", "join", L, curves=ids, thin=True, thickness="tron_bar_w",
-                 side="center", **one))
-    s = Sk(c, "Light bar ends", offset="lid_top - inlay_d - 0.5 mm")
-    for run in bars:
-        for p in (run[0], run[-1]):
+        for p in run:
             s.circle(P(p), "tron_bar_w/2")
     s.finish()
-    c.append(ext("Light bar ends", "inlay_d + 1.5 mm", "join", L, **one))
+    c.append(ext("Light bar joints", "inlay_d + 1.5 mm", "join", L, **one))
     core = [(TRI_C[0] + (x - TRI_C[0]) * 0.42, TRI_C[1] + (y - TRI_C[1]) * 0.42) for x, y in OMI_PANEL]
     s = Sk(c, "Core outline", offset="lid_top - inlay_d - 0.5 mm")
     ids = s.poly([P(p) for p in core])
@@ -472,16 +484,16 @@ def stage_tron():
         s.circle(P(h), "hole_rim")
     s.finish()
     c.append(ext("Hole rims", "5 mm", "join", L, **one))
-    F = ["Lid inlay", "Lid inlay (2)"]
-    c.append(combine("Lights through the inlay band", F[0], L, keep=True))
-    c.append(combine("Lights through the button panel", F[1], L))
+    for b in ("Recess tool", "Recess tool (2)", "Lid inlay"):
+        c.append(combine(f"Lights through {b}", b, L, keep=True))
+    c.append(combine("Lights through Lid inlay (2)", "Lid inlay (2)", L))
     return c
 
 
 def stage_tron_finish(pieces):
     c = []
-    for lid in LIDS:
-        c.append(combine(f"Inlay recess ({lid})", lid, pieces, keep=True))
+    c.append(combine(f"Inlay recess ({LID_HI})", LID_HI, [p.replace("Lid inlay", "Recess tool") for p in pieces]))
+    c.append(combine(f"Inlay recess ({LID_LO})", LID_LO, pieces, keep=True))
     c.append(move("Lids back to Omi's print orientation", LIDS, MI))
     c.append(move("Inlay to the lids' print orientation", pieces, MI))
     return c

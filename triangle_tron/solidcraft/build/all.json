@@ -1251,6 +1251,319 @@
     "params": {
       "points": [
         [
+          "omi_x - 3.750000 mm",
+          "omi_y + 7.500000 mm"
+        ],
+        [
+          "omi_x - 15.590000 mm",
+          "omi_y + 28.010000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l13.end",
+        [
+          "omi_x - 11.840000 mm",
+          "omi_y + 34.500000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l14.end",
+        [
+          "omi_x + 11.840000 mm",
+          "omi_y + 34.500000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l15.end",
+        [
+          "omi_x + 15.590000 mm",
+          "omi_y + 28.010000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l16.end",
+        [
+          "omi_x + 3.740000 mm",
+          "omi_y + 7.500000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l17.end",
+        "l13.start"
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "omi_x + 9.410000 mm",
+          "omi_y + 30.300000 mm"
+        ],
+        [
+          "omi_x - 9.420000 mm",
+          "omi_y + 30.300000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l19.end",
+        [
+          "omi_x - 10.740000 mm",
+          "omi_y + 28.010000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l20.end",
+        [
+          "omi_x - 1.330000 mm",
+          "omi_y + 11.700000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l21.end",
+        [
+          "omi_x + 1.320000 mm",
+          "omi_y + 11.700000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l22.end",
+        [
+          "omi_x + 10.740000 mm",
+          "omi_y + 28.010000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l23.end",
+        "l19.start"
+      ]
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "inlay_d",
+      "operation": "new",
+      "name": "Inlay field",
+      "body_name": "Lid inlay"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "Recess field (high tolerance lid)",
+      "offset": "lid_top - inlay_d"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "omi_x - 21.080000 mm",
+          "omi_y + 29.699241 mm"
+        ],
+        [
+          "omi_x - 21.080000 mm",
+          "omi_y + 26.320719 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l1.end",
+        [
+          "omi_x - 7.960849 mm",
+          "omi_y + 3.589420 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l2.end",
+        [
+          "omi_x - 5.029478 mm",
+          "omi_y + 1.900000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l3.end",
+        [
+          "omi_x + 5.029044 mm",
+          "omi_y + 1.900000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l4.end",
+        [
+          "omi_x + 7.950723 mm",
+          "omi_y + 3.589096 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l5.end",
+        [
+          "omi_x + 21.080000 mm",
+          "omi_y + 26.320824 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l6.end",
+        [
+          "omi_x + 21.080000 mm",
+          "omi_y + 29.699241 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l7.end",
+        [
+          "omi_x + 16.050885 mm",
+          "omi_y + 38.410560 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l8.end",
+        [
+          "omi_x + 13.119478 mm",
+          "omi_y + 40.100000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l9.end",
+        [
+          "omi_x - 13.129044 mm",
+          "omi_y + 40.100000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l10.end",
+        [
+          "omi_x - 16.050667 mm",
+          "omi_y + 38.410936 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        "l11.end",
+        "l1.start"
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
           "omi_x - 3.738452 mm",
           "omi_y + 7.520000 mm"
         ],
@@ -1403,8 +1716,8 @@
     "params": {
       "distance": "inlay_d",
       "operation": "new",
-      "name": "Inlay field",
-      "body_name": "Lid inlay"
+      "name": "Recess field (high tolerance lid)",
+      "body_name": "Recess tool"
     }
   },
   {
@@ -1426,7 +1739,7 @@
     "command": "sketch.create",
     "params": {
       "plane": "XY",
-      "name": "Light bars",
+      "name": "Light bars (even pieces)",
       "offset": "lid_top - inlay_d - 0.5 mm"
     }
   },
@@ -1464,19 +1777,10 @@
     "command": "sketch.line",
     "params": {
       "points": [
-        "l2.end",
         [
           "omi_x - 4.387390 mm",
           "omi_y + 4.300000 mm"
-        ]
-      ]
-    }
-  },
-  {
-    "command": "sketch.line",
-    "params": {
-      "points": [
-        "l3.end",
+        ],
         [
           "omi_x + 4.385219 mm",
           "omi_y + 4.300000 mm"
@@ -1488,19 +1792,10 @@
     "command": "sketch.line",
     "params": {
       "points": [
-        "l4.end",
         [
           "omi_x + 6.193615 mm",
           "omi_y + 5.345479 mm"
-        ]
-      ]
-    }
-  },
-  {
-    "command": "sketch.line",
-    "params": {
-      "points": [
-        "l5.end",
+        ],
         [
           "omi_x + 11.631234 mm",
           "omi_y + 14.760048 mm"
@@ -1527,19 +1822,10 @@
     "command": "sketch.line",
     "params": {
       "points": [
-        "l7.end",
         [
           "omi_x + 18.680000 mm",
           "omi_y + 29.056203 mm"
-        ]
-      ]
-    }
-  },
-  {
-    "command": "sketch.line",
-    "params": {
-      "points": [
-        "l8.end",
+        ],
         [
           "omi_x + 14.294423 mm",
           "omi_y + 36.652801 mm"
@@ -1551,19 +1837,10 @@
     "command": "sketch.line",
     "params": {
       "points": [
-        "l9.end",
         [
           "omi_x + 12.477390 mm",
           "omi_y + 37.700000 mm"
-        ]
-      ]
-    }
-  },
-  {
-    "command": "sketch.line",
-    "params": {
-      "points": [
-        "l10.end",
+        ],
         [
           "omi_x - 1.211782 mm",
           "omi_y + 37.700000 mm"
@@ -1590,19 +1867,10 @@
     "command": "sketch.line",
     "params": {
       "points": [
-        "l12.end",
         [
           "omi_x - 14.293337 mm",
           "omi_y + 36.654682 mm"
-        ]
-      ]
-    }
-  },
-  {
-    "command": "sketch.line",
-    "params": {
-      "points": [
-        "l13.end",
+        ],
         [
           "omi_x - 16.843722 mm",
           "omi_y + 32.236962 mm"
@@ -1623,7 +1891,7 @@
     "params": {
       "distance": "inlay_d + 1.5 mm",
       "operation": "join",
-      "name": "Light bars",
+      "name": "Light bars (even pieces)",
       "targets": [
         "Tron lights"
       ],
@@ -1636,12 +1904,7 @@
         "l6",
         "l7",
         "l8",
-        "l9",
-        "l10",
-        "l11",
-        "l12",
-        "l13",
-        "l14"
+        "l9"
       ],
       "thin": true,
       "thickness": "tron_bar_w",
@@ -1653,7 +1916,120 @@
     "command": "sketch.create",
     "params": {
       "plane": "XY",
-      "name": "Light bar ends",
+      "name": "Light bars (odd pieces)",
+      "offset": "lid_top - inlay_d - 0.5 mm"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "omi_x - 6.204247 mm",
+          "omi_y + 5.347098 mm"
+        ],
+        [
+          "omi_x - 4.387390 mm",
+          "omi_y + 4.300000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "omi_x + 4.385219 mm",
+          "omi_y + 4.300000 mm"
+        ],
+        [
+          "omi_x + 6.193615 mm",
+          "omi_y + 5.345479 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "omi_x + 18.680000 mm",
+          "omi_y + 26.964118 mm"
+        ],
+        [
+          "omi_x + 18.680000 mm",
+          "omi_y + 29.056203 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "omi_x + 14.294423 mm",
+          "omi_y + 36.652801 mm"
+        ],
+        [
+          "omi_x + 12.477390 mm",
+          "omi_y + 37.700000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "omi_x - 12.485219 mm",
+          "omi_y + 37.700000 mm"
+        ],
+        [
+          "omi_x - 14.293337 mm",
+          "omi_y + 36.654682 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "inlay_d + 1.5 mm",
+      "operation": "join",
+      "name": "Light bars (odd pieces)",
+      "targets": [
+        "Tron lights"
+      ],
+      "curves": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5"
+      ],
+      "thin": true,
+      "thickness": "tron_bar_w",
+      "side": "center",
+      "touching": "one_body"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "Light bar joints",
       "offset": "lid_top - inlay_d - 0.5 mm"
     }
   },
@@ -1691,6 +2067,46 @@
     "command": "sketch.circle.center",
     "params": {
       "center": [
+        "omi_x - 6.204247 mm",
+        "omi_y + 5.347098 mm"
+      ],
+      "radius": "tron_bar_w/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "omi_x - 4.387390 mm",
+        "omi_y + 4.300000 mm"
+      ],
+      "radius": "tron_bar_w/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "omi_x + 4.385219 mm",
+        "omi_y + 4.300000 mm"
+      ],
+      "radius": "tron_bar_w/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "omi_x + 6.193615 mm",
+        "omi_y + 5.345479 mm"
+      ],
+      "radius": "tron_bar_w/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
         "omi_x + 11.631234 mm",
         "omi_y + 14.760048 mm"
       ],
@@ -1703,6 +2119,46 @@
       "center": [
         "omi_x + 13.242381 mm",
         "omi_y + 17.549550 mm"
+      ],
+      "radius": "tron_bar_w/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "omi_x + 18.680000 mm",
+        "omi_y + 26.964118 mm"
+      ],
+      "radius": "tron_bar_w/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "omi_x + 18.680000 mm",
+        "omi_y + 29.056203 mm"
+      ],
+      "radius": "tron_bar_w/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "omi_x + 14.294423 mm",
+        "omi_y + 36.652801 mm"
+      ],
+      "radius": "tron_bar_w/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "omi_x + 12.477390 mm",
+        "omi_y + 37.700000 mm"
       ],
       "radius": "tron_bar_w/2"
     }
@@ -1731,6 +2187,26 @@
     "command": "sketch.circle.center",
     "params": {
       "center": [
+        "omi_x - 12.485219 mm",
+        "omi_y + 37.700000 mm"
+      ],
+      "radius": "tron_bar_w/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "omi_x - 14.293337 mm",
+        "omi_y + 36.654682 mm"
+      ],
+      "radius": "tron_bar_w/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
         "omi_x - 16.843722 mm",
         "omi_y + 32.236962 mm"
       ],
@@ -1750,7 +2226,7 @@
     "params": {
       "distance": "inlay_d + 1.5 mm",
       "operation": "join",
-      "name": "Light bar ends",
+      "name": "Light bar joints",
       "targets": [
         "Tron lights"
       ],
@@ -1929,12 +2405,36 @@
   {
     "command": "solid.combine",
     "params": {
+      "target": "Recess tool",
+      "tools": [
+        "Tron lights"
+      ],
+      "operation": "cut",
+      "name": "Lights through Recess tool",
+      "keep_tools": true
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "Recess tool (2)",
+      "tools": [
+        "Tron lights"
+      ],
+      "operation": "cut",
+      "name": "Lights through Recess tool (2)",
+      "keep_tools": true
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
       "target": "Lid inlay",
       "tools": [
         "Tron lights"
       ],
       "operation": "cut",
-      "name": "Lights through the inlay band",
+      "name": "Lights through Lid inlay",
       "keep_tools": true
     }
   },
@@ -1946,7 +2446,7 @@
         "Tron lights"
       ],
       "operation": "cut",
-      "name": "Lights through the button panel"
+      "name": "Lights through Lid inlay (2)"
     }
   },
   {
@@ -1954,13 +2454,12 @@
     "params": {
       "target": "Lid (high tolerance)",
       "tools": [
-        "Lid inlay",
-        "Lid inlay (2)",
-        "Lid inlay (2) (1)"
+        "Recess tool",
+        "Recess tool (2)",
+        "Recess tool (2) (1)"
       ],
       "operation": "cut",
-      "name": "Inlay recess (Lid (high tolerance))",
-      "keep_tools": true
+      "name": "Inlay recess (Lid (high tolerance))"
     }
   },
   {

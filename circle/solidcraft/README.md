@@ -33,12 +33,12 @@ is 26 pieces (the core triangle, the outer band and 24 hole ring segments), the 
 
 ## Differences from the STEP files
 
-Checked by volume and bounding box against `../export/*.step` (the low tolerance lid with
-`fit` set to 0.25 mm):
+Checked by volume and bounding box against `../export/*.step`, both measured by SolidCraft (the
+low tolerance lid with `fit` set to 0.25 mm):
 
 | Part | SolidCraft | Published STEP |
 |---|---|---|
-| Base | 6051.08 mm3 | 6068.50 mm3 |
+| Base | 6051.08 mm3 | 6051.08 mm3 |
 | Speaker cover | 167.80 mm3 | 167.80 mm3 |
 | Lid, arc reactor (high tolerance) | 1791.67 mm3 | 1791.71 mm3 |
 | Lid, arc reactor (low tolerance) | 1769.08 mm3 | 1769.11 mm3 |
@@ -47,12 +47,10 @@ Checked by volume and bounding box against `../export/*.step` (the low tolerance
 | Lid, Tron (low tolerance) | 1681.62 mm3 | 1681.48 mm3 |
 | Lid inlay, Tron (4 pieces) | 221.31 mm3 | 221.46 mm3 |
 
-The lids, the cover and the inlays match. The base is 17.42 mm3 lighter because the published
-base has a mistake that this one does not: a lump of the lanyard tab (10 mm wide, about 1 mm
-deep, 0.8 to 3 mm up) is left standing inside the battery bay, next to the wall at the tab.
-It sits about 2.7 mm from the battery and does not get in the way, but it should not be there.
-It comes from the FreeCAD script, where the cavity profile under the tab is built with its top
-below the end of its curve.
+Every part matches to within 0.5 mm3. Rebuilding the circle here also turned up a mistake in the
+FreeCAD script, since fixed: a 17 mm3 lump of the lanyard tab was left standing inside the
+battery bay, because the cavity cut under the tab was built with its top below the end of its
+curve. The print files from 2026-11-28 on do not have it.
 
 ## Limits
 

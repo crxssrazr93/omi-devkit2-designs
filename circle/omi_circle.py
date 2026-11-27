@@ -195,7 +195,9 @@ def base_outer():
 
 def cavity(h):
     """Inside of the base: R_IN cylinder above the floor, following the curved back."""
-    inner = revolve_profile(_quarter(R_OUT - BOT_T - BOT_A, BOT_B, BOT_A, BOT_B - FLOOR), h, FLOOR)
+    # revolved to at least the curve's end: a profile topped below it folds back on itself
+    # (that left a lump of the lanyard tab inside the battery bay)
+    inner = revolve_profile(_quarter(R_OUT - BOT_T - BOT_A, BOT_B, BOT_A, BOT_B - FLOOR), max(h, BOT_B), FLOOR)
     return inner.common(cyl(R_IN, h, z=FLOOR))
 
 

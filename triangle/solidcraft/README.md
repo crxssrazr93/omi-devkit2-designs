@@ -42,26 +42,26 @@ The speaker seal is Omi's file as it is.
 
 ## Differences from the STEP files
 
-Checked by volume and bounding box against `../export/*.step`:
+Checked by volume and bounding box against `../export/*.step`, both measured by SolidCraft:
 
 | Part | SolidCraft | Published STEP |
 |---|---|---|
 | Base | 4778.28 mm3 | 4778.28 mm3 |
 | Speaker seal | 175.42 mm3 | 175.42 mm3 |
 | Lid, arc reactor (high tolerance) | 1212.74 mm3 | 1212.86 mm3 |
-| Lid, arc reactor (low tolerance) | 1193.32 mm3 | 1194.66 mm3 |
-| Lid inlay, arc reactor | 179.74 and 84.17 mm3 | 178.99 and 83.66 mm3 |
-| Lid, Tron (high tolerance) | 1235.44 mm3 | 1235.45 mm3 |
-| Lid, Tron (low tolerance) | 1216.03 mm3 | 1217.25 mm3 |
-| Lid inlay, Tron | 189.41, 74.79 and 12.08 mm3 | 188.67, 74.31 and 12.08 mm3 |
+| Lid, arc reactor (low tolerance) | 1194.59 mm3 | 1194.66 mm3 |
+| Lid inlay, arc reactor | 178.99 and 83.66 mm3 | 178.99 and 83.66 mm3 |
+| Lid, Tron (high tolerance) | 1235.43 mm3 | 1235.45 mm3 |
+| Lid, Tron (low tolerance) | 1217.28 mm3 | 1217.25 mm3 |
+| Lid inlay, Tron | 188.67, 74.27 and 12.08 mm3 | 188.67, 74.31 and 12.08 mm3 |
 
-The base and the seal match. The inlay bands end at Omi's own groove walls; drawn exactly
-there, the recess cut's side faces would lie on Omi's and the kernel refuses the cut, so those
-edges sit 0.02 mm into Omi's grooves. The inlay pieces are that much bigger (under 1 mm3) and, on
-the low tolerance lid, whose grooves sit a little differently, the recess takes up to 1.3 mm3
-more. The lid and its inlay are cut from the same bodies, so they still fit each other.
-The Tron light bars are a thin extrude of each bar's centre line with round end caps; the
-FreeCAD script grew the line with round joints, so their corners can differ slightly.
+Every part matches to within 0.13 mm3. The inlay bands end at Omi's own groove walls, as in the
+FreeCAD script. On the high tolerance lid those walls are Omi's, and a recess cut exactly there
+would have side faces lying on Omi's, which the kernel refuses. So that lid is cut with a copy of
+the inlay field (the `Recess tool` bodies) whose edges sit 0.02 mm into Omi's grooves, where there
+is only air, so the lid comes out the same. The low tolerance lid's grooves sit elsewhere, and it is
+cut with the inlay itself. The Tron light bars are built from straight pieces with a disc at every
+end and corner, so their joints are round, as in the FreeCAD script.
 
 ## Limits
 
