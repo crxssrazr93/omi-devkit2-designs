@@ -26,8 +26,8 @@ Print it like `../triangle`. On a multi colour printer (AMS, MMU), load the lid 
 
 ## Files
 
-* `build.py` builds this version from `../triangle/omi_triangle_plus.py` with the faceplate set to "tron" (`OMI_TRI_FACE`).
+* `solidcraft/triangle_tron.sc` is the design and the source of the print files (`python3 tools/solidcraft/export.py triangle_tron` from the repo root rewrites `export/`).
 * `export/` holds the print files: `base`, `lid_high_tolerance`, `lid_low_tolerance`, `speaker_seal`, `lid_inlay` (STEP and STL, lids and inlay in Omi's print orientation). Only the lids and the inlay differ from `../triangle`.
-* `omi_triangle_tron.FCStd` is the FreeCAD model, with the components in their real colours.
+* `build.py` and `omi_triangle_tron.FCStd` are the FreeCAD script and model this version started from, kept for reference and no longer kept in step with the `.sc` design.
 
 The faceplate is drawn for this case from scratch, inspired by the disc's look; no geometry from other models is used.

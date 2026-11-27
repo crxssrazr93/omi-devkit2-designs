@@ -43,8 +43,8 @@ They confirmed the stack: BFF board 1.57 mm, SD socket 1.45 mm, XIAO 4.21 mm fro
 
 ## Files
 
-* `omi_circle.py` builds everything. Edit the parameters at the top and run it inside FreeCAD (`exec(open("omi_circle.py").read())`).
-* `omi_circle.FCStd` is the FreeCAD model, including reference blocks for the battery, boards, speaker, button and SD card (group `components_reference`).
+* `solidcraft/circle.sc` is the design and the source of the print files. Change its parameters in [SolidCraft](https://github.com/tangency-labs/solidcraft), then run `python3 tools/solidcraft/export.py circle` from the repo root to rewrite `export/`. See [`solidcraft/README.md`](solidcraft/README.md) for the parameters.
+* `omi_circle.py` is the FreeCAD script the design started from, and `omi_circle.FCStd` its FreeCAD model with reference blocks for the battery, boards, speaker, button and SD card. Both are kept for reference and are no longer kept in step with the `.sc` design.
 * `export/base.step|stl`
 * `export/lid_high_tolerance.step|stl` (0.10 mm fit, friction fit)
 * `export/lid_low_tolerance.step|stl` (0.25 mm fit, glue in place)
@@ -54,9 +54,10 @@ The STL lids are already flipped so the top face goes on the print bed. Print th
 
 ## Measure before printing
 
-Only a few values are not taken from the triangle. Check them with calipers on your parts, change the values in `omi_circle.py` (each is marked `MEASURE`), and rerun the script.
+Only a few values are not taken from the triangle. Check them with calipers on your parts, change the parameters in `solidcraft/circle.sc`, and export the print files again.
 
-* `STACK_GAP`: space between the two board backs for the battery wires
+* `stack_gap`: space between the two board backs for the battery wires
+* `bat_t`, `bat_swell`: battery thickness and the room left for it to swell
 * Nothing else: the mic, reset button and LED positions come from Seeed's XIAO model
 
 Everything else is inherited from the triangle.

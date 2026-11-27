@@ -1,0 +1,85 @@
+"""Write every design's print files (export/*.step and *.stl) from its SolidCraft design.
+
+  python3 tools/solidcraft/export.py [--out DIR] [design ...]       # from the repo root
+
+The .sc designs are the source of the print files. Each part is the bodies named below, written
+where the design has them (the lids already top face down). The low tolerance lid of the circle
+and the rectangle is the same design with `fit` set to 0.25 mm; the triangle has Omi's two lids
+as bodies. With --out the files go to DIR/<design>/ instead of <design>/export/.
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+LOW_FIT = "0.25 mm"
+INLAY = "Lid inlay*"          # every body whose name starts "Lid inlay"
+
+# design folder -> (design file, parts); a part is (file name, bodies, low tolerance run?)
+OWN = [("base", ["Base"], False), ("lid_high_tolerance", ["Lid"], False), ("lid_low_tolerance", ["Lid"], True),
+       ("lid_inlay", [INLAY], False), ("speaker_back_cover", ["Speaker cover"], False)]
+TRI = [("base", ["Base"], False), ("lid_high_tolerance", ["Lid (high tolerance)", "Mic insert"], False),
+       ("lid_low_tolerance", ["Lid (low tolerance)", "Mic insert"], False), ("lid_inlay", [INLAY], False),
+       ("speaker_seal", ["Speaker seal"], False)]
+DESIGNS = {
+    "triangle": ("triangle/solidcraft/triangle.sc", TRI),
+    "triangle_tron": ("triangle_tron/solidcraft/triangle_tron.sc", TRI),
+    "circle": ("circle/solidcraft/circle.sc", OWN),
+    "circle_tron": ("circle_tron/solidcraft/circle_tron.sc", OWN),
+    "rectangle": ("rectangle/solidcraft/rectangle.sc", OWN + [("sd_door", ["SD door"], False)]),
+    "rectangle_502040": ("rectangle_502040/solidcraft/rectangle_502040.sc", OWN + [("sd_door", ["SD door"], False)]),
+}
+
+
+def cli(*args):
+    r = subprocess.run(["solidcraft-cli", *args], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"solidcraft-cli {' '.join(args)} failed:\n{r.stderr[-2000:]}")
+
+
+def body_names(sc, tmp):
+    out = os.path.join(tmp, "eval.json")
+    cli("eval", sc, "--quiet", "--json-out", out)
+    return [b["name"] for b in json.load(open(out))["bodies"]]
+
+
+def export(design, out_dir, tmp):
+    sc, parts = DESIGNS[design]
+    names = body_names(sc, tmp)
+    os.makedirs(out_dir, exist_ok=True)
+    for low in (False, True):
+        cmds = []
+        for fname, bodies, is_low in parts:
+            if is_low != low:
+                continue
+            sel = [n for b in bodies for n in names if (n.startswith(b[:-1]) if b.endswith("*") else n == b)]
+            missing = [b for b in bodies if not b.endswith("*") and b not in names]
+            if missing or not sel:
+                sys.exit(f"{design}: no body {missing or bodies} (bodies: {names})")
+            for ext in ("step", "stl"):
+                p = {"path": os.path.join(out_dir, f"{fname}.{ext}"), "bodies": sel}
+                cmds.append({"command": "file.export", "params": p})
+        if not cmds:
+            continue
+        script = os.path.join(tmp, f"{design}_{int(low)}.json")
+        json.dump(cmds, open(script, "w"), indent=1)
+        cli("run", script, "--in", sc, "--quiet", *(["--param", f"fit={LOW_FIT}"] if low else []))
+    print(f"{design}: {len(parts)} parts -> {os.path.relpath(out_dir, ROOT)}")
+
+
+def main():
+    args = sys.argv[1:]
+    out = None
+    if "--out" in args:
+        i = args.index("--out")
+        out = os.path.abspath(args[i + 1])
+        del args[i:i + 2]
+    with tempfile.TemporaryDirectory() as tmp:
+        for d in args or DESIGNS:
+            export(d, os.path.join(out, d) if out else os.path.join(ROOT, d, "export"), tmp)
+
+
+if __name__ == "__main__":
+    main()

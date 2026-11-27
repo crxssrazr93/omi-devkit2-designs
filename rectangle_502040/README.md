@@ -20,6 +20,6 @@ Measure the actual battery before printing. 502040 cells vary by about 1 mm in l
 
 ## Files
 
-* `build.py` builds this version from `../rectangle/omi_rect.py` with the battery set to 502040.
+* `solidcraft/rectangle_502040.sc` is the design and the source of the print files (`python3 tools/solidcraft/export.py rectangle_502040` from the repo root rewrites `export/`).
 * `export/` holds the print files: `base`, `lid_high_tolerance`, `lid_low_tolerance`, `speaker_back_cover`, `sd_door`, `lid_inlay` (black web inlay; STEP and STL, lids already turned top face down).
-* `omi_rect_502040.FCStd` is the FreeCAD model with the components as references.
+* `build.py` and `omi_rect_502040.FCStd` are the FreeCAD script and model this version started from, kept for reference and no longer kept in step with the `.sc` design.

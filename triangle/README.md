@@ -55,3 +55,5 @@ So the triangle lid already has a reset hole (press it with a SIM tool or paperc
 ## Files
 
 * `export/base`, `lid_high_tolerance`, `lid_low_tolerance` (in Omi's print orientation), `lid_inlay` (dark second colour, same orientation as the lids), `speaker_seal` (unchanged). The base now carries the speaker grille.
+* `solidcraft/triangle.sc` is the design and the source of the print files (`python3 tools/solidcraft/export.py triangle` from the repo root rewrites `export/`). See [`solidcraft/README.md`](solidcraft/README.md) for what can be changed in it.
+* `omi_triangle_plus.py` is the FreeCAD script the design started from, kept for reference and no longer kept in step with the `.sc` design.

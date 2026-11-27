@@ -26,8 +26,8 @@ Print it like `../circle`. On a multi colour printer (AMS, MMU), load the lid an
 
 ## Files
 
-* `build.py` builds this version from `../circle/omi_circle.py` with the faceplate set to "tron" (`OMI_CIRCLE_FACE`).
+* `solidcraft/circle_tron.sc` is the design and the source of the print files (`python3 tools/solidcraft/export.py circle_tron` from the repo root rewrites `export/`).
 * `export/` holds the print files: `base`, `lid_high_tolerance`, `lid_low_tolerance`, `speaker_back_cover`, `lid_inlay` (STEP and STL, lids already turned top face down). Only the lid and the inlay differ from `../circle`.
-* `omi_circle_tron.FCStd` is the FreeCAD model, with the components in their real colours.
+* `build.py` and `omi_circle_tron.FCStd` are the FreeCAD script and model this version started from, kept for reference and no longer kept in step with the `.sc` design.
 
 The faceplate is drawn for this case from scratch, inspired by the disc's look; no geometry from other models is used.

@@ -36,7 +36,8 @@ A spider web is cut into the lid top as grooves 0.6 mm wide and 0.4 mm deep. The
 
 ## Files
 
-* `omi_rect.py` builds everything; run it inside FreeCAD.
+* `solidcraft/rectangle.sc` is the design and the source of the print files. Change its parameters in [SolidCraft](https://github.com/tangency-labs/solidcraft), then run `python3 tools/solidcraft/export.py rectangle` from the repo root to rewrite `export/`. See [`solidcraft/README.md`](solidcraft/README.md) for the parameters.
+* `omi_rect.py` is the FreeCAD script the design started from, kept for reference and no longer kept in step with the `.sc` design.
 * `export/base`, `lid_high_tolerance`, `lid_low_tolerance`, `speaker_back_cover`, `sd_door`, `lid_inlay` (STEP and STL; lids and the inlay are flipped for printing; the door prints as it is, outside face on the bed).
 
 ## Assembly differences from the triangle guide

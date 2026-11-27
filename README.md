@@ -33,13 +33,11 @@ The same parts as Omi's Triangle v2 with memory (see [Omi's guide](https://githu
 
 The lids print top face down. The faceplate is a second colour: on a multi colour printer (AMS, MMU) load the lid and its `lid_inlay` together as one object and give the inlay the second filament; on a single colour printer, print the lid alone and paint the recessed areas. Everything else is in each design's README.
 
-## Rebuilding from the scripts
+## Changing a design (SolidCraft)
 
-The designs are FreeCAD Python scripts (FreeCAD 1.0). The FreeCAD model files (`.FCStd`) that the design READMEs mention are not included, because they embed the board models; the scripts rebuild them. The board models are not included (see [NOTICE.md](NOTICE.md)): put Seeed's XIAO nRF52840 STEP and Adafruit's 5769 STEP in `circle/parts/` and `rectangle/parts/` as `xiao_nrf52840_v15.step` and `audio_bff_5769.step`. The triangle also needs Omi's repository cloned into `omi-src/` next to these folders. The scripts were written on one machine and some paths at the top of them point there; change them to your own.
+Each design folder has `solidcraft/` with the case as a [SolidCraft](https://github.com/tangency-labs/solidcraft) design (`.sc`, SolidCraft 0.50) that keeps its feature history, driven by named parameters such as the lid fit, the wall and floor thicknesses, the tab and the faceplate grooves. These designs are the source of the print files: change a parameter, then run `python3 tools/solidcraft/export.py <folder>` from the repo root and it rewrites that folder's `export/`. The rectangle and circle are rebuilt in full. The triangle is Omi's own case, published as STEP files without history, so Omi's shapes come in as solids and our additions (tab, grille, snap bumps, faceplate) are the features. Each `solidcraft/README.md` lists the parameters; the generators that wrote the designs are in [`tools/solidcraft/`](tools/solidcraft).
 
-## Parametric versions (SolidCraft)
-
-Each design folder also has `solidcraft/` with the case as a [SolidCraft](https://github.com/tangency-labs/solidcraft) design (`.sc`, SolidCraft 0.50) that keeps its feature history, driven by named parameters such as the lid fit, the wall and floor thicknesses, the tab and the faceplate grooves. The rectangle and circle are rebuilt in full. The triangle is Omi's own case, published as STEP files without history, so Omi's shapes come in as solids and our additions (tab, grille, snap bumps, faceplate) are the features. Each `solidcraft/README.md` lists the parameters and how the design compares with the STEP files; the generators are in [`tools/solidcraft/`](tools/solidcraft). The STEP and STL files in `export/` stay the print files.
+The designs started as FreeCAD Python scripts (FreeCAD 1.0), which are still in each folder for reference but are no longer kept in step. The renders and sheets were made from them in FreeCAD, with the makers' board models, which are not included here (see [NOTICE.md](NOTICE.md)).
 
 ## Licence
 
