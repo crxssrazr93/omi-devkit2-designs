@@ -16,7 +16,7 @@ The same thin rectangle as `../rectangle`, built around a 502040 LiPo (5.0 x 20 
 
 Everything else is identical: the thickness, the spider web faceplate with its black inlay, the microSD door in the back, the phone style speaker grille in the end wall, the snap fit lid and the lanyard tab. Assembly is the same as in `../rectangle/README.md`.
 
-Measure the actual battery before printing. 502040 cells vary by about 1 mm in length depending on the protection board; if yours is longer than 40.5 mm, change its length in `BAT_L` (in `../rectangle/omi_rect.py`, the `"502040"` entry) and rebuild.
+Measure the actual battery before printing. 502040 cells vary by about 1 mm in length depending on the protection board; if yours is longer than 40.5 mm, change `bat_l` in `solidcraft/rectangle_502040.sc` and export again (`python3 tools/solidcraft/export.py rectangle_502040`).
 
 ## Files
 
