@@ -1,0 +1,31 @@
+[
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "Base",
+    "Lid",
+    "Lid inlay",
+    "Speaker cover",
+    "SD door"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": "180 deg",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "translate": [
+    "(in_x0 + in_x1)/2",
+    "(in_y0 + in_y1)/2 - 0.20598 mm",
+    "0 mm"
+   ],
+   "name": "Place (lanyard tab +y, as the published STEP files)"
+  }
+ }
+]

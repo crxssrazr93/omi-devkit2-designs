@@ -1,0 +1,261 @@
+[
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "omi_x",
+   "expression": "0 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "omi_y",
+   "expression": "0 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lid_top",
+   "expression": "13.400000 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_w",
+   "expression": "10 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_reach",
+   "expression": "6.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_t",
+   "expression": "3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_slot_l",
+   "expression": "5.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_slot_h",
+   "expression": "2.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_slot_off",
+   "expression": "1.7 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_edge_r",
+   "expression": "0.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_embed",
+   "expression": "3.500000 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_trim",
+   "expression": "0.3176 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_x",
+   "expression": "-16.443000 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_y",
+   "expression": "14.489000 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_a",
+   "expression": "-150.001549502 deg"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "floor_t",
+   "expression": "0.7 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "back_hole_r",
+   "expression": "0.68 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "back_hole_z",
+   "expression": "9.275 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "wall_t",
+   "expression": "3.9 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grille_l",
+   "expression": "8.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grille_h",
+   "expression": "4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grille_zc",
+   "expression": "5.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grille_d",
+   "expression": "0.85 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grille_recess",
+   "expression": "0.3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pocket_y0",
+   "expression": "0.9 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pocket_y1",
+   "expression": "2.3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pocket_z0",
+   "expression": "3.3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pocket_z1",
+   "expression": "7.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "channel_y0",
+   "expression": "2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "channel_y1",
+   "expression": "5.7 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "channel_z0",
+   "expression": "2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "channel_z1",
+   "expression": "4.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "snap_r",
+   "expression": "0.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "groove_w",
+   "expression": "0.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "groove_d",
+   "expression": "0.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "inlay_d",
+   "expression": "0.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "hole_rim",
+   "expression": "1.2 mm"
+  }
+ }
+]

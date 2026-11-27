@@ -1,0 +1,142 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "(door_x1 + 0.6 mm - in_x0)",
+   "width": "rail_w",
+   "height": "(rail_top - floor_t)",
+   "center": [
+    "in_x0 + (door_x1 + 0.6 mm - in_x0)/2",
+    "door_y0 - rail_w/2",
+    "floor_t + (rail_top - floor_t)/2"
+   ],
+   "operation": "join",
+   "name": "Door rail (near)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "(door_x1 + 0.6 mm - in_x0)",
+   "width": "rail_w",
+   "height": "(rail_top - floor_t)",
+   "center": [
+    "in_x0 + (door_x1 + 0.6 mm - in_x0)/2",
+    "door_y1 + rail_w/2",
+    "floor_t + (rail_top - floor_t)/2"
+   ],
+   "operation": "join",
+   "name": "Door rail (far)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "door_x1 - (in_x0 - wall) + 1 mm",
+   "width": "door_y1 - door_y0",
+   "height": "floor_t + 1 mm",
+   "center": [
+    "((in_x0 - wall) - 1 mm + door_x1)/2",
+    "(door_y0 + door_y1)/2",
+    "(floor_t - 1 mm)/2"
+   ],
+   "operation": "cut",
+   "name": "Door opening in the floor",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "wall + 1.01 mm",
+   "width": "door_y1 - door_y0 + 2*(F + c)",
+   "height": "slot_h + 1 mm",
+   "center": [
+    "((in_x0 - wall) - 1 mm + in_x0 + 0.01 mm)/2",
+    "(door_y0 + door_y1)/2",
+    "(slot_h - 1 mm)/2"
+   ],
+   "operation": "cut",
+   "name": "Door wall slot",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "(door_x1 - in_x0 + 0.01 mm)",
+   "width": "F + c",
+   "height": "groove_top - floor_t",
+   "center": [
+    "in_x0 - 0.01 mm + (door_x1 - in_x0 + 0.01 mm)/2",
+    "door_y0 - (F + c)/2",
+    "(floor_t + groove_top)/2"
+   ],
+   "operation": "cut",
+   "name": "Door groove (near)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "dr + 0.05 mm",
+   "center": [
+    "door_x1 - 2 mm",
+    "door_y0 - (F + c)/2",
+    "groove_top"
+   ],
+   "operation": "cut",
+   "targets": [
+    "Base"
+   ],
+   "name": "Door detent dimple (near)"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "(door_x1 - in_x0 + 0.01 mm)",
+   "width": "F + c",
+   "height": "groove_top - floor_t",
+   "center": [
+    "in_x0 - 0.01 mm + (door_x1 - in_x0 + 0.01 mm)/2",
+    "door_y1 + (F + c)/2",
+    "(floor_t + groove_top)/2"
+   ],
+   "operation": "cut",
+   "name": "Door groove (far)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "dr + 0.05 mm",
+   "center": [
+    "door_x1 - 2 mm",
+    "door_y1 + (F + c)/2",
+    "groove_top"
+   ],
+   "operation": "cut",
+   "targets": [
+    "Base"
+   ],
+   "name": "Door detent dimple (far)"
+  }
+ }
+]

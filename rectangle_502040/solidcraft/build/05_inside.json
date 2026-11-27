@@ -1,0 +1,562 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "bff_x1 - bff_x0 - 2 mm",
+   "width": "1 mm",
+   "height": "(wire_gap - 0.3 mm)",
+   "center": [
+    "(bff_x0 + bff_x1)/2",
+    "board_top_y - 0.6 mm",
+    "floor_t + (wire_gap - 0.3 mm)/2"
+   ],
+   "operation": "join",
+   "name": "BFF rail (USB end)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "xiao_x1 - xiao_x0 - 6 mm",
+   "width": "1 mm",
+   "height": "(wire_gap - 0.3 mm)",
+   "center": [
+    "(xiao_x0 + xiao_x1)/2",
+    "board_top_y - 0.6 mm",
+    "floor_t + (wire_gap - 0.3 mm)/2"
+   ],
+   "operation": "join",
+   "name": "XIAO rail (USB end)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "bff_x1 - bff_x0 - 2 mm",
+   "width": "1 mm",
+   "height": "(wire_gap - 0.3 mm)",
+   "center": [
+    "(bff_x0 + bff_x1)/2",
+    "board_bot_y + 0.6 mm",
+    "floor_t + (wire_gap - 0.3 mm)/2"
+   ],
+   "operation": "join",
+   "name": "BFF rail (far end)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "xiao_x1 - xiao_x0 - 6 mm",
+   "width": "1 mm",
+   "height": "(wire_gap - 0.3 mm)",
+   "center": [
+    "(xiao_x0 + xiao_x1)/2",
+    "board_bot_y + 0.6 mm",
+    "floor_t + (wire_gap - 0.3 mm)/2"
+   ],
+   "operation": "join",
+   "name": "XIAO rail (far end)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.8 mm",
+   "width": "14 mm",
+   "height": "1 mm",
+   "center": [
+    "bat_cx - 10.8 mm",
+    "bat_cy + 6 mm",
+    "floor_t + 0.5 mm"
+   ],
+   "operation": "join",
+   "name": "Battery rib (lane side)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "14 mm",
+   "width": "0.8 mm",
+   "height": "1 mm",
+   "center": [
+    "bat_cx",
+    "bat_cy - bat_l/2 - 0.7 mm",
+    "floor_t + 0.5 mm"
+   ],
+   "operation": "join",
+   "name": "Battery rib (far end)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "(spk_w + 0.4 mm + 2*spk_wall)",
+   "width": "(spk_l + 0.4 mm + 2*spk_wall)",
+   "height": "spk_box_top - floor_t",
+   "center": [
+    "spk_cx",
+    "spk_cy",
+    "(floor_t + spk_box_top)/2"
+   ],
+   "operation": "join",
+   "name": "Speaker box",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "spk_w + 0.4 mm",
+   "width": "spk_l + 0.4 mm",
+   "height": "(spk_box_top - spk_ledge_z + 1 mm)",
+   "center": [
+    "spk_cx",
+    "spk_cy",
+    "spk_ledge_z + (spk_box_top - spk_ledge_z + 1 mm)/2"
+   ],
+   "operation": "cut",
+   "name": "Speaker pocket",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "spk_w - 1.6 mm",
+   "width": "spk_l - 1.6 mm",
+   "height": "spk_pit",
+   "center": [
+    "spk_cx",
+    "spk_cy",
+    "floor_t + spk_pit/2"
+   ],
+   "operation": "cut",
+   "name": "Speaker pit",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Grille recess",
+   "offset": "in_y0 - wall"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "spk_cx - ((grille_l)/2 - (grille_h)/2)",
+     "(-grille_zc) + ((grille_h)/2)"
+    ],
+    [
+     "spk_cx + ((grille_l)/2 - (grille_h)/2)",
+     "(-grille_zc) + ((grille_h)/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "spk_cx + ((grille_l)/2 - (grille_h)/2)",
+     "(-grille_zc) - ((grille_h)/2)"
+    ],
+    [
+     "spk_cx - ((grille_l)/2 - (grille_h)/2)",
+     "(-grille_zc) - ((grille_h)/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "spk_cx + ((grille_l)/2 - (grille_h)/2)",
+    "(-grille_zc)"
+   ],
+   "start": "l1.end",
+   "end": "l2.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "spk_cx - ((grille_l)/2 - (grille_h)/2)",
+    "(-grille_zc)"
+   ],
+   "start": "l2.end",
+   "end": "l1.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "grille_recess",
+   "operation": "cut",
+   "targets": [
+    "Base"
+   ],
+   "name": "Grille recess"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Grille holes",
+   "offset": "(in_y0 - plenum_t - 0.05 mm) + 0.3 mm"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx - 1.80000 mm",
+    "-(grille_zc - 0.51962 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx - 0.60000 mm",
+    "-(grille_zc - 0.51962 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx + 0.60000 mm",
+    "-(grille_zc - 0.51962 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx + 1.80000 mm",
+    "-(grille_zc - 0.51962 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx - 2.40000 mm",
+    "-(grille_zc + 0.51962 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx - 1.20000 mm",
+    "-(grille_zc + 0.51962 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx",
+    "-(grille_zc + 0.51962 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx + 1.20000 mm",
+    "-(grille_zc + 0.51962 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx + 2.40000 mm",
+    "-(grille_zc + 0.51962 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2 mm",
+   "direction": "negative",
+   "operation": "cut",
+   "targets": [
+    "Base"
+   ],
+   "name": "Grille holes"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "grille_l - 0.6 mm",
+   "width": "plenum_t",
+   "height": "(grille_zc + grille_h/2 - 0.2 mm - floor_t - 0.4 mm)",
+   "center": [
+    "spk_cx",
+    "(in_y0 - plenum_t - 0.05 mm) + plenum_t/2",
+    "floor_t + 0.4 mm + (grille_zc + grille_h/2 - 0.2 mm - floor_t - 0.4 mm)/2"
+   ],
+   "operation": "cut",
+   "name": "Grille air pocket",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "spk_w - 1.6 mm",
+   "width": "4 mm",
+   "height": "spk_pit",
+   "center": [
+    "spk_cx",
+    "(in_y0 - plenum_t - 0.05 mm) + plenum_t/2 + 2 mm",
+    "floor_t + spk_pit/2"
+   ],
+   "operation": "cut",
+   "name": "Grille channel",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3 mm",
+   "width": "1.6 mm",
+   "height": "1 mm",
+   "center": [
+    "spk_cx + (spk_w + 0.4 mm + 2*spk_wall)/2 - 0.5 mm",
+    "spk_cy + 4 mm",
+    "spk_box_top - 0.5 mm"
+   ],
+   "operation": "cut",
+   "name": "Speaker wire notch",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "snap_r",
+   "center": [
+    "in_x0 - (tongue_t - snap_r + snap_proud)",
+    "(in_y0 + in_y1)/2 - 10 mm",
+    "((wall_top + tongue_top)/2)"
+   ],
+   "operation": "join",
+   "targets": [
+    "Base"
+   ],
+   "name": "Snap bump 1"
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "snap_r",
+   "center": [
+    "in_x0 - (tongue_t - snap_r + snap_proud)",
+    "(in_y0 + in_y1)/2 + 10 mm",
+    "((wall_top + tongue_top)/2)"
+   ],
+   "operation": "join",
+   "targets": [
+    "Base"
+   ],
+   "name": "Snap bump 2"
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "snap_r",
+   "center": [
+    "in_x1 + (tongue_t - snap_r + snap_proud)",
+    "(in_y0 + in_y1)/2 - 10 mm",
+    "((wall_top + tongue_top)/2)"
+   ],
+   "operation": "join",
+   "targets": [
+    "Base"
+   ],
+   "name": "Snap bump 3"
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "snap_r",
+   "center": [
+    "in_x1 + (tongue_t - snap_r + snap_proud)",
+    "(in_y0 + in_y1)/2 + 10 mm",
+    "((wall_top + tongue_top)/2)"
+   ],
+   "operation": "join",
+   "targets": [
+    "Base"
+   ],
+   "name": "Snap bump 4"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "USB opening",
+   "offset": "in_y1 - 2 mm"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "0 mm - ((usb_w)/2 - (usb_h)/2)",
+     "(-(z_board + 0.9 mm + 1.65 mm)) + ((usb_h)/2)"
+    ],
+    [
+     "0 mm + ((usb_w)/2 - (usb_h)/2)",
+     "(-(z_board + 0.9 mm + 1.65 mm)) + ((usb_h)/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "0 mm + ((usb_w)/2 - (usb_h)/2)",
+     "(-(z_board + 0.9 mm + 1.65 mm)) - ((usb_h)/2)"
+    ],
+    [
+     "0 mm - ((usb_w)/2 - (usb_h)/2)",
+     "(-(z_board + 0.9 mm + 1.65 mm)) - ((usb_h)/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "0 mm + ((usb_w)/2 - (usb_h)/2)",
+    "(-(z_board + 0.9 mm + 1.65 mm))"
+   ],
+   "start": "l1.end",
+   "end": "l2.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "0 mm - ((usb_w)/2 - (usb_h)/2)",
+    "(-(z_board + 0.9 mm + 1.65 mm))"
+   ],
+   "start": "l2.end",
+   "end": "l1.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "8 mm",
+   "operation": "cut",
+   "targets": [
+    "Base"
+   ],
+   "name": "USB opening"
+  }
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "(spk_w + 0.4 mm + 2*spk_wall)",
+   "width": "(spk_l + 0.4 mm + 2*spk_wall)",
+   "height": "(ceil_z - spk_box_top - 0.1 mm)",
+   "center": [
+    "spk_cx",
+    "spk_cy",
+    "spk_box_top + (ceil_z - spk_box_top - 0.1 mm)/2"
+   ],
+   "operation": "new",
+   "name": "Speaker seal plate",
+   "body_name": "Speaker cover"
+  }
+ }
+]

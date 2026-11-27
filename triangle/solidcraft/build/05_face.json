@@ -1,0 +1,785 @@
+[
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "Lid (high tolerance)",
+    "Lid (low tolerance)"
+   ],
+   "matrix": [
+    [
+     0.5,
+     0.866025403784,
+     0.0,
+     -24.2520314764
+    ],
+    [
+     0.866025403784,
+     -0.5,
+     0.0,
+     28.0076997047
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     13.4
+    ]
+   ],
+   "name": "Lids onto the base (faceplate frame)"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Faceplate grooves",
+   "offset": "lid_top - groove_d"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "omi_x - 20.080000 mm",
+     "omi_y + 29.431308 mm"
+    ],
+    [
+     "omi_x - 20.080000 mm",
+     "omi_y + 26.588584 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l1.end",
+    [
+     "omi_x - 7.228932 mm",
+     "omi_y + 4.321786 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l2.end",
+    [
+     "omi_x - 4.761941 mm",
+     "omi_y + 2.900000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l3.end",
+    [
+     "omi_x + 4.760783 mm",
+     "omi_y + 2.900000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l4.end",
+    [
+     "omi_x + 7.218595 mm",
+     "omi_y + 4.320922 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l5.end",
+    [
+     "omi_x + 20.080000 mm",
+     "omi_y + 26.588863 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l6.end",
+    [
+     "omi_x + 20.080000 mm",
+     "omi_y + 29.431308 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l7.end",
+    [
+     "omi_x + 15.319025 mm",
+     "omi_y + 37.678160 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l8.end",
+    [
+     "omi_x + 12.851941 mm",
+     "omi_y + 39.100000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l9.end",
+    [
+     "omi_x - 12.860783 mm",
+     "omi_y + 39.100000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l10.end",
+    [
+     "omi_x - 15.318446 mm",
+     "omi_y + 37.679164 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l11.end",
+    "l1.start"
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "omi_x",
+     "omi_y + 18.830000 mm"
+    ],
+    [
+     "omi_x + 3.897114 mm",
+     "omi_y + 25.580000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l13.end",
+    [
+     "omi_x - 3.897114 mm",
+     "omi_y + 25.580000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l14.end",
+    "l13.start"
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "groove_d + 1 mm",
+   "operation": "cut",
+   "name": "Faceplate grooves (Lid (high tolerance))",
+   "targets": [
+    "Lid (high tolerance)"
+   ],
+   "sketch": "Faceplate grooves",
+   "thin": true,
+   "thickness": "groove_w",
+   "side": "center",
+   "curves": [
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "l5",
+    "l6",
+    "l7",
+    "l8",
+    "l9",
+    "l10",
+    "l11",
+    "l12",
+    "l13",
+    "l14",
+    "l15"
+   ]
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "groove_d + 1 mm",
+   "operation": "cut",
+   "name": "Faceplate grooves (Lid (low tolerance))",
+   "targets": [
+    "Lid (low tolerance)"
+   ],
+   "sketch": "Faceplate grooves",
+   "thin": true,
+   "thickness": "groove_w",
+   "side": "center",
+   "curves": [
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "l5",
+    "l6",
+    "l7",
+    "l8",
+    "l9",
+    "l10",
+    "l11",
+    "l12",
+    "l13",
+    "l14",
+    "l15"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Inlay field",
+   "offset": "lid_top - inlay_d"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "omi_x - 19.780000 mm",
+     "omi_y + 29.350929 mm"
+    ],
+    [
+     "omi_x - 19.780000 mm",
+     "omi_y + 26.668943 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l1.end",
+    [
+     "omi_x - 7.009357 mm",
+     "omi_y + 4.541496 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l2.end",
+    [
+     "omi_x - 4.681681 mm",
+     "omi_y + 3.200000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l3.end",
+    [
+     "omi_x + 4.680305 mm",
+     "omi_y + 3.200000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l4.end",
+    [
+     "omi_x + 6.998956 mm",
+     "omi_y + 4.540470 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l5.end",
+    [
+     "omi_x + 19.780000 mm",
+     "omi_y + 26.669275 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l6.end",
+    [
+     "omi_x + 19.780000 mm",
+     "omi_y + 29.350929 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l7.end",
+    [
+     "omi_x + 15.099468 mm",
+     "omi_y + 37.458440 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l8.end",
+    [
+     "omi_x + 12.771681 mm",
+     "omi_y + 38.800000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l9.end",
+    [
+     "omi_x - 12.780305 mm",
+     "omi_y + 38.800000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l10.end",
+    [
+     "omi_x - 15.098780 mm",
+     "omi_y + 37.459632 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l11.end",
+    "l1.start"
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "omi_x - 3.738452 mm",
+     "omi_y + 7.520000 mm"
+    ],
+    [
+     "omi_x - 15.566904 mm",
+     "omi_y + 28.009995 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l13.end",
+    [
+     "omi_x - 11.828458 mm",
+     "omi_y + 34.480000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l14.end",
+    [
+     "omi_x + 11.828458 mm",
+     "omi_y + 34.480000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l15.end",
+    [
+     "omi_x + 15.566902 mm",
+     "omi_y + 28.010000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l16.end",
+    [
+     "omi_x + 3.728457 mm",
+     "omi_y + 7.520000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l17.end",
+    "l13.start"
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "omi_x + 9.421513 mm",
+     "omi_y + 30.320000 mm"
+    ],
+    [
+     "omi_x - 9.431556 mm",
+     "omi_y + 30.320000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l19.end",
+    [
+     "omi_x - 10.763087 mm",
+     "omi_y + 28.009995 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l20.end",
+    [
+     "omi_x - 1.341551 mm",
+     "omi_y + 11.680000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l21.end",
+    [
+     "omi_x + 1.331545 mm",
+     "omi_y + 11.680000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l22.end",
+    [
+     "omi_x + 10.763112 mm",
+     "omi_y + 28.010028 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l23.end",
+    "l19.start"
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "omi_x",
+     "omi_y + 18.230000 mm"
+    ],
+    [
+     "omi_x + 4.416730 mm",
+     "omi_y + 25.880000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l25.end",
+    [
+     "omi_x - 4.416730 mm",
+     "omi_y + 25.880000 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "l26.end",
+    "l25.start"
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "inlay_d",
+   "operation": "new",
+   "name": "Inlay field",
+   "body_name": "Lid inlay"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Hole rims",
+   "offset": "lid_top - 2 mm"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "omi_x - 4.050000 mm",
+    "omi_y + 38.110000 mm"
+   ],
+   "radius": "hole_rim"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "omi_x - 18.470000 mm",
+    "omi_y + 29.790000 mm"
+   ],
+   "radius": "hole_rim"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "omi_x - 13.370000 mm",
+    "omi_y + 19.690000 mm"
+   ],
+   "radius": "hole_rim"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "5 mm",
+   "operation": "cut",
+   "name": "Hole rims",
+   "targets": [
+    "Lid inlay",
+    "Lid inlay (2)"
+   ]
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Lid (high tolerance)",
+   "tools": [
+    "Lid inlay",
+    "Lid inlay (2)"
+   ],
+   "operation": "cut",
+   "name": "Inlay recess (Lid (high tolerance))",
+   "keep_tools": true
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Lid (low tolerance)",
+   "tools": [
+    "Lid inlay",
+    "Lid inlay (2)"
+   ],
+   "operation": "cut",
+   "name": "Inlay recess (Lid (low tolerance))",
+   "keep_tools": true
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "Lid (high tolerance)",
+    "Lid (low tolerance)"
+   ],
+   "matrix": [
+    [
+     0.5,
+     0.866025403784,
+     0.0,
+     -12.1293637077
+    ],
+    [
+     0.866025403784,
+     -0.5,
+     0.0,
+     35.0067252043
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     13.4
+    ]
+   ],
+   "name": "Lids back to Omi's print orientation"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "Lid inlay",
+    "Lid inlay (2)"
+   ],
+   "matrix": [
+    [
+     0.5,
+     0.866025403784,
+     0.0,
+     -12.1293637077
+    ],
+    [
+     0.866025403784,
+     -0.5,
+     0.0,
+     35.0067252043
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     13.4
+    ]
+   ],
+   "name": "Inlay to the lids' print orientation"
+  }
+ }
+]

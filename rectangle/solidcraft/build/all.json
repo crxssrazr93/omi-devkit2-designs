@@ -1,0 +1,5550 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "floor_t",
+      "expression": "0.8 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "wire_gap",
+      "expression": "1 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "z_board",
+      "expression": "floor_t + wire_gap"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "ceil_z",
+      "expression": "z_board + 4.6 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "lid_skin",
+      "expression": "1 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "z_top",
+      "expression": "ceil_z + lid_skin"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tongue_t",
+      "expression": "0.9 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "rim_t",
+      "expression": "0.95 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "rim_h",
+      "expression": "1.5 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "fit_hi",
+      "expression": "0.1 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "fit",
+      "expression": "0.1 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "wall_top",
+      "expression": "ceil_z - rim_h"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tongue_top",
+      "expression": "ceil_z - 0.2 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "bat_l",
+      "expression": "30.5 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "in_x0",
+      "expression": "-27.2 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "in_x1",
+      "expression": "9.4 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "in_y0",
+      "expression": "-56 mm - (bat_l - 30.5 mm)"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "in_y1",
+      "expression": "0.4 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "in_r",
+      "expression": "1.5 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "er_top",
+      "expression": "1.8 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "board_top_y",
+      "expression": "0 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "board_bot_y",
+      "expression": "-21 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "xiao_x0",
+      "expression": "-8.89 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "xiao_x1",
+      "expression": "8.89 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "bff_x0",
+      "expression": "-26.77 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "bff_x1",
+      "expression": "-8.99 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "bat_cx",
+      "expression": "-1.1 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "bat_cy",
+      "expression": "-37 mm - (bat_l - 30.5 mm)/2"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tab_w",
+      "expression": "10 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tab_reach",
+      "expression": "6.5 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tab_t",
+      "expression": "3 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tab_slot_l",
+      "expression": "5.5 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tab_slot_h",
+      "expression": "2.6 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tab_slot_off",
+      "expression": "1.7 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tab_edge_r",
+      "expression": "0.5 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "spk_l",
+      "expression": "16 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "spk_w",
+      "expression": "9 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "spk_t",
+      "expression": "3 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "spk_cx",
+      "expression": "-19.3 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "spk_cy",
+      "expression": "-46.7 mm - (bat_l - 30.5 mm)"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "spk_wall",
+      "expression": "1 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "spk_pit",
+      "expression": "1 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "spk_back",
+      "expression": "0.8 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "spk_ledge_z",
+      "expression": "floor_t + spk_pit"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "spk_box_top",
+      "expression": "spk_ledge_z + spk_t + spk_back"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "grille_l",
+      "expression": "7.4 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "grille_h",
+      "expression": "2.4 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "grille_zc",
+      "expression": "3.4 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "grille_d",
+      "expression": "0.8 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "grille_recess",
+      "expression": "0.3 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "plenum_t",
+      "expression": "1 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "usb_w",
+      "expression": "9.6 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "usb_h",
+      "expression": "3.9 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "mic_x",
+      "expression": "4.6 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "mic_y",
+      "expression": "board_bot_y + 1.55 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "led_x",
+      "expression": "5.7 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "led_y0",
+      "expression": "-2.84 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "led_y1",
+      "expression": "-0.68 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "reset_x",
+      "expression": "-5.72 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "reset_y",
+      "expression": "-1.92 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "btn_x",
+      "expression": "-5.4 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "btn_y",
+      "expression": "-12 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "hole_d",
+      "expression": "1.5 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "reset_hole_d",
+      "expression": "1.2 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "flex_r",
+      "expression": "4.2 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "snap_r",
+      "expression": "0.6 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "snap_proud",
+      "expression": "0.3 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "wall",
+      "expression": "tongue_t + fit_hi + rim_t"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "er",
+      "expression": "2 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "door_y0",
+      "expression": "-36.3 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "door_y1",
+      "expression": "-22.1 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "door_x1",
+      "expression": "-12.6 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "rail_w",
+      "expression": "1 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "rail_top",
+      "expression": "2.2 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "groove_top",
+      "expression": "1.4 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "slot_h",
+      "expression": "1.45 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "c",
+      "expression": "0.15 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "F",
+      "expression": "0.5 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "W",
+      "expression": "door_y1 - door_y0"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "L",
+      "expression": "door_x1 - c - in_x0"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "pt",
+      "expression": "floor_t + 0.05 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "top",
+      "expression": "groove_top - 0.1 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "dr",
+      "expression": "0.45 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "proud",
+      "expression": "0.2 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "grip_w",
+      "expression": "0.5 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "grip_d",
+      "expression": "0.3 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "grip_pitch",
+      "expression": "1.2 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "groove_w",
+      "expression": "0.6 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "groove_d",
+      "expression": "0.4 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "web_hole_r",
+      "expression": "1.9 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "grip_n",
+      "expression": "5",
+      "unit": ""
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XZ",
+      "name": "Side profile"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "er - wall - sqrt(er^2 - (er - top)^2)",
+          "-top"
+        ],
+        [
+          "L",
+          "-top"
+        ],
+        [
+          "L",
+          "-pt"
+        ],
+        [
+          0,
+          "-pt"
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          "2*er - wall - er*sqrt(2)",
+          0
+        ],
+        [
+          "er - wall - er/sqrt(2)",
+          "-(er - er/sqrt(2))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "er - wall",
+        "-er"
+      ],
+      "start": "l6.end",
+      "end": "l1.start"
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "W + 2*F",
+      "direction": "symmetric",
+      "name": "Flanges and end",
+      "body_name": "SD door"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "L",
+      "width": "W - 2*c",
+      "height": "pt",
+      "center": [
+        "L/2",
+        0,
+        "pt/2"
+      ],
+      "operation": "join",
+      "name": "Plate",
+      "targets": [
+        "SD door"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XZ",
+      "name": "Bump profile",
+      "offset": "W/2 + F/2"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "L + c - 2 mm",
+          "-(top + proud)"
+        ],
+        [
+          "L + c - 2 mm",
+          "-(top - 0.05 mm)"
+        ],
+        [
+          "L + c - 2 mm + sqrt(dr^2 - (proud - dr + 0.05 mm)^2)",
+          "-(top - 0.05 mm)"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "L + c - 2 mm",
+        "-(top + proud - dr)"
+      ],
+      "start": "l2.end",
+      "end": "l1.start",
+      "clockwise": true
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.revolve",
+    "params": {
+      "axis": "l1",
+      "angle": "360 deg",
+      "operation": "join",
+      "targets": [
+        "SD door"
+      ],
+      "name": "Detent bump"
+    }
+  },
+  {
+    "command": "solid.mirror",
+    "params": {
+      "features": [
+        "Detent bump"
+      ],
+      "plane": "XZ",
+      "combine": true,
+      "name": "Detent bump mirror"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "grip_w",
+      "width": "W - 2*c - 2 mm",
+      "height": "grip_d + 0.2 mm",
+      "center": [
+        "2.5 mm - wall + grip_w/2",
+        0,
+        "(grip_d - 0.2 mm)/2"
+      ],
+      "operation": "cut",
+      "name": "Grip groove",
+      "targets": [
+        "SD door"
+      ]
+    }
+  },
+  {
+    "command": "solid.pattern.rectangular",
+    "params": {
+      "features": [
+        "Grip groove"
+      ],
+      "dir1": [
+        1,
+        0,
+        0
+      ],
+      "count1": "grip_n",
+      "spacing1": "grip_pitch",
+      "name": "Grip grooves"
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "SD door"
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "angle": "0 deg",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "translate": [
+        "in_x0",
+        "(door_y0 + door_y1)/2",
+        "0 mm"
+      ],
+      "name": "Door in case position"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "Base outline"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (wall)) + (in_r + (wall))",
+          "(in_y0 - (wall))"
+        ],
+        [
+          "(in_x1 + (wall)) - (in_r + (wall))",
+          "(in_y0 - (wall))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (wall))",
+          "(in_y0 - (wall)) + (in_r + (wall))"
+        ],
+        [
+          "(in_x1 + (wall))",
+          "(in_y1 + (wall)) - (in_r + (wall))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (wall)) - (in_r + (wall))",
+          "(in_y1 + (wall))"
+        ],
+        [
+          "(in_x0 - (wall)) + (in_r + (wall))",
+          "(in_y1 + (wall))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (wall))",
+          "(in_y1 + (wall)) - (in_r + (wall))"
+        ],
+        [
+          "(in_x0 - (wall))",
+          "(in_y0 - (wall)) + (in_r + (wall))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (wall)) - (in_r + (wall))",
+        "(in_y0 - (wall)) + (in_r + (wall))"
+      ],
+      "start": "l1.end",
+      "end": "l2.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (wall)) - (in_r + (wall))",
+        "(in_y1 + (wall)) - (in_r + (wall))"
+      ],
+      "start": "l2.end",
+      "end": "l3.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (wall)) + (in_r + (wall))",
+        "(in_y1 + (wall)) - (in_r + (wall))"
+      ],
+      "start": "l3.end",
+      "end": "l4.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (wall)) + (in_r + (wall))",
+        "(in_y0 - (wall)) + (in_r + (wall))"
+      ],
+      "start": "l4.end",
+      "end": "l1.start"
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "wall_top",
+      "name": "Base wall",
+      "body_name": "Base"
+    }
+  },
+  {
+    "command": "solid.chamfer",
+    "params": {
+      "edges": [
+        [
+          -29.15,
+          -27.8,
+          0
+        ]
+      ],
+      "distance": "er*(2 - sqrt(2))",
+      "body": "Base",
+      "name": "Bottom edge chamfer"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          -29.15,
+          -27.8,
+          1.1715728752538097
+        ]
+      ],
+      "radius": "er",
+      "body": "Base",
+      "name": "Bottom edge round"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "Tongue outline"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (tongue_t)) + (in_r + (tongue_t))",
+          "(in_y0 - (tongue_t))"
+        ],
+        [
+          "(in_x1 + (tongue_t)) - (in_r + (tongue_t))",
+          "(in_y0 - (tongue_t))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (tongue_t))",
+          "(in_y0 - (tongue_t)) + (in_r + (tongue_t))"
+        ],
+        [
+          "(in_x1 + (tongue_t))",
+          "(in_y1 + (tongue_t)) - (in_r + (tongue_t))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (tongue_t)) - (in_r + (tongue_t))",
+          "(in_y1 + (tongue_t))"
+        ],
+        [
+          "(in_x0 - (tongue_t)) + (in_r + (tongue_t))",
+          "(in_y1 + (tongue_t))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (tongue_t))",
+          "(in_y1 + (tongue_t)) - (in_r + (tongue_t))"
+        ],
+        [
+          "(in_x0 - (tongue_t))",
+          "(in_y0 - (tongue_t)) + (in_r + (tongue_t))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (tongue_t)) - (in_r + (tongue_t))",
+        "(in_y0 - (tongue_t)) + (in_r + (tongue_t))"
+      ],
+      "start": "l1.end",
+      "end": "l2.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (tongue_t)) - (in_r + (tongue_t))",
+        "(in_y1 + (tongue_t)) - (in_r + (tongue_t))"
+      ],
+      "start": "l2.end",
+      "end": "l3.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (tongue_t)) + (in_r + (tongue_t))",
+        "(in_y1 + (tongue_t)) - (in_r + (tongue_t))"
+      ],
+      "start": "l3.end",
+      "end": "l4.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (tongue_t)) + (in_r + (tongue_t))",
+        "(in_y0 - (tongue_t)) + (in_r + (tongue_t))"
+      ],
+      "start": "l4.end",
+      "end": "l1.start"
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "tongue_top",
+      "operation": "join",
+      "targets": [
+        "Base"
+      ],
+      "name": "Tongue"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "Cavity outline",
+      "offset": "floor_t"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (0 mm)) + (in_r + (0 mm))",
+          "(in_y0 - (0 mm))"
+        ],
+        [
+          "(in_x1 + (0 mm)) - (in_r + (0 mm))",
+          "(in_y0 - (0 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (0 mm))",
+          "(in_y0 - (0 mm)) + (in_r + (0 mm))"
+        ],
+        [
+          "(in_x1 + (0 mm))",
+          "(in_y1 + (0 mm)) - (in_r + (0 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (0 mm)) - (in_r + (0 mm))",
+          "(in_y1 + (0 mm))"
+        ],
+        [
+          "(in_x0 - (0 mm)) + (in_r + (0 mm))",
+          "(in_y1 + (0 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (0 mm))",
+          "(in_y1 + (0 mm)) - (in_r + (0 mm))"
+        ],
+        [
+          "(in_x0 - (0 mm))",
+          "(in_y0 - (0 mm)) + (in_r + (0 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (0 mm)) - (in_r + (0 mm))",
+        "(in_y0 - (0 mm)) + (in_r + (0 mm))"
+      ],
+      "start": "l1.end",
+      "end": "l2.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (0 mm)) - (in_r + (0 mm))",
+        "(in_y1 + (0 mm)) - (in_r + (0 mm))"
+      ],
+      "start": "l2.end",
+      "end": "l3.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (0 mm)) + (in_r + (0 mm))",
+        "(in_y1 + (0 mm)) - (in_r + (0 mm))"
+      ],
+      "start": "l3.end",
+      "end": "l4.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (0 mm)) + (in_r + (0 mm))",
+        "(in_y0 - (0 mm)) + (in_r + (0 mm))"
+      ],
+      "start": "l4.end",
+      "end": "l1.start"
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "tongue_top - floor_t + 1 mm",
+      "operation": "cut",
+      "targets": [
+        "Base"
+      ],
+      "name": "Cavity"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "Tab outline"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "((in_x0 + in_x1)/2) - tab_w/2",
+          "in_y0"
+        ],
+        [
+          "((in_x0 + in_x1)/2) - tab_w/2",
+          "((in_y0 - wall) - (tab_reach - tab_w/2))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "((in_x0 + in_x1)/2) + tab_w/2",
+          "((in_y0 - wall) - (tab_reach - tab_w/2))"
+        ],
+        [
+          "((in_x0 + in_x1)/2) + tab_w/2",
+          "in_y0"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "((in_x0 + in_x1)/2) + tab_w/2",
+          "in_y0"
+        ],
+        [
+          "((in_x0 + in_x1)/2) - tab_w/2",
+          "in_y0"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "((in_x0 + in_x1)/2)",
+        "((in_y0 - wall) - (tab_reach - tab_w/2))"
+      ],
+      "start": "l1.end",
+      "end": "l2.start"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "((in_x0 + in_x1)/2) - ((tab_slot_l)/2 - (tab_slot_h)/2)",
+          "(((in_y0 - wall) - (tab_reach - tab_w/2)) - tab_slot_off) + ((tab_slot_h)/2)"
+        ],
+        [
+          "((in_x0 + in_x1)/2) + ((tab_slot_l)/2 - (tab_slot_h)/2)",
+          "(((in_y0 - wall) - (tab_reach - tab_w/2)) - tab_slot_off) + ((tab_slot_h)/2)"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "((in_x0 + in_x1)/2) + ((tab_slot_l)/2 - (tab_slot_h)/2)",
+          "(((in_y0 - wall) - (tab_reach - tab_w/2)) - tab_slot_off) - ((tab_slot_h)/2)"
+        ],
+        [
+          "((in_x0 + in_x1)/2) - ((tab_slot_l)/2 - (tab_slot_h)/2)",
+          "(((in_y0 - wall) - (tab_reach - tab_w/2)) - tab_slot_off) - ((tab_slot_h)/2)"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "((in_x0 + in_x1)/2) + ((tab_slot_l)/2 - (tab_slot_h)/2)",
+        "(((in_y0 - wall) - (tab_reach - tab_w/2)) - tab_slot_off)"
+      ],
+      "start": "l4.end",
+      "end": "l5.start",
+      "clockwise": true
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "((in_x0 + in_x1)/2) - ((tab_slot_l)/2 - (tab_slot_h)/2)",
+        "(((in_y0 - wall) - (tab_reach - tab_w/2)) - tab_slot_off)"
+      ],
+      "start": "l5.end",
+      "end": "l4.start",
+      "clockwise": true
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "tab_t",
+      "operation": "new",
+      "name": "Tab",
+      "body_name": "Tab"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          -13.9,
+          -57.725,
+          3.0
+        ],
+        [
+          -8.9,
+          -62.45,
+          3.0
+        ]
+      ],
+      "radius": "tab_edge_r",
+      "body": "Tab",
+      "name": "Tab edges"
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "Base",
+      "tools": [
+        "Tab"
+      ],
+      "operation": "join",
+      "name": "Tab joined"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "bff_x1 - bff_x0 - 2 mm",
+      "width": "1 mm",
+      "height": "(wire_gap - 0.3 mm)",
+      "center": [
+        "(bff_x0 + bff_x1)/2",
+        "board_top_y - 0.6 mm",
+        "floor_t + (wire_gap - 0.3 mm)/2"
+      ],
+      "operation": "join",
+      "name": "BFF rail (USB end)",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "xiao_x1 - xiao_x0 - 6 mm",
+      "width": "1 mm",
+      "height": "(wire_gap - 0.3 mm)",
+      "center": [
+        "(xiao_x0 + xiao_x1)/2",
+        "board_top_y - 0.6 mm",
+        "floor_t + (wire_gap - 0.3 mm)/2"
+      ],
+      "operation": "join",
+      "name": "XIAO rail (USB end)",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "bff_x1 - bff_x0 - 2 mm",
+      "width": "1 mm",
+      "height": "(wire_gap - 0.3 mm)",
+      "center": [
+        "(bff_x0 + bff_x1)/2",
+        "board_bot_y + 0.6 mm",
+        "floor_t + (wire_gap - 0.3 mm)/2"
+      ],
+      "operation": "join",
+      "name": "BFF rail (far end)",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "xiao_x1 - xiao_x0 - 6 mm",
+      "width": "1 mm",
+      "height": "(wire_gap - 0.3 mm)",
+      "center": [
+        "(xiao_x0 + xiao_x1)/2",
+        "board_bot_y + 0.6 mm",
+        "floor_t + (wire_gap - 0.3 mm)/2"
+      ],
+      "operation": "join",
+      "name": "XIAO rail (far end)",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "0.8 mm",
+      "width": "14 mm",
+      "height": "1 mm",
+      "center": [
+        "bat_cx - 10.8 mm",
+        "bat_cy + 6 mm",
+        "floor_t + 0.5 mm"
+      ],
+      "operation": "join",
+      "name": "Battery rib (lane side)",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "14 mm",
+      "width": "0.8 mm",
+      "height": "1 mm",
+      "center": [
+        "bat_cx",
+        "bat_cy - bat_l/2 - 0.7 mm",
+        "floor_t + 0.5 mm"
+      ],
+      "operation": "join",
+      "name": "Battery rib (far end)",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "(spk_w + 0.4 mm + 2*spk_wall)",
+      "width": "(spk_l + 0.4 mm + 2*spk_wall)",
+      "height": "spk_box_top - floor_t",
+      "center": [
+        "spk_cx",
+        "spk_cy",
+        "(floor_t + spk_box_top)/2"
+      ],
+      "operation": "join",
+      "name": "Speaker box",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "spk_w + 0.4 mm",
+      "width": "spk_l + 0.4 mm",
+      "height": "(spk_box_top - spk_ledge_z + 1 mm)",
+      "center": [
+        "spk_cx",
+        "spk_cy",
+        "spk_ledge_z + (spk_box_top - spk_ledge_z + 1 mm)/2"
+      ],
+      "operation": "cut",
+      "name": "Speaker pocket",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "spk_w - 1.6 mm",
+      "width": "spk_l - 1.6 mm",
+      "height": "spk_pit",
+      "center": [
+        "spk_cx",
+        "spk_cy",
+        "floor_t + spk_pit/2"
+      ],
+      "operation": "cut",
+      "name": "Speaker pit",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XZ",
+      "name": "Grille recess",
+      "offset": "in_y0 - wall"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "spk_cx - ((grille_l)/2 - (grille_h)/2)",
+          "(-grille_zc) + ((grille_h)/2)"
+        ],
+        [
+          "spk_cx + ((grille_l)/2 - (grille_h)/2)",
+          "(-grille_zc) + ((grille_h)/2)"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "spk_cx + ((grille_l)/2 - (grille_h)/2)",
+          "(-grille_zc) - ((grille_h)/2)"
+        ],
+        [
+          "spk_cx - ((grille_l)/2 - (grille_h)/2)",
+          "(-grille_zc) - ((grille_h)/2)"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "spk_cx + ((grille_l)/2 - (grille_h)/2)",
+        "(-grille_zc)"
+      ],
+      "start": "l1.end",
+      "end": "l2.start",
+      "clockwise": true
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "spk_cx - ((grille_l)/2 - (grille_h)/2)",
+        "(-grille_zc)"
+      ],
+      "start": "l2.end",
+      "end": "l1.start",
+      "clockwise": true
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "grille_recess",
+      "operation": "cut",
+      "targets": [
+        "Base"
+      ],
+      "name": "Grille recess"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XZ",
+      "name": "Grille holes",
+      "offset": "(in_y0 - plenum_t - 0.05 mm) + 0.3 mm"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "spk_cx - 1.80000 mm",
+        "-(grille_zc - 0.51962 mm)"
+      ],
+      "radius": "grille_d/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "spk_cx - 0.60000 mm",
+        "-(grille_zc - 0.51962 mm)"
+      ],
+      "radius": "grille_d/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "spk_cx + 0.60000 mm",
+        "-(grille_zc - 0.51962 mm)"
+      ],
+      "radius": "grille_d/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "spk_cx + 1.80000 mm",
+        "-(grille_zc - 0.51962 mm)"
+      ],
+      "radius": "grille_d/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "spk_cx - 2.40000 mm",
+        "-(grille_zc + 0.51962 mm)"
+      ],
+      "radius": "grille_d/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "spk_cx - 1.20000 mm",
+        "-(grille_zc + 0.51962 mm)"
+      ],
+      "radius": "grille_d/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "spk_cx",
+        "-(grille_zc + 0.51962 mm)"
+      ],
+      "radius": "grille_d/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "spk_cx + 1.20000 mm",
+        "-(grille_zc + 0.51962 mm)"
+      ],
+      "radius": "grille_d/2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "spk_cx + 2.40000 mm",
+        "-(grille_zc + 0.51962 mm)"
+      ],
+      "radius": "grille_d/2"
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "2 mm",
+      "direction": "negative",
+      "operation": "cut",
+      "targets": [
+        "Base"
+      ],
+      "name": "Grille holes"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "grille_l - 0.6 mm",
+      "width": "plenum_t",
+      "height": "(grille_zc + grille_h/2 - 0.2 mm - floor_t - 0.4 mm)",
+      "center": [
+        "spk_cx",
+        "(in_y0 - plenum_t - 0.05 mm) + plenum_t/2",
+        "floor_t + 0.4 mm + (grille_zc + grille_h/2 - 0.2 mm - floor_t - 0.4 mm)/2"
+      ],
+      "operation": "cut",
+      "name": "Grille air pocket",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "spk_w - 1.6 mm",
+      "width": "4 mm",
+      "height": "spk_pit",
+      "center": [
+        "spk_cx",
+        "(in_y0 - plenum_t - 0.05 mm) + plenum_t/2 + 2 mm",
+        "floor_t + spk_pit/2"
+      ],
+      "operation": "cut",
+      "name": "Grille channel",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "3 mm",
+      "width": "1.6 mm",
+      "height": "1 mm",
+      "center": [
+        "spk_cx + (spk_w + 0.4 mm + 2*spk_wall)/2 - 0.5 mm",
+        "spk_cy + 4 mm",
+        "spk_box_top - 0.5 mm"
+      ],
+      "operation": "cut",
+      "name": "Speaker wire notch",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.sphere",
+    "params": {
+      "radius": "snap_r",
+      "center": [
+        "in_x0 - (tongue_t - snap_r + snap_proud)",
+        "(in_y0 + in_y1)/2 - 10 mm",
+        "((wall_top + tongue_top)/2)"
+      ],
+      "operation": "join",
+      "targets": [
+        "Base"
+      ],
+      "name": "Snap bump 1"
+    }
+  },
+  {
+    "command": "solid.sphere",
+    "params": {
+      "radius": "snap_r",
+      "center": [
+        "in_x0 - (tongue_t - snap_r + snap_proud)",
+        "(in_y0 + in_y1)/2 + 10 mm",
+        "((wall_top + tongue_top)/2)"
+      ],
+      "operation": "join",
+      "targets": [
+        "Base"
+      ],
+      "name": "Snap bump 2"
+    }
+  },
+  {
+    "command": "solid.sphere",
+    "params": {
+      "radius": "snap_r",
+      "center": [
+        "in_x1 + (tongue_t - snap_r + snap_proud)",
+        "(in_y0 + in_y1)/2 - 10 mm",
+        "((wall_top + tongue_top)/2)"
+      ],
+      "operation": "join",
+      "targets": [
+        "Base"
+      ],
+      "name": "Snap bump 3"
+    }
+  },
+  {
+    "command": "solid.sphere",
+    "params": {
+      "radius": "snap_r",
+      "center": [
+        "in_x1 + (tongue_t - snap_r + snap_proud)",
+        "(in_y0 + in_y1)/2 + 10 mm",
+        "((wall_top + tongue_top)/2)"
+      ],
+      "operation": "join",
+      "targets": [
+        "Base"
+      ],
+      "name": "Snap bump 4"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XZ",
+      "name": "USB opening",
+      "offset": "in_y1 - 2 mm"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "0 mm - ((usb_w)/2 - (usb_h)/2)",
+          "(-(z_board + 0.9 mm + 1.65 mm)) + ((usb_h)/2)"
+        ],
+        [
+          "0 mm + ((usb_w)/2 - (usb_h)/2)",
+          "(-(z_board + 0.9 mm + 1.65 mm)) + ((usb_h)/2)"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "0 mm + ((usb_w)/2 - (usb_h)/2)",
+          "(-(z_board + 0.9 mm + 1.65 mm)) - ((usb_h)/2)"
+        ],
+        [
+          "0 mm - ((usb_w)/2 - (usb_h)/2)",
+          "(-(z_board + 0.9 mm + 1.65 mm)) - ((usb_h)/2)"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "0 mm + ((usb_w)/2 - (usb_h)/2)",
+        "(-(z_board + 0.9 mm + 1.65 mm))"
+      ],
+      "start": "l1.end",
+      "end": "l2.start",
+      "clockwise": true
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "0 mm - ((usb_w)/2 - (usb_h)/2)",
+        "(-(z_board + 0.9 mm + 1.65 mm))"
+      ],
+      "start": "l2.end",
+      "end": "l1.start",
+      "clockwise": true
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "8 mm",
+      "operation": "cut",
+      "targets": [
+        "Base"
+      ],
+      "name": "USB opening"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "(door_x1 + 0.6 mm - in_x0)",
+      "width": "rail_w",
+      "height": "(rail_top - floor_t)",
+      "center": [
+        "in_x0 + (door_x1 + 0.6 mm - in_x0)/2",
+        "door_y0 - rail_w/2",
+        "floor_t + (rail_top - floor_t)/2"
+      ],
+      "operation": "join",
+      "name": "Door rail (near)",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "(door_x1 + 0.6 mm - in_x0)",
+      "width": "rail_w",
+      "height": "(rail_top - floor_t)",
+      "center": [
+        "in_x0 + (door_x1 + 0.6 mm - in_x0)/2",
+        "door_y1 + rail_w/2",
+        "floor_t + (rail_top - floor_t)/2"
+      ],
+      "operation": "join",
+      "name": "Door rail (far)",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "door_x1 - (in_x0 - wall) + 1 mm",
+      "width": "door_y1 - door_y0",
+      "height": "floor_t + 1 mm",
+      "center": [
+        "((in_x0 - wall) - 1 mm + door_x1)/2",
+        "(door_y0 + door_y1)/2",
+        "(floor_t - 1 mm)/2"
+      ],
+      "operation": "cut",
+      "name": "Door opening in the floor",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "wall + 1.01 mm",
+      "width": "door_y1 - door_y0 + 2*(F + c)",
+      "height": "slot_h + 1 mm",
+      "center": [
+        "((in_x0 - wall) - 1 mm + in_x0 + 0.01 mm)/2",
+        "(door_y0 + door_y1)/2",
+        "(slot_h - 1 mm)/2"
+      ],
+      "operation": "cut",
+      "name": "Door wall slot",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "(door_x1 - in_x0 + 0.01 mm)",
+      "width": "F + c",
+      "height": "groove_top - floor_t",
+      "center": [
+        "in_x0 - 0.01 mm + (door_x1 - in_x0 + 0.01 mm)/2",
+        "door_y0 - (F + c)/2",
+        "(floor_t + groove_top)/2"
+      ],
+      "operation": "cut",
+      "name": "Door groove (near)",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.sphere",
+    "params": {
+      "radius": "dr + 0.05 mm",
+      "center": [
+        "door_x1 - 2 mm",
+        "door_y0 - (F + c)/2",
+        "groove_top"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Base"
+      ],
+      "name": "Door detent dimple (near)"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "(door_x1 - in_x0 + 0.01 mm)",
+      "width": "F + c",
+      "height": "groove_top - floor_t",
+      "center": [
+        "in_x0 - 0.01 mm + (door_x1 - in_x0 + 0.01 mm)/2",
+        "door_y1 + (F + c)/2",
+        "(floor_t + groove_top)/2"
+      ],
+      "operation": "cut",
+      "name": "Door groove (far)",
+      "targets": [
+        "Base"
+      ]
+    }
+  },
+  {
+    "command": "solid.sphere",
+    "params": {
+      "radius": "dr + 0.05 mm",
+      "center": [
+        "door_x1 - 2 mm",
+        "door_y1 + (F + c)/2",
+        "groove_top"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Base"
+      ],
+      "name": "Door detent dimple (far)"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "(spk_w + 0.4 mm + 2*spk_wall)",
+      "width": "(spk_l + 0.4 mm + 2*spk_wall)",
+      "height": "(ceil_z - spk_box_top - 0.1 mm)",
+      "center": [
+        "spk_cx",
+        "spk_cy",
+        "spk_box_top + (ceil_z - spk_box_top - 0.1 mm)/2"
+      ],
+      "operation": "new",
+      "name": "Speaker seal plate",
+      "body_name": "Speaker cover"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "Lid outline",
+      "offset": "wall_top"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (wall)) + (in_r + (wall))",
+          "(in_y0 - (wall))"
+        ],
+        [
+          "(in_x1 + (wall)) - (in_r + (wall))",
+          "(in_y0 - (wall))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (wall))",
+          "(in_y0 - (wall)) + (in_r + (wall))"
+        ],
+        [
+          "(in_x1 + (wall))",
+          "(in_y1 + (wall)) - (in_r + (wall))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (wall)) - (in_r + (wall))",
+          "(in_y1 + (wall))"
+        ],
+        [
+          "(in_x0 - (wall)) + (in_r + (wall))",
+          "(in_y1 + (wall))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (wall))",
+          "(in_y1 + (wall)) - (in_r + (wall))"
+        ],
+        [
+          "(in_x0 - (wall))",
+          "(in_y0 - (wall)) + (in_r + (wall))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (wall)) - (in_r + (wall))",
+        "(in_y0 - (wall)) + (in_r + (wall))"
+      ],
+      "start": "l1.end",
+      "end": "l2.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (wall)) - (in_r + (wall))",
+        "(in_y1 + (wall)) - (in_r + (wall))"
+      ],
+      "start": "l2.end",
+      "end": "l3.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (wall)) + (in_r + (wall))",
+        "(in_y1 + (wall)) - (in_r + (wall))"
+      ],
+      "start": "l3.end",
+      "end": "l4.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (wall)) + (in_r + (wall))",
+        "(in_y0 - (wall)) + (in_r + (wall))"
+      ],
+      "start": "l4.end",
+      "end": "l1.start"
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "z_top - wall_top",
+      "operation": "new",
+      "name": "Lid shell",
+      "body_name": "Lid"
+    }
+  },
+  {
+    "command": "solid.chamfer",
+    "params": {
+      "edges": [
+        [
+          -29.15,
+          -27.8,
+          7.4
+        ]
+      ],
+      "distance": "er_top*(2 - sqrt(2))",
+      "body": "Lid",
+      "name": "Top edge chamfer"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          -29.15,
+          -27.8,
+          6.345584412271572
+        ]
+      ],
+      "radius": "er_top",
+      "body": "Lid",
+      "name": "Top edge round"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "Lid pocket outline",
+      "offset": "wall_top"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))",
+          "(in_y0 - (tongue_t + fit))"
+        ],
+        [
+          "(in_x1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))",
+          "(in_y0 - (tongue_t + fit))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (tongue_t + fit))",
+          "(in_y0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))"
+        ],
+        [
+          "(in_x1 + (tongue_t + fit))",
+          "(in_y1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))",
+          "(in_y1 + (tongue_t + fit))"
+        ],
+        [
+          "(in_x0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))",
+          "(in_y1 + (tongue_t + fit))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (tongue_t + fit))",
+          "(in_y1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))"
+        ],
+        [
+          "(in_x0 - (tongue_t + fit))",
+          "(in_y0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))",
+        "(in_y0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))"
+      ],
+      "start": "l1.end",
+      "end": "l2.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))",
+        "(in_y1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))"
+      ],
+      "start": "l2.end",
+      "end": "l3.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))",
+        "(in_y1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))"
+      ],
+      "start": "l3.end",
+      "end": "l4.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))",
+        "(in_y0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))"
+      ],
+      "start": "l4.end",
+      "end": "l1.start"
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "ceil_z - wall_top",
+      "operation": "cut",
+      "targets": [
+        "Lid"
+      ],
+      "name": "Lid pocket"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "Mic boss",
+      "offset": "ceil_z - 1.2 mm"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "mic_x",
+        "mic_y"
+      ],
+      "radius": "hole_d/2 + 0.8 mm"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "mic_x",
+        "mic_y"
+      ],
+      "radius": "hole_d/2"
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "1.2 mm",
+      "operation": "join",
+      "targets": [
+        "Lid"
+      ],
+      "name": "Mic boss"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "Reset boss",
+      "offset": "ceil_z - 1 mm"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "reset_x",
+        "reset_y"
+      ],
+      "radius": "reset_hole_d/2 + 0.5 mm"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "reset_x",
+        "reset_y"
+      ],
+      "radius": "reset_hole_d/2"
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "1 mm",
+      "operation": "join",
+      "targets": [
+        "Lid"
+      ],
+      "name": "Reset boss"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "hole_d",
+      "height": "z_top + 1 mm",
+      "base": [
+        "mic_x",
+        "mic_y",
+        "0 mm"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Lid"
+      ],
+      "name": "Mic hole"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "hole_d",
+      "height": "z_top + 1 mm",
+      "base": [
+        "led_x",
+        "led_y0",
+        "0 mm"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Lid"
+      ],
+      "name": "LED 1 hole"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "hole_d",
+      "height": "z_top + 1 mm",
+      "base": [
+        "led_x",
+        "led_y1",
+        "0 mm"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Lid"
+      ],
+      "name": "LED 2 hole"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "reset_hole_d",
+      "height": "z_top + 1 mm",
+      "base": [
+        "reset_x",
+        "reset_y",
+        "0 mm"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Lid"
+      ],
+      "name": "Reset hole"
+    }
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "USB opening",
+      "distance": "8 mm",
+      "operation": "cut",
+      "targets": [
+        "Lid"
+      ],
+      "name": "USB opening (lid)"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "Button flex ring",
+      "offset": "z_top"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "btn_x",
+        "btn_y"
+      ],
+      "radius": "flex_r + 0.6 mm"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "btn_x",
+        "btn_y"
+      ],
+      "radius": "flex_r"
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "0.5 mm",
+      "direction": "negative",
+      "operation": "cut",
+      "targets": [
+        "Lid"
+      ],
+      "name": "Button flex ring"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "Snap groove",
+      "offset": "((wall_top + tongue_top)/2) - snap_r"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))",
+          "(in_y0 - (tongue_t + fit + 0.35 mm))"
+        ],
+        [
+          "(in_x1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))",
+          "(in_y0 - (tongue_t + fit + 0.35 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (tongue_t + fit + 0.35 mm))",
+          "(in_y0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))"
+        ],
+        [
+          "(in_x1 + (tongue_t + fit + 0.35 mm))",
+          "(in_y1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))",
+          "(in_y1 + (tongue_t + fit + 0.35 mm))"
+        ],
+        [
+          "(in_x0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))",
+          "(in_y1 + (tongue_t + fit + 0.35 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (tongue_t + fit + 0.35 mm))",
+          "(in_y1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))"
+        ],
+        [
+          "(in_x0 - (tongue_t + fit + 0.35 mm))",
+          "(in_y0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))",
+        "(in_y0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))"
+      ],
+      "start": "l1.end",
+      "end": "l2.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))",
+        "(in_y1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))"
+      ],
+      "start": "l2.end",
+      "end": "l3.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))",
+        "(in_y1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))"
+      ],
+      "start": "l3.end",
+      "end": "l4.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))",
+        "(in_y0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))"
+      ],
+      "start": "l4.end",
+      "end": "l1.start"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))",
+          "(in_y0 - (tongue_t + fit - 0.01 mm))"
+        ],
+        [
+          "(in_x1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))",
+          "(in_y0 - (tongue_t + fit - 0.01 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (tongue_t + fit - 0.01 mm))",
+          "(in_y0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))"
+        ],
+        [
+          "(in_x1 + (tongue_t + fit - 0.01 mm))",
+          "(in_y1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))",
+          "(in_y1 + (tongue_t + fit - 0.01 mm))"
+        ],
+        [
+          "(in_x0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))",
+          "(in_y1 + (tongue_t + fit - 0.01 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (tongue_t + fit - 0.01 mm))",
+          "(in_y1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))"
+        ],
+        [
+          "(in_x0 - (tongue_t + fit - 0.01 mm))",
+          "(in_y0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))",
+        "(in_y0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))"
+      ],
+      "start": "l5.end",
+      "end": "l6.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))",
+        "(in_y1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))"
+      ],
+      "start": "l6.end",
+      "end": "l7.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))",
+        "(in_y1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))"
+      ],
+      "start": "l7.end",
+      "end": "l8.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))",
+        "(in_y0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))"
+      ],
+      "start": "l8.end",
+      "end": "l5.start"
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "2*snap_r",
+      "operation": "cut",
+      "targets": [
+        "Lid"
+      ],
+      "name": "Snap groove"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "5 mm",
+      "width": "3 mm",
+      "height": "0.7 mm",
+      "center": [
+        "in_x0 - wall",
+        "(in_y0 + in_y1)/2",
+        "wall_top + 0.35 mm"
+      ],
+      "operation": "cut",
+      "name": "Pry notch",
+      "targets": [
+        "Lid"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "Web",
+      "offset": "z_top"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x + 4.41353 mm",
+          "btn_y + 0.87791 mm"
+        ],
+        [
+          "btn_x + 14.35000 mm",
+          "btn_y + 2.85439 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x + 3.74161 mm",
+          "btn_y + 2.50007 mm"
+        ],
+        [
+          "btn_x + 10.88382 mm",
+          "btn_y + 7.27234 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x + 12.92670 mm",
+          "btn_y + 8.63734 mm"
+        ],
+        [
+          "btn_x + 14.35000 mm",
+          "btn_y + 9.58836 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x + 2.50007 mm",
+          "btn_y + 3.74161 mm"
+        ],
+        [
+          "btn_x + 7.98473 mm",
+          "btn_y + 11.95000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x + 0.87791 mm",
+          "btn_y + 4.41353 mm"
+        ],
+        [
+          "btn_x + 2.37700 mm",
+          "btn_y + 11.95000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x - 0.87791 mm",
+          "btn_y + 4.41353 mm"
+        ],
+        [
+          "btn_x - 1.75803 mm",
+          "btn_y + 8.83819 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x - 2.12378 mm",
+          "btn_y + 10.67697 mm"
+        ],
+        [
+          "btn_x - 2.37700 mm",
+          "btn_y + 11.95000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x - 2.50007 mm",
+          "btn_y + 3.74161 mm"
+        ],
+        [
+          "btn_x - 7.98473 mm",
+          "btn_y + 11.95000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x - 3.74161 mm",
+          "btn_y + 2.50007 mm"
+        ],
+        [
+          "btn_x - 17.88444 mm",
+          "btn_y + 11.95000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x - 4.41353 mm",
+          "btn_y + 0.87791 mm"
+        ],
+        [
+          "btn_x - 21.35000 mm",
+          "btn_y + 4.24678 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x - 4.41353 mm",
+          "btn_y - 0.87791 mm"
+        ],
+        [
+          "btn_x - 21.35000 mm",
+          "btn_y - 4.24678 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x - 3.74161 mm",
+          "btn_y - 2.50007 mm"
+        ],
+        [
+          "btn_x - 21.35000 mm",
+          "btn_y - 14.26561 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x - 2.50007 mm",
+          "btn_y - 3.74161 mm"
+        ],
+        [
+          "btn_x - 21.35000 mm",
+          "btn_y - 31.95253 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x - 0.87791 mm",
+          "btn_y - 4.41353 mm"
+        ],
+        [
+          "btn_x - 8.66263 mm",
+          "btn_y - 43.55000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x + 0.87791 mm",
+          "btn_y - 4.41353 mm"
+        ],
+        [
+          "btn_x + 8.66263 mm",
+          "btn_y - 43.55000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x + 2.50007 mm",
+          "btn_y - 3.74161 mm"
+        ],
+        [
+          "btn_x + 14.35000 mm",
+          "btn_y - 21.47629 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x + 3.74161 mm",
+          "btn_y - 2.50007 mm"
+        ],
+        [
+          "btn_x + 8.86702 mm",
+          "btn_y - 5.92476 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x + 11.84271 mm",
+          "btn_y - 7.91305 mm"
+        ],
+        [
+          "btn_x + 14.35000 mm",
+          "btn_y - 9.58836 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "btn_x + 4.41353 mm",
+          "btn_y - 0.87791 mm"
+        ],
+        [
+          "btn_x + 14.35000 mm",
+          "btn_y - 2.85439 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 7.45397 mm",
+          "btn_y + 1.48269 mm"
+        ],
+        [
+          "btn_x + 6.56430 mm",
+          "btn_y + 2.18407 mm"
+        ],
+        [
+          "btn_x + 6.18603 mm",
+          "btn_y + 3.09729 mm"
+        ],
+        [
+          "btn_x + 6.31917 mm",
+          "btn_y + 4.22233 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 6.31917 mm",
+          "btn_y + 4.22233 mm"
+        ],
+        [
+          "btn_x + 5.22881 mm",
+          "btn_y + 4.52987 mm"
+        ],
+        [
+          "btn_x + 4.52987 mm",
+          "btn_y + 5.22881 mm"
+        ],
+        [
+          "btn_x + 4.22233 mm",
+          "btn_y + 6.31917 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 4.22233 mm",
+          "btn_y + 6.31917 mm"
+        ],
+        [
+          "btn_x + 3.09729 mm",
+          "btn_y + 6.18603 mm"
+        ],
+        [
+          "btn_x + 2.18407 mm",
+          "btn_y + 6.56430 mm"
+        ],
+        [
+          "btn_x + 1.48269 mm",
+          "btn_y + 7.45397 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 1.48269 mm",
+          "btn_y + 7.45397 mm"
+        ],
+        [
+          "btn_x + 0.49423 mm",
+          "btn_y + 6.90043 mm"
+        ],
+        [
+          "btn_x - 0.49423 mm",
+          "btn_y + 6.90043 mm"
+        ],
+        [
+          "btn_x - 1.48269 mm",
+          "btn_y + 7.45397 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 1.48269 mm",
+          "btn_y + 7.45397 mm"
+        ],
+        [
+          "btn_x - 2.18407 mm",
+          "btn_y + 6.56430 mm"
+        ],
+        [
+          "btn_x - 3.09729 mm",
+          "btn_y + 6.18603 mm"
+        ],
+        [
+          "btn_x - 4.22233 mm",
+          "btn_y + 6.31917 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 4.22233 mm",
+          "btn_y + 6.31917 mm"
+        ],
+        [
+          "btn_x - 4.52987 mm",
+          "btn_y + 5.22881 mm"
+        ],
+        [
+          "btn_x - 5.22881 mm",
+          "btn_y + 4.52987 mm"
+        ],
+        [
+          "btn_x - 6.31917 mm",
+          "btn_y + 4.22233 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 6.31917 mm",
+          "btn_y + 4.22233 mm"
+        ],
+        [
+          "btn_x - 6.18603 mm",
+          "btn_y + 3.09729 mm"
+        ],
+        [
+          "btn_x - 6.56430 mm",
+          "btn_y + 2.18407 mm"
+        ],
+        [
+          "btn_x - 7.45397 mm",
+          "btn_y + 1.48269 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 7.45397 mm",
+          "btn_y + 1.48269 mm"
+        ],
+        [
+          "btn_x - 6.90043 mm",
+          "btn_y + 0.49423 mm"
+        ],
+        [
+          "btn_x - 6.90043 mm",
+          "btn_y - 0.49423 mm"
+        ],
+        [
+          "btn_x - 7.45397 mm",
+          "btn_y - 1.48269 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 7.45397 mm",
+          "btn_y - 1.48269 mm"
+        ],
+        [
+          "btn_x - 6.56430 mm",
+          "btn_y - 2.18407 mm"
+        ],
+        [
+          "btn_x - 6.18603 mm",
+          "btn_y - 3.09729 mm"
+        ],
+        [
+          "btn_x - 6.31917 mm",
+          "btn_y - 4.22233 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 6.31917 mm",
+          "btn_y - 4.22233 mm"
+        ],
+        [
+          "btn_x - 5.22881 mm",
+          "btn_y - 4.52987 mm"
+        ],
+        [
+          "btn_x - 4.52987 mm",
+          "btn_y - 5.22881 mm"
+        ],
+        [
+          "btn_x - 4.22233 mm",
+          "btn_y - 6.31917 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 4.22233 mm",
+          "btn_y - 6.31917 mm"
+        ],
+        [
+          "btn_x - 3.09729 mm",
+          "btn_y - 6.18603 mm"
+        ],
+        [
+          "btn_x - 2.18407 mm",
+          "btn_y - 6.56430 mm"
+        ],
+        [
+          "btn_x - 1.48269 mm",
+          "btn_y - 7.45397 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 1.48269 mm",
+          "btn_y - 7.45397 mm"
+        ],
+        [
+          "btn_x - 0.49423 mm",
+          "btn_y - 6.90043 mm"
+        ],
+        [
+          "btn_x + 0.49423 mm",
+          "btn_y - 6.90043 mm"
+        ],
+        [
+          "btn_x + 1.48269 mm",
+          "btn_y - 7.45397 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 1.48269 mm",
+          "btn_y - 7.45397 mm"
+        ],
+        [
+          "btn_x + 2.18407 mm",
+          "btn_y - 6.56430 mm"
+        ],
+        [
+          "btn_x + 3.09729 mm",
+          "btn_y - 6.18603 mm"
+        ],
+        [
+          "btn_x + 4.22233 mm",
+          "btn_y - 6.31917 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 4.22233 mm",
+          "btn_y - 6.31917 mm"
+        ],
+        [
+          "btn_x + 4.52987 mm",
+          "btn_y - 5.22881 mm"
+        ],
+        [
+          "btn_x + 5.22881 mm",
+          "btn_y - 4.52987 mm"
+        ],
+        [
+          "btn_x + 6.31917 mm",
+          "btn_y - 4.22233 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 6.31917 mm",
+          "btn_y - 4.22233 mm"
+        ],
+        [
+          "btn_x + 6.18603 mm",
+          "btn_y - 3.09729 mm"
+        ],
+        [
+          "btn_x + 6.56430 mm",
+          "btn_y - 2.18407 mm"
+        ],
+        [
+          "btn_x + 7.45397 mm",
+          "btn_y - 1.48269 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 7.45397 mm",
+          "btn_y - 1.48269 mm"
+        ],
+        [
+          "btn_x + 6.90043 mm",
+          "btn_y - 0.49423 mm"
+        ],
+        [
+          "btn_x + 6.90043 mm",
+          "btn_y + 0.49423 mm"
+        ],
+        [
+          "btn_x + 7.45397 mm",
+          "btn_y + 1.48269 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 10.00401 mm",
+          "btn_y + 1.98992 mm"
+        ],
+        [
+          "btn_x + 8.80998 mm",
+          "btn_y + 2.93126 mm"
+        ],
+        [
+          "btn_x + 8.30231 mm",
+          "btn_y + 4.15689 mm"
+        ],
+        [
+          "btn_x + 8.48099 mm",
+          "btn_y + 5.66682 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 8.48099 mm",
+          "btn_y + 5.66682 mm"
+        ],
+        [
+          "btn_x + 7.01762 mm",
+          "btn_y + 6.07956 mm"
+        ],
+        [
+          "btn_x + 6.07956 mm",
+          "btn_y + 7.01762 mm"
+        ],
+        [
+          "btn_x + 5.66682 mm",
+          "btn_y + 8.48099 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 5.66682 mm",
+          "btn_y + 8.48099 mm"
+        ],
+        [
+          "btn_x + 4.15689 mm",
+          "btn_y + 8.30231 mm"
+        ],
+        [
+          "btn_x + 2.93126 mm",
+          "btn_y + 8.80998 mm"
+        ],
+        [
+          "btn_x + 1.98992 mm",
+          "btn_y + 10.00401 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 1.98992 mm",
+          "btn_y + 10.00401 mm"
+        ],
+        [
+          "btn_x + 1.84576 mm",
+          "btn_y + 9.92328 mm"
+        ],
+        [
+          "btn_x + 1.70161 mm",
+          "btn_y + 9.85133 mm"
+        ],
+        [
+          "btn_x + 1.55745 mm",
+          "btn_y + 9.78814 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 2.19317 mm",
+          "btn_y + 9.76180 mm"
+        ],
+        [
+          "btn_x - 3.10541 mm",
+          "btn_y + 8.74184 mm"
+        ],
+        [
+          "btn_x - 4.26329 mm",
+          "btn_y + 8.31490 mm"
+        ],
+        [
+          "btn_x - 5.66682 mm",
+          "btn_y + 8.48099 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 5.66682 mm",
+          "btn_y + 8.48099 mm"
+        ],
+        [
+          "btn_x - 6.07956 mm",
+          "btn_y + 7.01762 mm"
+        ],
+        [
+          "btn_x - 7.01762 mm",
+          "btn_y + 6.07956 mm"
+        ],
+        [
+          "btn_x - 8.48099 mm",
+          "btn_y + 5.66682 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 8.48099 mm",
+          "btn_y + 5.66682 mm"
+        ],
+        [
+          "btn_x - 8.30231 mm",
+          "btn_y + 4.15689 mm"
+        ],
+        [
+          "btn_x - 8.80998 mm",
+          "btn_y + 2.93126 mm"
+        ],
+        [
+          "btn_x - 10.00401 mm",
+          "btn_y + 1.98992 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 10.00401 mm",
+          "btn_y + 1.98992 mm"
+        ],
+        [
+          "btn_x - 9.26111 mm",
+          "btn_y + 0.66331 mm"
+        ],
+        [
+          "btn_x - 9.26111 mm",
+          "btn_y - 0.66331 mm"
+        ],
+        [
+          "btn_x - 10.00401 mm",
+          "btn_y - 1.98992 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 10.00401 mm",
+          "btn_y - 1.98992 mm"
+        ],
+        [
+          "btn_x - 8.80998 mm",
+          "btn_y - 2.93126 mm"
+        ],
+        [
+          "btn_x - 8.30231 mm",
+          "btn_y - 4.15689 mm"
+        ],
+        [
+          "btn_x - 8.48099 mm",
+          "btn_y - 5.66682 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 8.48099 mm",
+          "btn_y - 5.66682 mm"
+        ],
+        [
+          "btn_x - 7.01762 mm",
+          "btn_y - 6.07956 mm"
+        ],
+        [
+          "btn_x - 6.07956 mm",
+          "btn_y - 7.01762 mm"
+        ],
+        [
+          "btn_x - 5.66682 mm",
+          "btn_y - 8.48099 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 5.66682 mm",
+          "btn_y - 8.48099 mm"
+        ],
+        [
+          "btn_x - 4.15689 mm",
+          "btn_y - 8.30231 mm"
+        ],
+        [
+          "btn_x - 2.93126 mm",
+          "btn_y - 8.80998 mm"
+        ],
+        [
+          "btn_x - 1.98992 mm",
+          "btn_y - 10.00401 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 1.98992 mm",
+          "btn_y - 10.00401 mm"
+        ],
+        [
+          "btn_x - 0.66331 mm",
+          "btn_y - 9.26111 mm"
+        ],
+        [
+          "btn_x + 0.66331 mm",
+          "btn_y - 9.26111 mm"
+        ],
+        [
+          "btn_x + 1.98992 mm",
+          "btn_y - 10.00401 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 1.98992 mm",
+          "btn_y - 10.00401 mm"
+        ],
+        [
+          "btn_x + 2.93126 mm",
+          "btn_y - 8.80998 mm"
+        ],
+        [
+          "btn_x + 4.15689 mm",
+          "btn_y - 8.30231 mm"
+        ],
+        [
+          "btn_x + 5.66682 mm",
+          "btn_y - 8.48099 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 5.66682 mm",
+          "btn_y - 8.48099 mm"
+        ],
+        [
+          "btn_x + 6.07956 mm",
+          "btn_y - 7.01762 mm"
+        ],
+        [
+          "btn_x + 7.01762 mm",
+          "btn_y - 6.07956 mm"
+        ],
+        [
+          "btn_x + 8.48099 mm",
+          "btn_y - 5.66682 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 8.48099 mm",
+          "btn_y - 5.66682 mm"
+        ],
+        [
+          "btn_x + 8.30231 mm",
+          "btn_y - 4.15689 mm"
+        ],
+        [
+          "btn_x + 8.80998 mm",
+          "btn_y - 2.93126 mm"
+        ],
+        [
+          "btn_x + 10.00401 mm",
+          "btn_y - 1.98992 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 10.00401 mm",
+          "btn_y - 1.98992 mm"
+        ],
+        [
+          "btn_x + 9.26111 mm",
+          "btn_y - 0.66331 mm"
+        ],
+        [
+          "btn_x + 9.26111 mm",
+          "btn_y + 0.66331 mm"
+        ],
+        [
+          "btn_x + 10.00401 mm",
+          "btn_y + 1.98992 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 13.14252 mm",
+          "btn_y + 2.61421 mm"
+        ],
+        [
+          "btn_x + 11.62282 mm",
+          "btn_y + 3.81230 mm"
+        ],
+        [
+          "btn_x + 10.94943 mm",
+          "btn_y + 5.36094 mm"
+        ],
+        [
+          "btn_x + 11.12236 mm",
+          "btn_y + 7.26013 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 9.45143 mm",
+          "btn_y + 8.21543 mm"
+        ],
+        [
+          "btn_x + 8.47533 mm",
+          "btn_y + 8.88368 mm"
+        ],
+        [
+          "btn_x + 7.80640 mm",
+          "btn_y + 9.85910 mm"
+        ],
+        [
+          "btn_x + 7.44464 mm",
+          "btn_y + 11.14169 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 7.44464 mm",
+          "btn_y + 11.14169 mm"
+        ],
+        [
+          "btn_x + 6.07179 mm",
+          "btn_y + 10.97923 mm"
+        ],
+        [
+          "btn_x + 4.87783 mm",
+          "btn_y + 11.24867 mm"
+        ],
+        [
+          "btn_x + 3.86277 mm",
+          "btn_y + 11.95000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 3.86277 mm",
+          "btn_y + 11.95000 mm"
+        ],
+        [
+          "btn_x - 4.87783 mm",
+          "btn_y + 11.24867 mm"
+        ],
+        [
+          "btn_x - 6.07179 mm",
+          "btn_y + 10.97923 mm"
+        ],
+        [
+          "btn_x - 7.44464 mm",
+          "btn_y + 11.14169 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 7.44464 mm",
+          "btn_y + 11.14169 mm"
+        ],
+        [
+          "btn_x - 7.98688 mm",
+          "btn_y + 9.21923 mm"
+        ],
+        [
+          "btn_x - 9.21923 mm",
+          "btn_y + 7.98688 mm"
+        ],
+        [
+          "btn_x - 11.14169 mm",
+          "btn_y + 7.44464 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 11.14169 mm",
+          "btn_y + 7.44464 mm"
+        ],
+        [
+          "btn_x - 10.90696 mm",
+          "btn_y + 5.46101 mm"
+        ],
+        [
+          "btn_x - 11.57390 mm",
+          "btn_y + 3.85087 mm"
+        ],
+        [
+          "btn_x - 13.14252 mm",
+          "btn_y + 2.61421 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 13.14252 mm",
+          "btn_y + 2.61421 mm"
+        ],
+        [
+          "btn_x - 12.16655 mm",
+          "btn_y + 0.87140 mm"
+        ],
+        [
+          "btn_x - 12.16655 mm",
+          "btn_y - 0.87140 mm"
+        ],
+        [
+          "btn_x - 13.14252 mm",
+          "btn_y - 2.61421 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 13.14252 mm",
+          "btn_y - 2.61421 mm"
+        ],
+        [
+          "btn_x - 11.57390 mm",
+          "btn_y - 3.85087 mm"
+        ],
+        [
+          "btn_x - 10.90696 mm",
+          "btn_y - 5.46101 mm"
+        ],
+        [
+          "btn_x - 11.14169 mm",
+          "btn_y - 7.44464 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 11.14169 mm",
+          "btn_y - 7.44464 mm"
+        ],
+        [
+          "btn_x - 9.21923 mm",
+          "btn_y - 7.98688 mm"
+        ],
+        [
+          "btn_x - 7.98688 mm",
+          "btn_y - 9.21923 mm"
+        ],
+        [
+          "btn_x - 7.44464 mm",
+          "btn_y - 11.14169 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 7.44464 mm",
+          "btn_y - 11.14169 mm"
+        ],
+        [
+          "btn_x - 5.46101 mm",
+          "btn_y - 10.90696 mm"
+        ],
+        [
+          "btn_x - 3.85087 mm",
+          "btn_y - 11.57390 mm"
+        ],
+        [
+          "btn_x - 2.61421 mm",
+          "btn_y - 13.14252 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 2.61421 mm",
+          "btn_y - 13.14252 mm"
+        ],
+        [
+          "btn_x - 0.87140 mm",
+          "btn_y - 12.16655 mm"
+        ],
+        [
+          "btn_x + 0.87140 mm",
+          "btn_y - 12.16655 mm"
+        ],
+        [
+          "btn_x + 2.61421 mm",
+          "btn_y - 13.14252 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 2.61421 mm",
+          "btn_y - 13.14252 mm"
+        ],
+        [
+          "btn_x + 3.85087 mm",
+          "btn_y - 11.57390 mm"
+        ],
+        [
+          "btn_x + 5.46101 mm",
+          "btn_y - 10.90696 mm"
+        ],
+        [
+          "btn_x + 7.44464 mm",
+          "btn_y - 11.14169 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 7.44464 mm",
+          "btn_y - 11.14169 mm"
+        ],
+        [
+          "btn_x + 7.70585 mm",
+          "btn_y - 10.21557 mm"
+        ],
+        [
+          "btn_x + 8.12722 mm",
+          "btn_y - 9.44961 mm"
+        ],
+        [
+          "btn_x + 8.70875 mm",
+          "btn_y - 8.84379 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 11.14660 mm",
+          "btn_y - 5.93497 mm"
+        ],
+        [
+          "btn_x + 11.32761 mm",
+          "btn_y - 4.62745 mm"
+        ],
+        [
+          "btn_x + 11.99291 mm",
+          "btn_y - 3.52053 mm"
+        ],
+        [
+          "btn_x + 13.14252 mm",
+          "btn_y - 2.61421 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 13.14252 mm",
+          "btn_y - 2.61421 mm"
+        ],
+        [
+          "btn_x + 12.16655 mm",
+          "btn_y - 0.87140 mm"
+        ],
+        [
+          "btn_x + 12.16655 mm",
+          "btn_y + 0.87140 mm"
+        ],
+        [
+          "btn_x + 13.14252 mm",
+          "btn_y + 2.61421 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 14.35000 mm",
+          "btn_y + 9.70094 mm"
+        ],
+        [
+          "btn_x + 13.86546 mm",
+          "btn_y + 9.84473 mm"
+        ],
+        [
+          "btn_x + 13.41546 mm",
+          "btn_y + 10.02306 mm"
+        ],
+        [
+          "btn_x + 13.00000 mm",
+          "btn_y + 10.23592 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 10.90411 mm",
+          "btn_y + 11.95000 mm"
+        ],
+        [
+          "btn_x - 11.75965 mm",
+          "btn_y + 10.85669 mm"
+        ],
+        [
+          "btn_x - 12.94747 mm",
+          "btn_y + 10.09567 mm"
+        ],
+        [
+          "btn_x - 14.46757 mm",
+          "btn_y + 9.66692 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 14.46757 mm",
+          "btn_y + 9.66692 mm"
+        ],
+        [
+          "btn_x - 14.16276 mm",
+          "btn_y + 7.09116 mm"
+        ],
+        [
+          "btn_x - 15.02879 mm",
+          "btn_y + 5.00038 mm"
+        ],
+        [
+          "btn_x - 17.06566 mm",
+          "btn_y + 3.39457 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 17.06566 mm",
+          "btn_y + 3.39457 mm"
+        ],
+        [
+          "btn_x - 15.79836 mm",
+          "btn_y + 1.13152 mm"
+        ],
+        [
+          "btn_x - 15.79836 mm",
+          "btn_y - 1.13152 mm"
+        ],
+        [
+          "btn_x - 17.06566 mm",
+          "btn_y - 3.39457 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 17.06566 mm",
+          "btn_y - 3.39457 mm"
+        ],
+        [
+          "btn_x - 15.02879 mm",
+          "btn_y - 5.00038 mm"
+        ],
+        [
+          "btn_x - 14.16276 mm",
+          "btn_y - 7.09116 mm"
+        ],
+        [
+          "btn_x - 14.46757 mm",
+          "btn_y - 9.66692 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 14.46757 mm",
+          "btn_y - 9.66692 mm"
+        ],
+        [
+          "btn_x - 11.97123 mm",
+          "btn_y - 10.37102 mm"
+        ],
+        [
+          "btn_x - 10.37102 mm",
+          "btn_y - 11.97123 mm"
+        ],
+        [
+          "btn_x - 9.66692 mm",
+          "btn_y - 14.46757 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 9.66692 mm",
+          "btn_y - 14.46757 mm"
+        ],
+        [
+          "btn_x - 7.09116 mm",
+          "btn_y - 14.16276 mm"
+        ],
+        [
+          "btn_x - 5.00038 mm",
+          "btn_y - 15.02879 mm"
+        ],
+        [
+          "btn_x - 3.39457 mm",
+          "btn_y - 17.06566 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 3.39457 mm",
+          "btn_y - 17.06566 mm"
+        ],
+        [
+          "btn_x - 1.13152 mm",
+          "btn_y - 15.79836 mm"
+        ],
+        [
+          "btn_x + 1.13152 mm",
+          "btn_y - 15.79836 mm"
+        ],
+        [
+          "btn_x + 3.39457 mm",
+          "btn_y - 17.06566 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 3.39457 mm",
+          "btn_y - 17.06566 mm"
+        ],
+        [
+          "btn_x + 5.00038 mm",
+          "btn_y - 15.02879 mm"
+        ],
+        [
+          "btn_x + 7.09116 mm",
+          "btn_y - 14.16276 mm"
+        ],
+        [
+          "btn_x + 9.66692 mm",
+          "btn_y - 14.46757 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 9.66692 mm",
+          "btn_y - 14.46757 mm"
+        ],
+        [
+          "btn_x + 10.35990 mm",
+          "btn_y - 12.01065 mm"
+        ],
+        [
+          "btn_x + 11.92093 mm",
+          "btn_y - 10.42177 mm"
+        ],
+        [
+          "btn_x + 14.35000 mm",
+          "btn_y - 9.70094 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 18.49836 mm",
+          "btn_y + 11.95000 mm"
+        ],
+        [
+          "btn_x - 18.27120 mm",
+          "btn_y + 9.07474 mm"
+        ],
+        [
+          "btn_x - 19.22175 mm",
+          "btn_y + 6.68731 mm"
+        ],
+        [
+          "btn_x - 21.35000 mm",
+          "btn_y + 4.78770 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 21.35000 mm",
+          "btn_y + 3.28998 mm"
+        ],
+        [
+          "btn_x - 20.42116 mm",
+          "btn_y + 1.09666 mm"
+        ],
+        [
+          "btn_x - 20.42116 mm",
+          "btn_y - 1.09666 mm"
+        ],
+        [
+          "btn_x - 21.35000 mm",
+          "btn_y - 3.28998 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 21.35000 mm",
+          "btn_y - 4.78770 mm"
+        ],
+        [
+          "btn_x - 19.11430 mm",
+          "btn_y - 6.78322 mm"
+        ],
+        [
+          "btn_x - 18.17822 mm",
+          "btn_y - 9.31705 mm"
+        ],
+        [
+          "btn_x - 18.54177 mm",
+          "btn_y - 12.38922 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 18.54177 mm",
+          "btn_y - 12.38922 mm"
+        ],
+        [
+          "btn_x - 15.34244 mm",
+          "btn_y - 13.29159 mm"
+        ],
+        [
+          "btn_x - 13.29159 mm",
+          "btn_y - 15.34244 mm"
+        ],
+        [
+          "btn_x - 12.38922 mm",
+          "btn_y - 18.54177 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 12.38922 mm",
+          "btn_y - 18.54177 mm"
+        ],
+        [
+          "btn_x - 9.08810 mm",
+          "btn_y - 18.15113 mm"
+        ],
+        [
+          "btn_x - 6.40853 mm",
+          "btn_y - 19.26104 mm"
+        ],
+        [
+          "btn_x - 4.35051 mm",
+          "btn_y - 21.87151 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 4.35051 mm",
+          "btn_y - 21.87151 mm"
+        ],
+        [
+          "btn_x - 1.45017 mm",
+          "btn_y - 20.24732 mm"
+        ],
+        [
+          "btn_x + 1.45017 mm",
+          "btn_y - 20.24732 mm"
+        ],
+        [
+          "btn_x + 4.35051 mm",
+          "btn_y - 21.87151 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 4.35051 mm",
+          "btn_y - 21.87151 mm"
+        ],
+        [
+          "btn_x + 6.40853 mm",
+          "btn_y - 19.26104 mm"
+        ],
+        [
+          "btn_x + 9.08810 mm",
+          "btn_y - 18.15113 mm"
+        ],
+        [
+          "btn_x + 12.38922 mm",
+          "btn_y - 18.54177 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 12.38922 mm",
+          "btn_y - 18.54177 mm"
+        ],
+        [
+          "btn_x + 12.80223 mm",
+          "btn_y - 17.07747 mm"
+        ],
+        [
+          "btn_x + 13.45582 mm",
+          "btn_y - 15.85374 mm"
+        ],
+        [
+          "btn_x + 14.35000 mm",
+          "btn_y - 14.87061 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 21.35000 mm",
+          "btn_y - 16.54497 mm"
+        ],
+        [
+          "btn_x - 18.52338 mm",
+          "btn_y - 17.92267 mm"
+        ],
+        [
+          "btn_x - 16.64759 mm",
+          "btn_y - 20.25121 mm"
+        ],
+        [
+          "btn_x - 15.72264 mm",
+          "btn_y - 23.53059 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 15.72264 mm",
+          "btn_y - 23.53059 mm"
+        ],
+        [
+          "btn_x - 11.53333 mm",
+          "btn_y - 23.03484 mm"
+        ],
+        [
+          "btn_x - 8.13280 mm",
+          "btn_y - 24.44338 mm"
+        ],
+        [
+          "btn_x - 5.52106 mm",
+          "btn_y - 27.75622 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 5.52106 mm",
+          "btn_y - 27.75622 mm"
+        ],
+        [
+          "btn_x - 1.84035 mm",
+          "btn_y - 25.69503 mm"
+        ],
+        [
+          "btn_x + 1.84035 mm",
+          "btn_y - 25.69503 mm"
+        ],
+        [
+          "btn_x + 5.52106 mm",
+          "btn_y - 27.75622 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 5.52106 mm",
+          "btn_y - 27.75622 mm"
+        ],
+        [
+          "btn_x + 7.84143 mm",
+          "btn_y - 24.81297 mm"
+        ],
+        [
+          "btn_x + 10.78441 mm",
+          "btn_y - 23.37282 mm"
+        ],
+        [
+          "btn_x + 14.35000 mm",
+          "btn_y - 23.43577 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 21.35000 mm",
+          "btn_y - 25.85771 mm"
+        ],
+        [
+          "btn_x - 20.69192 mm",
+          "btn_y - 26.97106 mm"
+        ],
+        [
+          "btn_x - 20.16802 mm",
+          "btn_y - 28.21860 mm"
+        ],
+        [
+          "btn_x - 19.77830 mm",
+          "btn_y - 29.60032 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 19.77830 mm",
+          "btn_y - 29.60032 mm"
+        ],
+        [
+          "btn_x - 14.50835 mm",
+          "btn_y - 28.97669 mm"
+        ],
+        [
+          "btn_x - 10.23066 mm",
+          "btn_y - 30.74857 mm"
+        ],
+        [
+          "btn_x - 6.94522 mm",
+          "btn_y - 34.91596 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 6.94522 mm",
+          "btn_y - 34.91596 mm"
+        ],
+        [
+          "btn_x - 2.31507 mm",
+          "btn_y - 32.32308 mm"
+        ],
+        [
+          "btn_x + 2.31507 mm",
+          "btn_y - 32.32308 mm"
+        ],
+        [
+          "btn_x + 6.94522 mm",
+          "btn_y - 34.91596 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 6.94522 mm",
+          "btn_y - 34.91596 mm"
+        ],
+        [
+          "btn_x + 9.01838 mm",
+          "btn_y - 32.28627 mm"
+        ],
+        [
+          "btn_x + 11.48664 mm",
+          "btn_y - 30.61043 mm"
+        ],
+        [
+          "btn_x + 14.35000 mm",
+          "btn_y - 29.88843 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 21.35000 mm",
+          "btn_y - 36.86751 mm"
+        ],
+        [
+          "btn_x - 16.32363 mm",
+          "btn_y - 37.09451 mm"
+        ],
+        [
+          "btn_x - 12.12588 mm",
+          "btn_y - 39.32201 mm"
+        ],
+        [
+          "btn_x - 8.75677 mm",
+          "btn_y - 43.55000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x - 8.51029 mm",
+          "btn_y - 43.55000 mm"
+        ],
+        [
+          "btn_x - 2.83676 mm",
+          "btn_y - 40.43549 mm"
+        ],
+        [
+          "btn_x + 2.83676 mm",
+          "btn_y - 40.43549 mm"
+        ],
+        [
+          "btn_x + 8.51029 mm",
+          "btn_y - 43.55000 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.spline.control_point",
+    "params": {
+      "points": [
+        [
+          "btn_x + 8.75677 mm",
+          "btn_y - 43.55000 mm"
+        ],
+        [
+          "btn_x + 10.41939 mm",
+          "btn_y - 41.46354 mm"
+        ],
+        [
+          "btn_x + 12.28379 mm",
+          "btn_y - 39.86426 mm"
+        ],
+        [
+          "btn_x + 14.35000 mm",
+          "btn_y - 38.75216 mm"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (wall - er_top - 0.6 mm)) + (in_r + (wall - er_top - 0.6 mm))",
+          "(in_y0 - (wall - er_top - 0.6 mm))"
+        ],
+        [
+          "(in_x1 + (wall - er_top - 0.6 mm)) - (in_r + (wall - er_top - 0.6 mm))",
+          "(in_y0 - (wall - er_top - 0.6 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (wall - er_top - 0.6 mm))",
+          "(in_y0 - (wall - er_top - 0.6 mm)) + (in_r + (wall - er_top - 0.6 mm))"
+        ],
+        [
+          "(in_x1 + (wall - er_top - 0.6 mm))",
+          "(in_y1 + (wall - er_top - 0.6 mm)) - (in_r + (wall - er_top - 0.6 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x1 + (wall - er_top - 0.6 mm)) - (in_r + (wall - er_top - 0.6 mm))",
+          "(in_y1 + (wall - er_top - 0.6 mm))"
+        ],
+        [
+          "led_x + sqrt(web_hole_r^2 - ((in_y1 + (wall - er_top - 0.6 mm)) - led_y1)^2)",
+          "(in_y1 + (wall - er_top - 0.6 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "led_x + web_hole_r",
+          "led_y1"
+        ],
+        [
+          "led_x + web_hole_r",
+          "led_y0"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "led_x - web_hole_r",
+          "led_y0"
+        ],
+        [
+          "led_x - web_hole_r",
+          "led_y1"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "led_x - sqrt(web_hole_r^2 - ((in_y1 + (wall - er_top - 0.6 mm)) - led_y1)^2)",
+          "(in_y1 + (wall - er_top - 0.6 mm))"
+        ],
+        [
+          "(in_x0 - (wall - er_top - 0.6 mm)) + (in_r + (wall - er_top - 0.6 mm))",
+          "(in_y1 + (wall - er_top - 0.6 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(in_x0 - (wall - er_top - 0.6 mm))",
+          "(in_y1 + (wall - er_top - 0.6 mm)) - (in_r + (wall - er_top - 0.6 mm))"
+        ],
+        [
+          "(in_x0 - (wall - er_top - 0.6 mm))",
+          "(in_y0 - (wall - er_top - 0.6 mm)) + (in_r + (wall - er_top - 0.6 mm))"
+        ]
+      ]
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (wall - er_top - 0.6 mm)) - (in_r + (wall - er_top - 0.6 mm))",
+        "(in_y0 - (wall - er_top - 0.6 mm)) + (in_r + (wall - er_top - 0.6 mm))"
+      ],
+      "start": "l20.end",
+      "end": "l21.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x1 + (wall - er_top - 0.6 mm)) - (in_r + (wall - er_top - 0.6 mm))",
+        "(in_y1 + (wall - er_top - 0.6 mm)) - (in_r + (wall - er_top - 0.6 mm))"
+      ],
+      "start": "l21.end",
+      "end": "l22.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "led_x",
+        "led_y1"
+      ],
+      "start": "l22.end",
+      "end": "l23.start",
+      "clockwise": true
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "led_x",
+        "led_y0"
+      ],
+      "start": "l23.end",
+      "end": "l24.start",
+      "clockwise": true
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "led_x",
+        "led_y1"
+      ],
+      "start": "l24.end",
+      "end": "l25.start",
+      "clockwise": true
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (wall - er_top - 0.6 mm)) + (in_r + (wall - er_top - 0.6 mm))",
+        "(in_y1 + (wall - er_top - 0.6 mm)) - (in_r + (wall - er_top - 0.6 mm))"
+      ],
+      "start": "l25.end",
+      "end": "l26.start"
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        "(in_x0 - (wall - er_top - 0.6 mm)) + (in_r + (wall - er_top - 0.6 mm))",
+        "(in_y0 - (wall - er_top - 0.6 mm)) + (in_r + (wall - er_top - 0.6 mm))"
+      ],
+      "start": "l26.end",
+      "end": "l20.start"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "mic_x",
+        "mic_y"
+      ],
+      "radius": "web_hole_r"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        "reset_x",
+        "reset_y"
+      ],
+      "radius": "web_hole_r"
+    }
+  },
+  {
+    "command": "sketch.solve",
+    "params": {}
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "operation": "cut",
+      "targets": [
+        "Lid"
+      ],
+      "curves": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l6",
+        "l7",
+        "l8",
+        "l9",
+        "l10",
+        "l11",
+        "l12",
+        "l13",
+        "l14",
+        "l15",
+        "l16",
+        "l17",
+        "l18",
+        "l19"
+      ],
+      "name": "Web spokes",
+      "sketch": "Web",
+      "distance": "groove_d",
+      "direction": "negative",
+      "thin": true,
+      "thickness": "groove_w",
+      "side": "center"
+    }
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "operation": "cut",
+      "targets": [
+        "Lid"
+      ],
+      "curves": [
+        "l20",
+        "l21",
+        "l22",
+        "l23",
+        "l24",
+        "l25",
+        "l26",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7",
+        "c1",
+        "c2"
+      ],
+      "name": "Web frame and hole rings",
+      "sketch": "Web",
+      "distance": "groove_d",
+      "direction": "negative",
+      "thin": true,
+      "thickness": "groove_w",
+      "side": "center"
+    }
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "operation": "cut",
+      "targets": [
+        "Lid"
+      ],
+      "curves": [
+        "s1",
+        "s3",
+        "s5",
+        "s7",
+        "s9",
+        "s11",
+        "s13",
+        "s15",
+        "s17",
+        "s19",
+        "s21",
+        "s23",
+        "s25",
+        "s27",
+        "s29",
+        "s31",
+        "s33",
+        "s34",
+        "s36",
+        "s38",
+        "s40",
+        "s42",
+        "s44",
+        "s46",
+        "s48",
+        "s49",
+        "s51",
+        "s53",
+        "s55",
+        "s57",
+        "s58",
+        "s59",
+        "s60",
+        "s62",
+        "s64",
+        "s66",
+        "s68",
+        "s70",
+        "s72",
+        "s74",
+        "s75",
+        "s76"
+      ],
+      "name": "Web threads 1",
+      "sketch": "Web",
+      "distance": "groove_d",
+      "direction": "negative",
+      "thin": true,
+      "thickness": "groove_w",
+      "side": "center"
+    }
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "operation": "cut",
+      "targets": [
+        "Lid"
+      ],
+      "curves": [
+        "s2",
+        "s4",
+        "s6",
+        "s8",
+        "s10",
+        "s12",
+        "s14",
+        "s16",
+        "s18",
+        "s20",
+        "s22",
+        "s24",
+        "s26",
+        "s28",
+        "s30",
+        "s32",
+        "s35",
+        "s37",
+        "s39",
+        "s41",
+        "s43",
+        "s45",
+        "s47",
+        "s50",
+        "s52",
+        "s54",
+        "s56",
+        "s61",
+        "s63",
+        "s65",
+        "s67",
+        "s69",
+        "s71",
+        "s73"
+      ],
+      "name": "Web threads 2",
+      "sketch": "Web",
+      "distance": "groove_d",
+      "direction": "negative",
+      "thin": true,
+      "thickness": "groove_w",
+      "side": "center"
+    }
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "operation": "new",
+      "curves": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l6",
+        "l7",
+        "l8",
+        "l9",
+        "l10",
+        "l11",
+        "l12",
+        "l13",
+        "l14",
+        "l15",
+        "l16",
+        "l17",
+        "l18",
+        "l19",
+        "l20",
+        "l21",
+        "l22",
+        "l23",
+        "l24",
+        "l25",
+        "l26",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7",
+        "c1",
+        "c2"
+      ],
+      "name": "Inlay spokes, frame and hole rings",
+      "body_name": "Lid inlay",
+      "sketch": "Web",
+      "distance": "groove_d",
+      "direction": "negative",
+      "thin": true,
+      "thickness": "groove_w",
+      "side": "center"
+    }
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "operation": "join",
+      "targets": [
+        "Lid inlay"
+      ],
+      "curves": [
+        "s1",
+        "s3",
+        "s5",
+        "s7",
+        "s9",
+        "s11",
+        "s13",
+        "s15",
+        "s17",
+        "s19",
+        "s21",
+        "s23",
+        "s25",
+        "s27",
+        "s29",
+        "s31",
+        "s33",
+        "s34",
+        "s36",
+        "s38",
+        "s40",
+        "s42",
+        "s44",
+        "s46",
+        "s48",
+        "s49",
+        "s51",
+        "s53",
+        "s55",
+        "s57",
+        "s58",
+        "s59",
+        "s60",
+        "s62",
+        "s64",
+        "s66",
+        "s68",
+        "s70",
+        "s72",
+        "s74",
+        "s75",
+        "s76"
+      ],
+      "name": "Inlay threads 1",
+      "sketch": "Web",
+      "distance": "groove_d",
+      "direction": "negative",
+      "thin": true,
+      "thickness": "groove_w",
+      "side": "center"
+    }
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "operation": "join",
+      "targets": [
+        "Lid inlay"
+      ],
+      "curves": [
+        "s2",
+        "s4",
+        "s6",
+        "s8",
+        "s10",
+        "s12",
+        "s14",
+        "s16",
+        "s18",
+        "s20",
+        "s22",
+        "s24",
+        "s26",
+        "s28",
+        "s30",
+        "s32",
+        "s35",
+        "s37",
+        "s39",
+        "s41",
+        "s43",
+        "s45",
+        "s47",
+        "s50",
+        "s52",
+        "s54",
+        "s56",
+        "s61",
+        "s63",
+        "s65",
+        "s67",
+        "s69",
+        "s71",
+        "s73"
+      ],
+      "name": "Inlay threads 2",
+      "sketch": "Web",
+      "distance": "groove_d",
+      "direction": "negative",
+      "thin": true,
+      "thickness": "groove_w",
+      "side": "center"
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "Base",
+        "Lid",
+        "Lid inlay",
+        "Speaker cover",
+        "SD door"
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "angle": "180 deg",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "translate": [
+        "(in_x0 + in_x1)/2",
+        "(in_y0 + in_y1)/2 - 0.20598 mm",
+        "0 mm"
+      ],
+      "name": "Place (lanyard tab +y, as the published STEP files)"
+    }
+  }
+]

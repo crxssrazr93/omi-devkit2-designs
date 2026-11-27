@@ -37,6 +37,10 @@ The lids print top face down. The faceplate is a second colour: on a multi colou
 
 The designs are FreeCAD Python scripts (FreeCAD 1.0). The FreeCAD model files (`.FCStd`) that the design READMEs mention are not included, because they embed the board models; the scripts rebuild them. The board models are not included (see [NOTICE.md](NOTICE.md)): put Seeed's XIAO nRF52840 STEP and Adafruit's 5769 STEP in `circle/parts/` and `rectangle/parts/` as `xiao_nrf52840_v15.step` and `audio_bff_5769.step`. The triangle also needs Omi's repository cloned into `omi-src/` next to these folders. The scripts were written on one machine and some paths at the top of them point there; change them to your own.
 
+## Parametric versions (SolidCraft)
+
+Each design folder also has `solidcraft/` with the case as a [SolidCraft](https://github.com/tangency-labs/solidcraft) design (`.sc`, SolidCraft 0.50) that keeps its feature history, driven by named parameters such as the lid fit, the wall and floor thicknesses, the tab and the faceplate grooves. The rectangle and circle are rebuilt in full. The triangle is Omi's own case, published as STEP files without history, so Omi's shapes come in as solids and our additions (tab, grille, snap bumps, faceplate) are the features. Each `solidcraft/README.md` lists the parameters and how the design compares with the STEP files; the generators are in [`tools/solidcraft/`](tools/solidcraft). The STEP and STL files in `export/` stay the print files.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). The triangle is built from Omi's MIT licensed files; see [NOTICE.md](NOTICE.md) for that and the other notices.

@@ -1,0 +1,640 @@
+[
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "floor_t",
+   "expression": "0.8 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "wire_gap",
+   "expression": "1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "z_board",
+   "expression": "floor_t + wire_gap"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ceil_z",
+   "expression": "z_board + 4.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lid_skin",
+   "expression": "1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "z_top",
+   "expression": "ceil_z + lid_skin"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tongue_t",
+   "expression": "0.9 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rim_t",
+   "expression": "0.95 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rim_h",
+   "expression": "1.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "fit_hi",
+   "expression": "0.1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "fit",
+   "expression": "0.1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "wall_top",
+   "expression": "ceil_z - rim_h"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tongue_top",
+   "expression": "ceil_z - 0.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bat_l",
+   "expression": "30.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "in_x0",
+   "expression": "-27.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "in_x1",
+   "expression": "9.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "in_y0",
+   "expression": "-56 mm - (bat_l - 30.5 mm)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "in_y1",
+   "expression": "0.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "in_r",
+   "expression": "1.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "er_top",
+   "expression": "1.8 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "board_top_y",
+   "expression": "0 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "board_bot_y",
+   "expression": "-21 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "xiao_x0",
+   "expression": "-8.89 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "xiao_x1",
+   "expression": "8.89 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bff_x0",
+   "expression": "-26.77 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bff_x1",
+   "expression": "-8.99 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bat_cx",
+   "expression": "-1.1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bat_cy",
+   "expression": "-37 mm - (bat_l - 30.5 mm)/2"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_w",
+   "expression": "10 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_reach",
+   "expression": "6.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_t",
+   "expression": "3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_slot_l",
+   "expression": "5.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_slot_h",
+   "expression": "2.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_slot_off",
+   "expression": "1.7 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_edge_r",
+   "expression": "0.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_l",
+   "expression": "16 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_w",
+   "expression": "9 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_t",
+   "expression": "3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_cx",
+   "expression": "-19.3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_cy",
+   "expression": "-46.7 mm - (bat_l - 30.5 mm)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_wall",
+   "expression": "1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_pit",
+   "expression": "1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_back",
+   "expression": "0.8 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_ledge_z",
+   "expression": "floor_t + spk_pit"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_box_top",
+   "expression": "spk_ledge_z + spk_t + spk_back"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grille_l",
+   "expression": "7.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grille_h",
+   "expression": "2.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grille_zc",
+   "expression": "3.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grille_d",
+   "expression": "0.8 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grille_recess",
+   "expression": "0.3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "plenum_t",
+   "expression": "1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_w",
+   "expression": "9.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_h",
+   "expression": "3.9 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "mic_x",
+   "expression": "4.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "mic_y",
+   "expression": "board_bot_y + 1.55 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "led_x",
+   "expression": "5.7 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "led_y0",
+   "expression": "-2.84 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "led_y1",
+   "expression": "-0.68 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "reset_x",
+   "expression": "-5.72 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "reset_y",
+   "expression": "-1.92 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_x",
+   "expression": "-5.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_y",
+   "expression": "-12 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "hole_d",
+   "expression": "1.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "reset_hole_d",
+   "expression": "1.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "flex_r",
+   "expression": "4.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "snap_r",
+   "expression": "0.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "snap_proud",
+   "expression": "0.3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "wall",
+   "expression": "tongue_t + fit_hi + rim_t"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "er",
+   "expression": "2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "door_y0",
+   "expression": "-36.3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "door_y1",
+   "expression": "-22.1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "door_x1",
+   "expression": "-12.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rail_w",
+   "expression": "1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rail_top",
+   "expression": "2.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "groove_top",
+   "expression": "1.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "slot_h",
+   "expression": "1.45 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "c",
+   "expression": "0.15 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "F",
+   "expression": "0.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "W",
+   "expression": "door_y1 - door_y0"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "L",
+   "expression": "door_x1 - c - in_x0"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pt",
+   "expression": "floor_t + 0.05 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "top",
+   "expression": "groove_top - 0.1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "dr",
+   "expression": "0.45 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "proud",
+   "expression": "0.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grip_w",
+   "expression": "0.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grip_d",
+   "expression": "0.3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grip_pitch",
+   "expression": "1.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "groove_w",
+   "expression": "0.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "groove_d",
+   "expression": "0.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "web_hole_r",
+   "expression": "1.9 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grip_n",
+   "expression": "5",
+   "unit": ""
+  }
+ }
+]

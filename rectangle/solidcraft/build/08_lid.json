@@ -1,0 +1,767 @@
+[
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Lid outline",
+   "offset": "wall_top"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x0 - (wall)) + (in_r + (wall))",
+     "(in_y0 - (wall))"
+    ],
+    [
+     "(in_x1 + (wall)) - (in_r + (wall))",
+     "(in_y0 - (wall))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x1 + (wall))",
+     "(in_y0 - (wall)) + (in_r + (wall))"
+    ],
+    [
+     "(in_x1 + (wall))",
+     "(in_y1 + (wall)) - (in_r + (wall))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x1 + (wall)) - (in_r + (wall))",
+     "(in_y1 + (wall))"
+    ],
+    [
+     "(in_x0 - (wall)) + (in_r + (wall))",
+     "(in_y1 + (wall))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x0 - (wall))",
+     "(in_y1 + (wall)) - (in_r + (wall))"
+    ],
+    [
+     "(in_x0 - (wall))",
+     "(in_y0 - (wall)) + (in_r + (wall))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x1 + (wall)) - (in_r + (wall))",
+    "(in_y0 - (wall)) + (in_r + (wall))"
+   ],
+   "start": "l1.end",
+   "end": "l2.start"
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x1 + (wall)) - (in_r + (wall))",
+    "(in_y1 + (wall)) - (in_r + (wall))"
+   ],
+   "start": "l2.end",
+   "end": "l3.start"
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x0 - (wall)) + (in_r + (wall))",
+    "(in_y1 + (wall)) - (in_r + (wall))"
+   ],
+   "start": "l3.end",
+   "end": "l4.start"
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x0 - (wall)) + (in_r + (wall))",
+    "(in_y0 - (wall)) + (in_r + (wall))"
+   ],
+   "start": "l4.end",
+   "end": "l1.start"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "z_top - wall_top",
+   "operation": "new",
+   "name": "Lid shell",
+   "body_name": "Lid"
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "edges": [
+    [
+     -29.15,
+     -27.8,
+     7.4
+    ]
+   ],
+   "distance": "er_top*(2 - sqrt(2))",
+   "body": "Lid",
+   "name": "Top edge chamfer"
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "edges": [
+    [
+     -29.15,
+     -27.8,
+     6.345584412271572
+    ]
+   ],
+   "radius": "er_top",
+   "body": "Lid",
+   "name": "Top edge round"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Lid pocket outline",
+   "offset": "wall_top"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))",
+     "(in_y0 - (tongue_t + fit))"
+    ],
+    [
+     "(in_x1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))",
+     "(in_y0 - (tongue_t + fit))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x1 + (tongue_t + fit))",
+     "(in_y0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))"
+    ],
+    [
+     "(in_x1 + (tongue_t + fit))",
+     "(in_y1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))",
+     "(in_y1 + (tongue_t + fit))"
+    ],
+    [
+     "(in_x0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))",
+     "(in_y1 + (tongue_t + fit))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x0 - (tongue_t + fit))",
+     "(in_y1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))"
+    ],
+    [
+     "(in_x0 - (tongue_t + fit))",
+     "(in_y0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))",
+    "(in_y0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))"
+   ],
+   "start": "l1.end",
+   "end": "l2.start"
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))",
+    "(in_y1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))"
+   ],
+   "start": "l2.end",
+   "end": "l3.start"
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))",
+    "(in_y1 + (tongue_t + fit)) - (in_r + (tongue_t + fit))"
+   ],
+   "start": "l3.end",
+   "end": "l4.start"
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))",
+    "(in_y0 - (tongue_t + fit)) + (in_r + (tongue_t + fit))"
+   ],
+   "start": "l4.end",
+   "end": "l1.start"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "ceil_z - wall_top",
+   "operation": "cut",
+   "targets": [
+    "Lid"
+   ],
+   "name": "Lid pocket"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Mic boss",
+   "offset": "ceil_z - 1.2 mm"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "mic_x",
+    "mic_y"
+   ],
+   "radius": "hole_d/2 + 0.8 mm"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "mic_x",
+    "mic_y"
+   ],
+   "radius": "hole_d/2"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "1.2 mm",
+   "operation": "join",
+   "targets": [
+    "Lid"
+   ],
+   "name": "Mic boss"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Reset boss",
+   "offset": "ceil_z - 1 mm"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "reset_x",
+    "reset_y"
+   ],
+   "radius": "reset_hole_d/2 + 0.5 mm"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "reset_x",
+    "reset_y"
+   ],
+   "radius": "reset_hole_d/2"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "1 mm",
+   "operation": "join",
+   "targets": [
+    "Lid"
+   ],
+   "name": "Reset boss"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "hole_d",
+   "height": "z_top + 1 mm",
+   "base": [
+    "mic_x",
+    "mic_y",
+    "0 mm"
+   ],
+   "operation": "cut",
+   "targets": [
+    "Lid"
+   ],
+   "name": "Mic hole"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "hole_d",
+   "height": "z_top + 1 mm",
+   "base": [
+    "led_x",
+    "led_y0",
+    "0 mm"
+   ],
+   "operation": "cut",
+   "targets": [
+    "Lid"
+   ],
+   "name": "LED 1 hole"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "hole_d",
+   "height": "z_top + 1 mm",
+   "base": [
+    "led_x",
+    "led_y1",
+    "0 mm"
+   ],
+   "operation": "cut",
+   "targets": [
+    "Lid"
+   ],
+   "name": "LED 2 hole"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "reset_hole_d",
+   "height": "z_top + 1 mm",
+   "base": [
+    "reset_x",
+    "reset_y",
+    "0 mm"
+   ],
+   "operation": "cut",
+   "targets": [
+    "Lid"
+   ],
+   "name": "Reset hole"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "USB opening",
+   "distance": "8 mm",
+   "operation": "cut",
+   "targets": [
+    "Lid"
+   ],
+   "name": "USB opening (lid)"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Button flex ring",
+   "offset": "z_top"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "btn_x",
+    "btn_y"
+   ],
+   "radius": "flex_r + 0.6 mm"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "btn_x",
+    "btn_y"
+   ],
+   "radius": "flex_r"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.5 mm",
+   "direction": "negative",
+   "operation": "cut",
+   "targets": [
+    "Lid"
+   ],
+   "name": "Button flex ring"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Snap groove",
+   "offset": "((wall_top + tongue_top)/2) - snap_r"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))",
+     "(in_y0 - (tongue_t + fit + 0.35 mm))"
+    ],
+    [
+     "(in_x1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))",
+     "(in_y0 - (tongue_t + fit + 0.35 mm))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x1 + (tongue_t + fit + 0.35 mm))",
+     "(in_y0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))"
+    ],
+    [
+     "(in_x1 + (tongue_t + fit + 0.35 mm))",
+     "(in_y1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))",
+     "(in_y1 + (tongue_t + fit + 0.35 mm))"
+    ],
+    [
+     "(in_x0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))",
+     "(in_y1 + (tongue_t + fit + 0.35 mm))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x0 - (tongue_t + fit + 0.35 mm))",
+     "(in_y1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))"
+    ],
+    [
+     "(in_x0 - (tongue_t + fit + 0.35 mm))",
+     "(in_y0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))",
+    "(in_y0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))"
+   ],
+   "start": "l1.end",
+   "end": "l2.start"
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))",
+    "(in_y1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))"
+   ],
+   "start": "l2.end",
+   "end": "l3.start"
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))",
+    "(in_y1 + (tongue_t + fit + 0.35 mm)) - (in_r + (tongue_t + fit + 0.35 mm))"
+   ],
+   "start": "l3.end",
+   "end": "l4.start"
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))",
+    "(in_y0 - (tongue_t + fit + 0.35 mm)) + (in_r + (tongue_t + fit + 0.35 mm))"
+   ],
+   "start": "l4.end",
+   "end": "l1.start"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))",
+     "(in_y0 - (tongue_t + fit - 0.01 mm))"
+    ],
+    [
+     "(in_x1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))",
+     "(in_y0 - (tongue_t + fit - 0.01 mm))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x1 + (tongue_t + fit - 0.01 mm))",
+     "(in_y0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))"
+    ],
+    [
+     "(in_x1 + (tongue_t + fit - 0.01 mm))",
+     "(in_y1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))",
+     "(in_y1 + (tongue_t + fit - 0.01 mm))"
+    ],
+    [
+     "(in_x0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))",
+     "(in_y1 + (tongue_t + fit - 0.01 mm))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(in_x0 - (tongue_t + fit - 0.01 mm))",
+     "(in_y1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))"
+    ],
+    [
+     "(in_x0 - (tongue_t + fit - 0.01 mm))",
+     "(in_y0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))",
+    "(in_y0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))"
+   ],
+   "start": "l5.end",
+   "end": "l6.start"
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))",
+    "(in_y1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))"
+   ],
+   "start": "l6.end",
+   "end": "l7.start"
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))",
+    "(in_y1 + (tongue_t + fit - 0.01 mm)) - (in_r + (tongue_t + fit - 0.01 mm))"
+   ],
+   "start": "l7.end",
+   "end": "l8.start"
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(in_x0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))",
+    "(in_y0 - (tongue_t + fit - 0.01 mm)) + (in_r + (tongue_t + fit - 0.01 mm))"
+   ],
+   "start": "l8.end",
+   "end": "l5.start"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2*snap_r",
+   "operation": "cut",
+   "targets": [
+    "Lid"
+   ],
+   "name": "Snap groove"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "5 mm",
+   "width": "3 mm",
+   "height": "0.7 mm",
+   "center": [
+    "in_x0 - wall",
+    "(in_y0 + in_y1)/2",
+    "wall_top + 0.35 mm"
+   ],
+   "operation": "cut",
+   "name": "Pry notch",
+   "targets": [
+    "Lid"
+   ]
+  }
+ }
+]

@@ -1,0 +1,219 @@
+[
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Side profile"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "er - wall - sqrt(er^2 - (er - top)^2)",
+     "-top"
+    ],
+    [
+     "L",
+     "-top"
+    ],
+    [
+     "L",
+     "-pt"
+    ],
+    [
+     0,
+     "-pt"
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     "2*er - wall - er*sqrt(2)",
+     0
+    ],
+    [
+     "er - wall - er/sqrt(2)",
+     "-(er - er/sqrt(2))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "er - wall",
+    "-er"
+   ],
+   "start": "l6.end",
+   "end": "l1.start"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "W + 2*F",
+   "direction": "symmetric",
+   "name": "Flanges and end",
+   "body_name": "SD door"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "L",
+   "width": "W - 2*c",
+   "height": "pt",
+   "center": [
+    "L/2",
+    0,
+    "pt/2"
+   ],
+   "operation": "join",
+   "name": "Plate",
+   "targets": [
+    "SD door"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Bump profile",
+   "offset": "W/2 + F/2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "L + c - 2 mm",
+     "-(top + proud)"
+    ],
+    [
+     "L + c - 2 mm",
+     "-(top - 0.05 mm)"
+    ],
+    [
+     "L + c - 2 mm + sqrt(dr^2 - (proud - dr + 0.05 mm)^2)",
+     "-(top - 0.05 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "L + c - 2 mm",
+    "-(top + proud - dr)"
+   ],
+   "start": "l2.end",
+   "end": "l1.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "l1",
+   "angle": "360 deg",
+   "operation": "join",
+   "targets": [
+    "SD door"
+   ],
+   "name": "Detent bump"
+  }
+ },
+ {
+  "command": "solid.mirror",
+  "params": {
+   "features": [
+    "Detent bump"
+   ],
+   "plane": "XZ",
+   "combine": true,
+   "name": "Detent bump mirror"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "grip_w",
+   "width": "W - 2*c - 2 mm",
+   "height": "grip_d + 0.2 mm",
+   "center": [
+    "2.5 mm - wall + grip_w/2",
+    0,
+    "(grip_d - 0.2 mm)/2"
+   ],
+   "operation": "cut",
+   "name": "Grip groove",
+   "targets": [
+    "SD door"
+   ]
+  }
+ },
+ {
+  "command": "solid.pattern.rectangular",
+  "params": {
+   "features": [
+    "Grip groove"
+   ],
+   "dir1": [
+    1,
+    0,
+    0
+   ],
+   "count1": "grip_n",
+   "spacing1": "grip_pitch",
+   "name": "Grip grooves"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "SD door"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": "0 deg",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "translate": [
+    "in_x0",
+    "(door_y0 + door_y1)/2",
+    "0 mm"
+   ],
+   "name": "Door in case position"
+  }
+ }
+]

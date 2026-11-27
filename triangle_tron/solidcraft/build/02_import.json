@@ -1,0 +1,74 @@
+[
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "triangle/solidcraft/omi_base_outlet_closed.step",
+   "flatten": true,
+   "name": "Omi base, loop off, outlet closed",
+   "link": false
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "triangle/solidcraft/omi_lid_high_tolerance_rim.step",
+   "flatten": true,
+   "name": "Omi lid (high tolerance), groove and notch",
+   "link": false
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "triangle/solidcraft/omi_lid_low_tolerance_rim.step",
+   "flatten": true,
+   "name": "Omi lid (low tolerance), groove and notch",
+   "link": false
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "omi-src/omi/hardware/triangle v2 w memory/3d_printing_files/speaker seal.step",
+   "flatten": true,
+   "name": "Omi speaker seal",
+   "link": false
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Part 1",
+   "name": "Speaker seal"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "Speaker seal"
+   ],
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "name": "Omi speaker seal: z up"
+  }
+ }
+]

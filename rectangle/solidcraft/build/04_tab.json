@@ -1,0 +1,167 @@
+[
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Tab outline"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "((in_x0 + in_x1)/2) - tab_w/2",
+     "in_y0"
+    ],
+    [
+     "((in_x0 + in_x1)/2) - tab_w/2",
+     "((in_y0 - wall) - (tab_reach - tab_w/2))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "((in_x0 + in_x1)/2) + tab_w/2",
+     "((in_y0 - wall) - (tab_reach - tab_w/2))"
+    ],
+    [
+     "((in_x0 + in_x1)/2) + tab_w/2",
+     "in_y0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "((in_x0 + in_x1)/2) + tab_w/2",
+     "in_y0"
+    ],
+    [
+     "((in_x0 + in_x1)/2) - tab_w/2",
+     "in_y0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "((in_x0 + in_x1)/2)",
+    "((in_y0 - wall) - (tab_reach - tab_w/2))"
+   ],
+   "start": "l1.end",
+   "end": "l2.start"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "((in_x0 + in_x1)/2) - ((tab_slot_l)/2 - (tab_slot_h)/2)",
+     "(((in_y0 - wall) - (tab_reach - tab_w/2)) - tab_slot_off) + ((tab_slot_h)/2)"
+    ],
+    [
+     "((in_x0 + in_x1)/2) + ((tab_slot_l)/2 - (tab_slot_h)/2)",
+     "(((in_y0 - wall) - (tab_reach - tab_w/2)) - tab_slot_off) + ((tab_slot_h)/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "((in_x0 + in_x1)/2) + ((tab_slot_l)/2 - (tab_slot_h)/2)",
+     "(((in_y0 - wall) - (tab_reach - tab_w/2)) - tab_slot_off) - ((tab_slot_h)/2)"
+    ],
+    [
+     "((in_x0 + in_x1)/2) - ((tab_slot_l)/2 - (tab_slot_h)/2)",
+     "(((in_y0 - wall) - (tab_reach - tab_w/2)) - tab_slot_off) - ((tab_slot_h)/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "((in_x0 + in_x1)/2) + ((tab_slot_l)/2 - (tab_slot_h)/2)",
+    "(((in_y0 - wall) - (tab_reach - tab_w/2)) - tab_slot_off)"
+   ],
+   "start": "l4.end",
+   "end": "l5.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "((in_x0 + in_x1)/2) - ((tab_slot_l)/2 - (tab_slot_h)/2)",
+    "(((in_y0 - wall) - (tab_reach - tab_w/2)) - tab_slot_off)"
+   ],
+   "start": "l5.end",
+   "end": "l4.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "tab_t",
+   "operation": "new",
+   "name": "Tab",
+   "body_name": "Tab"
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "edges": [
+    [
+     -13.9,
+     -57.725,
+     3.0
+    ],
+    [
+     -8.9,
+     -62.45,
+     3.0
+    ]
+   ],
+   "radius": "tab_edge_r",
+   "body": "Tab",
+   "name": "Tab edges"
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Base",
+   "tools": [
+    "Tab"
+   ],
+   "operation": "join",
+   "name": "Tab joined"
+  }
+ }
+]

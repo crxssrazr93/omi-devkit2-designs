@@ -1,0 +1,467 @@
+[
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "Base"
+   ],
+   "matrix": [
+    [
+     -0.5,
+     0.866025403784,
+     0.0,
+     -20.2102192595
+    ],
+    [
+     -0.866025403784,
+     -0.5,
+     0.0,
+     35.0048734105
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -0.0
+    ]
+   ],
+   "name": "Base into the speaker wall's frame"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Grille recess",
+   "offset": "-1 mm"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(grille_l/2 - grille_h/2)",
+     "-grille_zc + (grille_h/2)"
+    ],
+    [
+     "(grille_l/2 - grille_h/2)",
+     "-grille_zc + (grille_h/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(grille_l/2 - grille_h/2)",
+     "-grille_zc - (grille_h/2)"
+    ],
+    [
+     "-(grille_l/2 - grille_h/2)",
+     "-grille_zc - (grille_h/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(grille_l/2 - grille_h/2)",
+    "-grille_zc"
+   ],
+   "start": "l1.end",
+   "end": "l2.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "-(grille_l/2 - grille_h/2)",
+    "-grille_zc"
+   ],
+   "start": "l2.end",
+   "end": "l1.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "grille_recess + 1 mm",
+   "operation": "cut",
+   "name": "Grille recess",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Grille holes",
+   "offset": "grille_recess - 0.1 mm"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 - 3.000000 mm",
+    "-(grille_zc - 1.039230 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 - 1.800000 mm",
+    "-(grille_zc - 1.039230 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 - 0.600000 mm",
+    "-(grille_zc - 1.039230 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 + 0.600000 mm",
+    "-(grille_zc - 1.039230 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 + 1.800000 mm",
+    "-(grille_zc - 1.039230 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 + 3.000000 mm",
+    "-(grille_zc - 1.039230 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 - 2.400000 mm",
+    "-(grille_zc)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 - 1.200000 mm",
+    "-(grille_zc)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0",
+    "-(grille_zc)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 + 1.200000 mm",
+    "-(grille_zc)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 + 2.400000 mm",
+    "-(grille_zc)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 - 3.000000 mm",
+    "-(grille_zc + 1.039230 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 - 1.800000 mm",
+    "-(grille_zc + 1.039230 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 - 0.600000 mm",
+    "-(grille_zc + 1.039230 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 + 0.600000 mm",
+    "-(grille_zc + 1.039230 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 + 1.800000 mm",
+    "-(grille_zc + 1.039230 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "grille_l*0 + 3.000000 mm",
+    "-(grille_zc + 1.039230 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "pocket_y0 + 0.4 mm",
+   "operation": "cut",
+   "name": "Grille holes",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "grille_l - 0.4 mm",
+   "width": "pocket_y1 - pocket_y0",
+   "height": "pocket_z1 - pocket_z0",
+   "center": [
+    "0 mm",
+    "(pocket_y0 + pocket_y1)/2",
+    "(pocket_z0 + pocket_z1)/2"
+   ],
+   "operation": "cut",
+   "name": "Grille air pocket",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "grille_l - 0.4 mm",
+   "width": "channel_y1 - channel_y0",
+   "height": "channel_z1 - channel_z0",
+   "center": [
+    "0 mm",
+    "(channel_y0 + channel_y1)/2",
+    "(channel_z0 + channel_z1)/2"
+   ],
+   "operation": "cut",
+   "name": "Grille channel",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "Base"
+   ],
+   "matrix": [
+    [
+     -0.5,
+     -0.866025403784,
+     0.0,
+     20.21
+    ],
+    [
+     0.866025403784,
+     -0.5,
+     0.0,
+     35.005
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "name": "Base back from the speaker wall's frame"
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "snap_r",
+   "center": [
+    "omi_x - 12.905383 mm",
+    "omi_y + 10.962398 mm",
+    "11.550000 mm"
+   ],
+   "operation": "join",
+   "targets": [
+    "Base"
+   ],
+   "name": "Snap bump 1"
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "snap_r",
+   "center": [
+    "omi_x + 16.994358 mm",
+    "omi_y + 18.044710 mm",
+    "11.550000 mm"
+   ],
+   "operation": "join",
+   "targets": [
+    "Base"
+   ],
+   "name": "Snap bump 2"
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "snap_r",
+   "center": [
+    "omi_x + 3.086969 mm",
+    "omi_y + 40.700000 mm",
+    "11.550000 mm"
+   ],
+   "operation": "join",
+   "targets": [
+    "Base"
+   ],
+   "name": "Snap bump 3"
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "snap_r",
+   "center": [
+    "omi_x - 18.602896 mm",
+    "omi_y + 35.188457 mm",
+    "11.550000 mm"
+   ],
+   "operation": "join",
+   "targets": [
+    "Base"
+   ],
+   "name": "Snap bump 4"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "Base"
+   ],
+   "matrix": [
+    [
+     -0.5,
+     0.866025403784,
+     0.0,
+     -20.2100361714
+    ],
+    [
+     -0.866025403784,
+     -0.5,
+     0.0,
+     13.7986783486
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "name": "Place the base (lanyard tab +y, as the published STEP files)"
+  }
+ }
+]
