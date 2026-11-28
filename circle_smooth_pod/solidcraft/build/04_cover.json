@@ -1,0 +1,111 @@
+[
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Speaker cover outline",
+   "offset": "spk_box_bot - spk_cover_t"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(spk_l/2 + 0.2 mm + spk_box_wall)",
+     "(spk_cy + (spk_w/2 + 0.2 mm + spk_box_wall))"
+    ],
+    [
+     "(spk_l/2 + 0.2 mm + spk_box_wall)",
+     "(spk_cy + (spk_w/2 + 0.2 mm + spk_box_wall))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(spk_l/2 + 0.2 mm + spk_box_wall)",
+     "(spk_cy + (spk_w/2 + 0.2 mm + spk_box_wall))"
+    ],
+    [
+     "(spk_l/2 + 0.2 mm + spk_box_wall)",
+     "-sqrt((r_in - 0.05 mm)^2 - (spk_l/2 + 0.2 mm + spk_box_wall)^2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "sqrt((r_in - 0.05 mm)^2 - (spk_cy - (spk_w/2 + 0.2 mm + spk_box_wall))^2)",
+     "(spk_cy - (spk_w/2 + 0.2 mm + spk_box_wall))"
+    ],
+    [
+     "-sqrt((r_in - 0.05 mm)^2 - (spk_cy - (spk_w/2 + 0.2 mm + spk_box_wall))^2)",
+     "(spk_cy - (spk_w/2 + 0.2 mm + spk_box_wall))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(spk_l/2 + 0.2 mm + spk_box_wall)",
+     "-sqrt((r_in - 0.05 mm)^2 - (spk_l/2 + 0.2 mm + spk_box_wall)^2)"
+    ],
+    [
+     "-(spk_l/2 + 0.2 mm + spk_box_wall)",
+     "(spk_cy + (spk_w/2 + 0.2 mm + spk_box_wall))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "0 mm",
+    "0 mm"
+   ],
+   "start": "l2.end",
+   "end": "l3.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "0 mm",
+    "0 mm"
+   ],
+   "start": "l3.end",
+   "end": "l4.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "spk_cover_t",
+   "operation": "new",
+   "name": "Speaker cover",
+   "body_name": "Speaker cover"
+  }
+ }
+]

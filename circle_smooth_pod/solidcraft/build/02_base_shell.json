@@ -1,0 +1,339 @@
+[
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Base profile"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "0 mm",
+     "-(floor_t*0)"
+    ],
+    [
+     "r_out - 2.23502 mm",
+     "-(bot_b - 5.50000 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.spline.fit_point",
+  "params": {
+   "points": [
+    [
+     "r_out - 2.23502 mm",
+     "-(bot_b - 5.50000 mm)"
+    ],
+    [
+     "r_out - 2.06712 mm",
+     "-(bot_b - 5.33211 mm)"
+    ],
+    [
+     "r_out - 1.89923 mm",
+     "-(bot_b - 5.16421 mm)"
+    ],
+    [
+     "r_out - 1.73134 mm",
+     "-(bot_b - 4.99632 mm)"
+    ],
+    [
+     "r_out - 1.56344 mm",
+     "-(bot_b - 4.82843 mm)"
+    ],
+    [
+     "r_out - 1.44734 mm",
+     "-(bot_b - 4.70608 mm)"
+    ],
+    [
+     "r_out - 1.33432 mm",
+     "-(bot_b - 4.57435 mm)"
+    ],
+    [
+     "r_out - 1.22463 mm",
+     "-(bot_b - 4.43351 mm)"
+    ],
+    [
+     "r_out - 1.11847 mm",
+     "-(bot_b - 4.28383 mm)"
+    ],
+    [
+     "r_out - 1.01607 mm",
+     "-(bot_b - 4.12561 mm)"
+    ],
+    [
+     "r_out - 0.91761 mm",
+     "-(bot_b - 3.95918 mm)"
+    ],
+    [
+     "r_out - 0.82331 mm",
+     "-(bot_b - 3.78485 mm)"
+    ],
+    [
+     "r_out - 0.73334 mm",
+     "-(bot_b - 3.60299 mm)"
+    ],
+    [
+     "r_out - 0.64789 mm",
+     "-(bot_b - 3.41394 mm)"
+    ],
+    [
+     "r_out - 0.56713 mm",
+     "-(bot_b - 3.21809 mm)"
+    ],
+    [
+     "r_out - 0.49122 mm",
+     "-(bot_b - 3.01583 mm)"
+    ],
+    [
+     "r_out - 0.42030 mm",
+     "-(bot_b - 2.80755 mm)"
+    ],
+    [
+     "r_out - 0.35453 mm",
+     "-(bot_b - 2.59369 mm)"
+    ],
+    [
+     "r_out - 0.29403 mm",
+     "-(bot_b - 2.37465 mm)"
+    ],
+    [
+     "r_out - 0.23892 mm",
+     "-(bot_b - 2.15088 mm)"
+    ],
+    [
+     "r_out - 0.18931 mm",
+     "-(bot_b - 1.92283 mm)"
+    ],
+    [
+     "r_out - 0.14530 mm",
+     "-(bot_b - 1.69094 mm)"
+    ],
+    [
+     "r_out - 0.10698 mm",
+     "-(bot_b - 1.45569 mm)"
+    ],
+    [
+     "r_out - 0.07443 mm",
+     "-(bot_b - 1.21753 mm)"
+    ],
+    [
+     "r_out - 0.04771 mm",
+     "-(bot_b - 0.97695 mm)"
+    ],
+    [
+     "r_out - 0.02687 mm",
+     "-(bot_b - 0.73442 mm)"
+    ],
+    [
+     "r_out - 0.01195 mm",
+     "-(bot_b - 0.49043 mm)"
+    ],
+    [
+     "r_out - 0.00299 mm",
+     "-(bot_b - 0.24546 mm)"
+    ],
+    [
+     "r_out",
+     "-(bot_b)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "s1.end",
+    [
+     "r_out",
+     "-wall_top"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "r_out",
+     "-wall_top"
+    ],
+    [
+     "0 mm",
+     "-wall_top"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "0 mm",
+     "-wall_top"
+    ],
+    [
+     "0 mm",
+     "-(floor_t*0)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "Z",
+   "angle": "360 deg",
+   "operation": "new",
+   "name": "Base body",
+   "body_name": "Base"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "radius": "r_tongue",
+   "height": "tongue_top - wall_top + 1 mm",
+   "base": [
+    0,
+    0,
+    "wall_top - 1 mm"
+   ],
+   "operation": "join",
+   "targets": [
+    "Base"
+   ],
+   "name": "Tongue"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Cavity profile"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "0 mm",
+     "-floor_t"
+    ],
+    [
+     "r_in - 0.77416 mm",
+     "-(bot_b - 4.70000 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.spline.fit_point",
+  "params": {
+   "points": [
+    [
+     "r_in - 0.77416 mm",
+     "-(bot_b - 4.70000 mm)"
+    ],
+    [
+     "r_in - 0.58959 mm",
+     "-(bot_b - 4.51543 mm)"
+    ],
+    [
+     "r_in - 0.40503 mm",
+     "-(bot_b - 4.33087 mm)"
+    ],
+    [
+     "r_in - 0.22046 mm",
+     "-(bot_b - 4.14630 mm)"
+    ],
+    [
+     "r_in - 0.03589 mm",
+     "-(bot_b - 3.96173 mm)"
+    ],
+    [
+     "r_in",
+     "-(bot_b - 3.92416 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    "s1.end",
+    [
+     "r_in",
+     "-tongue_top"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "r_in",
+     "-tongue_top"
+    ],
+    [
+     "0 mm",
+     "-tongue_top"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "0 mm",
+     "-tongue_top"
+    ],
+    [
+     "0 mm",
+     "-floor_t"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "Z",
+   "angle": "360 deg",
+   "operation": "cut",
+   "targets": [
+    "Base"
+   ],
+   "name": "Cavity"
+  }
+ }
+]

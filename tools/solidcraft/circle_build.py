@@ -1,12 +1,16 @@
 """Circle enclosure as a parametric SolidCraft design (generator).
 
-    python3 tools/solidcraft/circle_build.py [reactor|tron] [pod]
+    python3 tools/solidcraft/circle_build.py [reactor|tron|plain] [pod]
 
 Writes one SolidCraft command script per build stage into circle/solidcraft/build
 (arc reactor face, the default) or circle_tron/solidcraft/build (Tron Legacy face).
-With `pod` (arc reactor face) it writes circle_pod/solidcraft/build: the same case without
-its lanyard tab, with three bayonet lugs on its side, and two rings that twist onto it (a
-pendant ring with the cord loop and a wrist ring for a 20 mm strap).
+With `pod` it writes circle_pod (or circle_tron_pod)/solidcraft/build: the same case without
+its lanyard tab, with three bayonet lugs on its side, and three rings that twist onto it (a
+pendant ring with the cord loop, a wrist ring for a 20 mm strap, and a plain ring that a
+separate spring clip hooks over).
+`plain pod` writes circle_smooth_pod/solidcraft/build: the pod with a smooth domed lid and no
+faceplate (one ring groove over the button is the flex hinge), and two rounded rings: a pendant
+ring with a round cord loop, and a wrist holder whose strap runs flat under the pod's back.
 Run the stages in order on an empty design (or join them with `jq -s add` and give them
 to `solidcraft-cli run`). They rebuild circle/omi_circle.py with a feature history:
 revolved profiles, sketches whose points are expressions of named parameters, extrudes,
@@ -22,10 +26,16 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 FACE = sys.argv[1] if len(sys.argv) > 1 else "reactor"
-assert FACE in ("reactor", "tron")
+assert FACE in ("reactor", "tron", "plain")
 POD = "pod" in sys.argv[2:]
-assert not (POD and FACE == "tron")
-OUT = os.path.join(ROOT, "circle_pod" if POD else "circle" if FACE == "reactor" else "circle_tron", "solidcraft", "build")
+SMOOTH = FACE == "plain"                  # the plain smooth pod: domed lid, rounded rings, no faceplate
+assert POD or not SMOOTH, "the plain face is made as a pod only: plain pod"
+# The smooth pod lays the boards end to end (XIAO with USB-C at +x, the Audio BFF face up beyond its
+# far end with the microSD edge at -x, the speaker beside them at -y) instead of folding the BFF under
+# the XIAO: 1.8 mm thinner, about 51 mm across, USB-C and microSD still centred on the wall.
+END = SMOOTH
+OUT = os.path.join(ROOT, {"reactor": "circle", "tron": "circle_tron", "plain": "circle_smooth"}[FACE]
+                   + ("_pod" if POD else ""), "solidcraft", "build")
 
 
 def mm(v):
@@ -203,8 +213,31 @@ PARAMS = [
     # faceplate
     ("groove_w", "0.6 mm"), ("groove_d", "0.4 mm"), ("flex_d", "0.5 mm"), ("inlay_d", "0.4 mm"),
 ]
+if END:
+    # boards end to end at z_xiao, a 2 mm wire gap over the battery (the triangle's numbers); the
+    # XIAO's features under the lid turned with it (USB-C +x): Seeed's model points measured back
+    # from the USB-C end and across the board
+    END_PARAMS = {
+        # 1 mm under the boards: thin (30 AWG) battery wire and tape, as the folded stack has 0.8
+        "stack_gap": "1 mm", "z_xiao": "floor_t + bat_t + bat_swell + tape + stack_gap",
+        "r_in": "23.4 mm", "extra_r": "0.6 mm",
+        "sd_z": "z_xiao + bff_pcb",
+        "spk_cy": "-16.2 mm", "grille_zc": "ceil_z - 3.42 mm",
+        "mic_x": "xiao_x0 + 1.55 mm", "mic_y": "-4.6 mm",
+        "reset_x": "xiao_x1 - 1.92 mm", "reset_y": "5.72 mm",
+    }
+    PARAMS = [(n, END_PARAMS.get(n, e)) for n, e in PARAMS]
+    i = [n for n, _ in PARAMS].index("board_top_y")
+    PARAMS[i:i] = [("xiao_x1", "21.1 mm"), ("xiao_x0", "xiao_x1 - 20.95 mm"),     # XIAO PCB, USB-C end at +x
+                   ("bff_x0", "xiao_x0 - 0.3 mm - 20.7 mm"),                      # BFF PCB's microSD end
+                   ("led_y", "-5.7 mm"), ("led_x0", "xiao_x1 - 2.84 mm"), ("led_x1", "xiao_x1 - 0.68 mm"),
+                   ("ledge_l", "1.5 mm"), ("ledge_w", "7 mm")]          # board end ledges
 if FACE == "reactor":
     PARAMS += [("reactor_r", "15.8 mm"), ("core_r", "6.5 mm"), ("hole_ring_r", "1.9 mm")]
+elif SMOOTH:
+    # dome: z = wall_top + dome_h * (1 - (r/r_out)^DOME_N)^(1/DOME_N), vertical where it meets the side
+    PARAMS += [("dome_h", "3.5 mm"), ("button_r", "11.3 mm"), ("button_groove_w", "0.7 mm"),
+               ("flex_r", "10.5 mm")]
 else:
     PARAMS += [("tron_rim_in", "17.6 mm"), ("tron_inner_r", "11.3 mm"), ("tron_inner_w", "3 mm"),
                ("tron_gap", "14 deg"), ("tron_rail_y", "9.8 mm"), ("tron_rail_w", "0.35 mm"),
@@ -212,7 +245,7 @@ else:
                ("tron_reset_rim", "1.1 mm")]
 
 # numbers the curve points are worked out from (as the FreeCAD script does)
-R_IN, WALL, EXTRA_R = 18.8, 0.9 + 0.1 + 0.95, 1.0
+R_IN, WALL, EXTRA_R = (23.4, 0.9 + 0.1 + 0.95, 0.6) if END else (18.8, 0.9 + 0.1 + 0.95, 1.0)
 R_OUT = R_IN + WALL + EXTRA_R
 BOT_A, BOT_B, BOT_T, FLOOR, EDGE_R = 3.0, 5.5, 1.2, 0.8, 2.5
 LID_H = 1.0 + 1.5                         # z_top - wall_top
@@ -221,12 +254,74 @@ TICKS = 24
 # pod: bayonet lugs on the case side, rings that twist onto them (model frame, degrees from +x;
 # the lanyard side is 180, the microSD mouth 270 and must stay clear of the lugs)
 if POD:
-    PARAMS += [("lug_w", "4 mm"), ("lug_p", "1 mm"), ("lug_z0", "6.8 mm"), ("lug_z1", "8.2 mm"),
-               ("ring_fit", "0.2 mm"), ("ring_t", "2.4 mm"), ("ring_z0", "bot_b"), ("ring_z1", "9.2 mm"),
+    PARAMS += [("lug_w", "3 mm" if END else "4 mm"), ("lug_p", "0.8 mm" if END else "1 mm"),     # end to end: small, so the
+               ("lug_z0", "6 mm" if END else "6.8 mm"), ("lug_z1", "9 mm" if END else "8.2 mm"),       # entry slots stay small;
+               # end to end: 3 mm tall for strength (height does not show; width and depth do)
+               ("ring_fit", "0.2 mm"), ("ring_t", "2.2 mm" if SMOOTH else "2.4 mm"), ("ring_z0", "bot_b"),
+               ("ring_z1", "wall_top - 0.2 mm" if SMOOTH else "9.2 mm"),     # smooth: the whole side, a bezel
                ("ring_ri", "r_out + ring_fit"), ("ring_ro", "ring_ri + ring_t"), ("click", "0.2 mm"),
-               ("strap_w", "20 mm"), ("strap_gap", "2.2 mm"), ("bar_t", "2 mm")]
+               ("strap_w", "20 mm"), ("strap_gap", "2.2 mm"), ("bar_t", "2 mm" if not SMOOTH else "1.4 mm")]
+    if SMOOTH:
+        # rounding of the ring's outer edges (back, front), the cord loop, the wrist holder's keepers
+        PARAMS += [("ring_round_back", "1.6 mm"), ("ring_round_front", "0.8 mm"),
+                   ("loop_hole_r", "2 mm"), ("loop_wall", "2.2 mm"),
+                   ("keeper_x", "16 mm"), ("keeper_l", "6 mm")]
+    else:
+        PARAMS += [("clip_w", "12 mm"), ("clip_t", "1.8 mm"), ("clip_gap", "0.7 mm"), ("clip_len", "12 mm")]
 LUGS, TURN = (330, 90, 210), 20           # lug angles when locked; the pod turns 20 degrees to lock
+if END:     # clear of USB-C (0), microSD (180) and grille (270): uneven, so the puck goes in one way only;
+    LUGS, TURN = (235, 340, 80), -20       # it locks turning anticlockwise (seen from the front)
 RING_RI, RING_RO, RING_Z1 = R_OUT + 0.2, R_OUT + 0.2 + 2.4, 9.2
+LATCH = os.environ.get("LATCH", "1") == "1"      # smooth pod: press to release latch (see stage_pod)
+LATCH_TIP, LATCH_ARC = 130.4, 22.4             # the latch arm's free end (model deg; placed 40.4) and its length (deg)
+
+DOME_N = 8.0                               # a flat top plate with a rounded shoulder (the frame hugs it)
+# smooth lid shoulder, printable top face down with no support (mm): the side runs on vertically
+# SH_V above wall_top, then an arc of radius SH_ARC turns it to 45 deg, a 45 deg line, and a fillet
+# of radius SH_FIL into the flat top; no part of it is flatter than 45 deg except inside the fillet's
+# first 0.2 mm (the first layer)
+SH_V, SH_ARC, SH_FIL, SH_H = 1.9, 1.5, 1.2, 3.5     # SH_H: wall_top to the top face (= dome_h)
+
+
+def shoulder(n=6):
+    """The smooth lid's shoulder as (dr, dz) points from the flat top's edge to where it turns
+    vertical: dr inward from r_out, dz above wall_top."""
+    s45 = math.sqrt(0.5)
+    pts = []
+    zf = SH_H - SH_FIL                                       # fillet centre height
+    for k in range(n + 1):                                   # fillet, from the flat top to 45 deg
+        a = math.radians(45 * k / n)
+        pts.append([0.0, SH_H - SH_FIL + SH_FIL * math.cos(a), math.sin(a)])
+    for k in range(n + 1):                                   # arc, from 45 deg to vertical at SH_V
+        a = math.radians(45 + 45 * k / n)
+        pts.append([SH_ARC - SH_ARC * math.sin(a), SH_V + SH_ARC * math.cos(a), None])
+    # place the fillet so its 45 deg end meets the arc's 45 deg start along a 45 deg line
+    arc_top = pts[n + 1]                                     # (dr, dz) where the arc starts
+    fil_end_dz = pts[n][1]
+    line = fil_end_dz - arc_top[1]                           # the 45 deg line's height (= its width)
+    fil_end_dr = arc_top[0] + line
+    out = []
+    for k in range(n + 1):
+        a = math.radians(45 * k / n)
+        out.append((fil_end_dr + SH_FIL * (s45 - math.sin(a)), pts[k][1]))
+    out += [(p[0], p[1]) for p in pts[n + 1:]]
+    assert zf > 0 and line >= 0, "shoulder does not fit in SH_H"
+    return out
+CUP_GAP, CUP_T, KEEPER_X = 0.3, 1.2, 16.0  # wrist cup: gap to the case's back, wall; keeper centre (mm)
+
+
+def dome(u):
+    """The smooth lid's height, as a share of dome_h, at r = u * r_out."""
+    if END:                                     # the printable shoulder: flat inside its fillet
+        dr = R_OUT * (1 - min(u, 1.0))
+        sh = shoulder()
+        if dr >= sh[0][0]:
+            return 1.0
+        for (r0, z0), (r1, z1) in zip(sh, sh[1:]):
+            if r1 <= dr <= r0:
+                return (z1 + (z0 - z1) * (dr - r1) / max(r0 - r1, 1e-9)) / SH_H
+        return SH_V / SH_H
+    return (1 - min(u, 1.0) ** DOME_N) ** (1 / DOME_N)
 
 
 def quarter(a, b, n=24):
@@ -325,33 +420,7 @@ def stage_inside():
     for i, a in enumerate((30, 150, 210, 330)):
         c.append(cmd("solid.sphere", radius="snap_r", center=[f"{rr}*cos({a} deg)", f"{rr}*sin({a} deg)", zc],
                      operation="join", targets=B, name=f"Snap bump {i + 1}"))
-    # microSD: a ramp level with the battery top carries the card to the socket; slot and flared mouth
-    s = Sk(c, "microSD ramp", offset="floor_t")
-    hw = "(sd_slot_w/2 + 1 mm)"
-    rr2 = "(r_in + 0.1 mm)"
-    yb = f"-sqrt({rr2}^2 - {hw}^2)"
-    l1 = s.line([hw, "-10.4 mm"], [f"-{hw}", "-10.4 mm"])
-    l2 = s.line([f"-{hw}", "-10.4 mm"], [f"-{hw}", yb])
-    l3 = s.line([hw, yb], [hw, "-10.4 mm"])
-    s.arc(["0 mm", "0 mm"], f"{l2}.end", f"{l3}.start")
-    s.finish()
-    c.append(ext("microSD ramp", "sd_z - floor_t", "join", B))
-    c.append(box("microSD slot", ["sd_slot_w", "2*(r_out - r_in) + 2 mm", "sd_slot_h"],
-                 ["0 mm", "-r_out", "sd_z - 0.05 mm + sd_slot_h/2"], "cut", B))
-    zm = "(sd_z - 0.05 mm + sd_slot_h/2)"
-    s = Sk(c, "microSD mouth (slot end)", plane="XZ", offset="-(r_out - sd_flare)")
-    pill(s, "0 mm", f"-{zm}", "sd_slot_w", "sd_slot_h")
-    s.finish()
-    s = Sk(c, "microSD mouth (outside)", plane="XZ", offset="-(r_out - sd_flare) - sd_flare - 1 mm")
-    pill(s, "0 mm", f"-{zm}", "sd_slot_w + 2*(sd_flare + 1 mm)", "sd_slot_h + 2*(sd_flare + 1 mm)")
-    s.finish()
-    c.append(cmd("solid.loft", sections=[{"sketch": "microSD mouth (slot end)"}, {"sketch": "microSD mouth (outside)"}],
-                 operation="cut", targets=B, name="microSD mouth"))
-    # USB-C opening (its top is above the wall: the lid rim closes the round)
-    s = Sk(c, "USB opening", plane="XZ", offset="r_in - 2 mm")
-    pill(s, "0 mm", "-(usb_notch_z + 1.65 mm)", "usb_w", "usb_h")
-    s.finish()
-    c.append(ext("USB opening", "8 mm", "cut", B))
+    c += inside_end_to_end() if END else inside_folded()
     # notch in the wall top that the lid's speaker duct block sits in
     s = Sk(c, "Speaker duct notch", offset="ceil_z - spk_front + spk_seat - duct_floor - 0.1 mm")
     hw = "(spk_port_w/2 + 1 mm)"
@@ -379,6 +448,83 @@ def stage_inside():
     c.append(ext("Grille holes", "4 mm", "cut", B, direction="negative"))
     c += plenum("Grille air pocket", "grille_zc - grille_h/2 + 0.1 mm",
                 "ceil_z - spk_front + spk_seat - duct_floor + 0.2 mm - (grille_zc - grille_h/2 + 0.1 mm)", "Base")
+    return c
+
+
+def inside_folded():
+    """Folded stack: the microSD card sits at the battery top, the slot at -y, USB-C at +y."""
+    c = []
+    B = ["Base"]
+    # microSD: a ramp level with the battery top carries the card to the socket; slot and flared mouth
+    s = Sk(c, "microSD ramp", offset="floor_t")
+    hw = "(sd_slot_w/2 + 1 mm)"
+    rr2 = "(r_in + 0.1 mm)"
+    yb = f"-sqrt({rr2}^2 - {hw}^2)"
+    l1 = s.line([hw, "-10.4 mm"], [f"-{hw}", "-10.4 mm"])
+    l2 = s.line([f"-{hw}", "-10.4 mm"], [f"-{hw}", yb])
+    l3 = s.line([hw, yb], [hw, "-10.4 mm"])
+    s.arc(["0 mm", "0 mm"], f"{l2}.end", f"{l3}.start")
+    s.finish()
+    c.append(ext("microSD ramp", "sd_z - floor_t", "join", B))
+    c.append(box("microSD slot", ["sd_slot_w", "2*(r_out - r_in) + 2 mm", "sd_slot_h"],
+                 ["0 mm", "-r_out", "sd_z - 0.05 mm + sd_slot_h/2"], "cut", B))
+    zm = "(sd_z - 0.05 mm + sd_slot_h/2)"
+    s = Sk(c, "microSD mouth (slot end)", plane="XZ", offset="-(r_out - sd_flare)")
+    pill(s, "0 mm", f"-{zm}", "sd_slot_w", "sd_slot_h")
+    s.finish()
+    s = Sk(c, "microSD mouth (outside)", plane="XZ", offset="-(r_out - sd_flare) - sd_flare - 1 mm")
+    pill(s, "0 mm", f"-{zm}", "sd_slot_w + 2*(sd_flare + 1 mm)", "sd_slot_h + 2*(sd_flare + 1 mm)")
+    s.finish()
+    c.append(cmd("solid.loft", sections=[{"sketch": "microSD mouth (slot end)"}, {"sketch": "microSD mouth (outside)"}],
+                 operation="cut", targets=B, name="microSD mouth"))
+    # USB-C opening (its top is above the wall: the lid rim closes the round)
+    s = Sk(c, "USB opening", plane="XZ", offset="r_in - 2 mm")
+    pill(s, "0 mm", "-(usb_notch_z + 1.65 mm)", "usb_w", "usb_h")
+    s.finish()
+    c.append(ext("USB opening", "8 mm", "cut", B))
+    return c
+
+
+def end_ledge(c, name, xa, sign, top):
+    """A ledge from the wall in to x = xa (expression; sign +1 at +x, -1 at -x), |y| <= ledge_w,
+    from the floor up to `top`: a board end rests on it."""
+    s = Sk(c, f"{name} outline", offset="floor_t")
+    w, rr = "ledge_w", "(r_in + 0.1 mm)"
+    xw = f"{'' if sign > 0 else '-'}sqrt({rr}^2 - {w}^2)"
+    a, b = [xa, f"-{w}"], [xa, w]
+    l1 = s.line(a, b)
+    l2 = s.line(b, [xw, w])
+    l3 = s.line([xw, f"-{w}"], a)
+    s.arc(["0 mm", "0 mm"], f"{l2}.end", f"{l3}.start", cw=sign > 0)
+    s.finish()
+    c.append(ext(name, f"{top} - floor_t", "join", ["Base"]))
+
+
+def inside_end_to_end():
+    """Boards end to end: ledges under both board ends, a shelf that carries the microSD card from
+    the BFF's socket to its slot at -x, and the USB-C opening at +x."""
+    c = []
+    B = ["Base"]
+    end_ledge(c, "XIAO end ledge", "xiao_x1 - ledge_l", 1, "z_xiao")
+    end_ledge(c, "BFF end ledge", "bff_x0 + ledge_l", -1, "z_xiao")
+    # the card leaves the socket level with the BFF's top: a shelf at that height from the board end out
+    end_ledge(c, "microSD shelf", "bff_x0 - 0.3 mm", -1, "sd_z")
+    c.append(box("microSD slot", ["2*(r_out - r_in) + 2 mm", "sd_slot_w", "sd_slot_h"],
+                 ["-r_out", "0 mm", "sd_z - 0.05 mm + sd_slot_h/2"], "cut", B))
+    zm = "(sd_z - 0.05 mm + sd_slot_h/2)"
+    s = Sk(c, "microSD mouth (slot end)", plane="YZ", offset="-(r_out - sd_flare)")
+    pill(s, "0 mm", zm, "sd_slot_w", "sd_slot_h")
+    s.finish()
+    s = Sk(c, "microSD mouth (outside)", plane="YZ", offset="-(r_out - sd_flare) - sd_flare - 1 mm")
+    pill(s, "0 mm", zm, "sd_slot_w + 2*(sd_flare + 1 mm)", "sd_slot_h + 2*(sd_flare + 1 mm)")
+    s.finish()
+    c.append(cmd("solid.loft", sections=[{"sketch": "microSD mouth (slot end)"}, {"sketch": "microSD mouth (outside)"}],
+                 operation="cut", targets=B, name="microSD mouth"))
+    # USB-C opening at +x (its top is above the wall: the lid rim closes the round)
+    s = Sk(c, "USB opening", plane="YZ", offset="r_in - 2 mm")
+    pill(s, "0 mm", "(usb_notch_z + 1.65 mm)", "usb_w", "usb_h")
+    s.finish()
+    c.append(ext("USB opening", "8 mm", "cut", B))
     return c
 
 
@@ -424,18 +570,54 @@ def stage_cover():
 def stage_lid():
     c = []
     L = ["Lid"]
-    # envelope: flat top, 45 degree line, quarter ellipse down to r_out at the parting line
-    q = quarter(EDGE_R, LID_H)
-    pts = [[plus("r_out", -EDGE_R + dx), neg(plus("wall_top", -dz))] for dx, dz in q]   # mirrored: z = wall_top - dz
-    s = Sk(c, "Lid profile", plane="XZ")
-    s.line(["0 mm", "-z_top"], pts[0])
-    sp = s.spline(pts)
-    s.line(f"{sp}.end", ["0 mm", "-wall_top"])
-    s.line(["0 mm", "-wall_top"], ["0 mm", "-z_top"])
+    if END:
+        # envelope: flat top, the printable shoulder (fillet, 45 deg, arc), vertical down to wall_top
+        pts = [[plus("r_out", -dr), neg(plus("wall_top", dz))] for dr, dz in shoulder()]
+        s = Sk(c, "Lid profile", plane="XZ")
+        s.line(["0 mm", "-(wall_top + dome_h)"], pts[0])
+        sp = s.spline(pts)
+        s.line(f"{sp}.end", ["r_out", "-wall_top"])
+        s.line(["r_out", "-wall_top"], ["0 mm", "-wall_top"])
+        s.line(["0 mm", "-wall_top"], ["0 mm", "-(wall_top + dome_h)"])
+    elif SMOOTH:
+        # envelope: one smooth dome from the centre down to r_out, vertical where it meets the side
+        us = (0.0, 0.25, 0.45, 0.6, 0.72, 0.82, 0.89, 0.94, 0.97, 0.99, 1.0)
+        pts = [[f"r_out*{u:.4f}", neg(f"wall_top + dome_h*{dome(u):.5f}")] for u in us]
+        s = Sk(c, "Lid profile", plane="XZ")
+        sp = s.spline(pts)
+        s.line(f"{sp}.end", ["0 mm", "-wall_top"])
+        s.line(["0 mm", "-wall_top"], f"{sp}.start")
+    else:
+        # envelope: flat top, 45 degree line, quarter ellipse down to r_out at the parting line
+        q = quarter(EDGE_R, LID_H)
+        pts = [[plus("r_out", -EDGE_R + dx), neg(plus("wall_top", -dz))] for dx, dz in q]   # mirrored: z = wall_top - dz
+        s = Sk(c, "Lid profile", plane="XZ")
+        s.line(["0 mm", "-z_top"], pts[0])
+        sp = s.spline(pts)
+        s.line(f"{sp}.end", ["0 mm", "-wall_top"])
+        s.line(["0 mm", "-wall_top"], ["0 mm", "-z_top"])
     s.finish()
     c.append(cmd("solid.revolve", axis="Z", angle="360 deg", operation="new", name="Lid body", body_name="Lid"))
     c.append(cmd("solid.cylinder", radius="r_tongue + fit", height="ceil_z - wall_top", base=[0, 0, "wall_top"],
                  operation="cut", targets=L, name="Lid pocket"))
+    if SMOOTH:
+        # the dome makes the skin thicker than the flat lid's 1 mm; hollow it back to lid_skin over
+        # the button, clear of the sealed speaker box and of the mic's sealed path to its hole
+        fu = dome(10.5 / R_OUT)                     # the dome's height share at flex_r (10.5 mm)
+        c.append(cmd("solid.cylinder", radius="flex_r", height=f"wall_top + dome_h*{fu:.5f} - lid_skin - ceil_z",
+                     base=[0, 0, "ceil_z - 0.01 mm"], operation="new", body_name="Flex hollow", name="Flex hollow"))
+        c.append(box("Flex hollow clear of the speaker box", ["spk_l + 2.6 mm", "spk_w + 2.6 mm", "4 mm"],
+                     ["spk_cx", "spk_cy", "ceil_z + 1 mm"], "cut", ["Flex hollow"]))
+        c.append(cmd("solid.cylinder", radius="2 mm", height="4 mm", base=["mic_x", "mic_y", "ceil_z - 1 mm"],
+                     operation="cut", targets=["Flex hollow"], name="Flex hollow clear of the mic"))
+        c.append(combine("Flex hollow cut", "Lid", ["Flex hollow"]))
+        # the flex hinge round the button: one ring groove in the dome, flex_d deep
+        fb = dome(11.3 / R_OUT)
+        s = Sk(c, "Button groove", offset=f"wall_top + dome_h*{fb:.5f} - flex_d")
+        s.circle(["0 mm", "0 mm"], "button_r + button_groove_w/2")
+        s.circle(["0 mm", "0 mm"], "button_r - button_groove_w/2")
+        s.finish()
+        c.append(ext("Button groove", "flex_d + 1 mm", "cut", L))
     # sealed speaker box hanging from the lid, with its side duct
     s = Sk(c, "Speaker box outline", offset="spk_box_bot")
     box_outline(s)
@@ -476,7 +658,10 @@ def stage_lid():
     s.circle(["0 mm", "0 mm"], "r_tongue + fit - 0.01 mm")
     s.finish()
     c.append(ext("Snap groove", "2*snap_r", "cut", L))
-    c.append(box("Pry notch", ["3 mm", "5 mm", "0.7 mm"], ["r_out - 0.5 mm", "0 mm", "wall_top + 0.35 mm"], "cut", L))
+    if END:                                         # +x is the USB-C side: the notch goes to +y
+        c.append(box("Pry notch", ["5 mm", "3 mm", "0.7 mm"], ["0 mm", "r_out - 0.5 mm", "wall_top + 0.35 mm"], "cut", L))
+    else:
+        c.append(box("Pry notch", ["3 mm", "5 mm", "0.7 mm"], ["r_out - 0.5 mm", "0 mm", "wall_top + 0.35 mm"], "cut", L))
     # mic: ring under the lid presses the foam gasket; light holes; reset pin hole with a guide tube
     s = Sk(c, "Mic ring", offset="ceil_z - 1.2 mm")
     s.circle(["mic_x", "mic_y"], "1.55 mm + hole_d*0")
@@ -489,7 +674,8 @@ def stage_lid():
     s.finish()
     c.append(ext("Reset guide", "1 mm", "join", L))
     s = Sk(c, "Lid holes")
-    for x, y, d in (("mic_x", "mic_y", "hole_d"), ("led_x", "led_y0", "hole_d"), ("led_x", "led_y1", "hole_d"),
+    leds = (("led_x0", "led_y"), ("led_x1", "led_y")) if END else (("led_x", "led_y0"), ("led_x", "led_y1"))
+    for x, y, d in (("mic_x", "mic_y", "hole_d"), *(l + ("hole_d",) for l in leds),
                     ("reset_x", "reset_y", "reset_hole_d")):
         s.circle([x, y], f"{d}/2")
     s.finish()
@@ -653,7 +839,7 @@ def stage_pod():
     two rings with matching L slots: in from the ring top at the entry, then a 20 degree turn into
     a pocket with a small click bump. The rings print upside down (front face on the bed)."""
     c = []
-    RINGS = ["Pendant ring", "Wrist ring"]
+    RINGS = ["Pendant ring", "Wrist ring"] if SMOOTH else ["Pendant ring", "Wrist ring", "Clip ring"]
     # lugs: flat blocks from inside the wall to lug_p proud, the bottom outer edge chamfered 45 deg
     s = Sk(c, "Bayonet lugs", offset="lug_z0")
     for a in LUGS:
@@ -664,20 +850,156 @@ def stage_pod():
         s.line(polar(r0, a, t), polar(r0, a, f"-{t}"))
     s.finish()
     c.append(ext("Bayonet lugs", "lug_z1 - lug_z0", "join", ["Base"]))
-    e = [[(R_OUT + 1.0) * math.cos(math.radians(a)), (R_OUT + 1.0) * math.sin(math.radians(a)), 6.8] for a in LUGS]
+    lp, lz0 = (0.8, 6.0) if END else (1.0, 6.8)
+    e = [[(R_OUT + lp) * math.cos(math.radians(a)), (R_OUT + lp) * math.sin(math.radians(a)), lz0] for a in LUGS]
     c.append(cmd("solid.chamfer", edges=e, distance="lug_p - 0.15 mm", tangent_chain=False, body="Base",
                  name="Lug undersides (45 deg)"))
-    # the two rings: a band round the case side with small chamfers on all four edges
+    if END and LATCH:
+        # press to release latch, pod half: a spring arm cut in the side wall (10 mm along the wall,
+        # 1 mm thick, z 6 to 9.4) with a tooth 0.6 mm proud at its free end. A hidden 0.8 mm gap
+        # behind the arm keeps a 0.75 mm inner skin, so the case stays sealed. Turning in, the tooth
+        # rides the frame's inner wall and snaps into a notch; the frame's button pushes it back in.
+        # Its locking face is on the root side, so a forced unlock pulls the arm in tension.
+        a1, a0, ae = LATCH_TIP, LATCH_TIP - LATCH_ARC, LATCH_TIP + 1.1
+        # one pocket for the gap and the slits, then the arm put back (into the wall at its root)
+        # Printing (back face down): the arm's underside has a 45 degree slope across it and a thin
+        # tie across the end slit at its lowest corner, so the printer bridges it from the root to the
+        # tie instead of laying a 10 mm overhang in the air (the first press snaps the tie); the
+        # pocket's roof is 1 mm above the arm so a sagging bridge there cannot fuse onto it; the
+        # tooth has a 45 degree underside like the lugs
+        s = Sk(c, "Latch pocket", offset="5.5 mm")
+        sector(s, "24.15 mm", "26.5 mm", a0, ae)
+        s.finish()
+        c.append(ext("Latch pocket", "4.9 mm", "cut", ["Base"]))
+        s = Sk(c, "Latch arm", offset="6 mm")
+        sector(s, "24.95 mm", "25.94 mm", a0 - 0.6, a1)
+        s.finish()
+        c.append(ext("Latch arm", "3.4 mm", "join", ["Base"]))
+        am = math.radians((a0 + a1) / 2)
+        c.append(cmd("solid.chamfer", edges=[[24.95 * math.cos(am), 24.95 * math.sin(am), 6.0]],
+                     distance="0.85 mm", tangent_chain=False, body="Base", name="Latch arm underside (45 deg)"))
+        s = Sk(c, "Latch tooth", offset="6.5 mm")
+        pts = [polar("25.9 mm", a1 - 4.5), polar("26.55 mm", a1 - 4.5), polar("26.55 mm", a1 - 2.2),
+               polar("25.9 mm", a1 - 0.1)]
+        for p, q in zip(pts, pts[1:] + pts[:1]):
+            s.line(p, q)
+        s.finish()
+        c.append(ext("Latch tooth", "2.4 mm", "join", ["Base"]))
+        at = math.radians(a1 - 3.35)
+        c.append(cmd("solid.chamfer", edges=[[26.55 * math.cos(at), 26.55 * math.sin(at), 6.5]],
+                     distance="0.6 mm", tangent_chain=False, body="Base", name="Latch tooth underside (45 deg)"))
+        s = Sk(c, "Latch print tie", offset="6.05 mm")
+        sector(s, "25.4 mm", "25.9 mm", a1 - 0.5, ae + 0.5)
+        s.finish()
+        c.append(ext("Latch print tie", "0.4 mm", "join", ["Base"]))
+    # the rings: a band round the case side with small chamfers on all four edges (smooth: the
+    # outer edges rounded instead, the back one large so it runs on into the case's rounded back)
     for name in RINGS:
         s = Sk(c, f"{name} profile", plane="XZ")
-        k = "0.4 mm"
-        p = [["ring_ri + " + k, "-ring_z0"], ["ring_ro - " + k, "-ring_z0"], ["ring_ro", f"-(ring_z0 + {k})"],
-             ["ring_ro", f"-(ring_z1 - {k})"], ["ring_ro - " + k, "-ring_z1"], ["ring_ri + " + k, "-ring_z1"],
-             ["ring_ri", f"-(ring_z1 - {k})"], ["ring_ri", f"-(ring_z0 + {k})"]]
-        for a, b in zip(p, p[1:] + p[:1]):
-            s.line(a, b)
+        if SMOOTH:
+            round_band(s, "ring_ri", "ring_ro", "ring_z0", "ring_z1", "ring_round_back", "ring_round_front")
+        else:
+            k = "0.4 mm"
+            p = [["ring_ri + " + k, "-ring_z0"], ["ring_ro - " + k, "-ring_z0"], ["ring_ro", f"-(ring_z0 + {k})"],
+                 ["ring_ro", f"-(ring_z1 - {k})"], ["ring_ro - " + k, "-ring_z1"], ["ring_ri + " + k, "-ring_z1"],
+                 ["ring_ri", f"-(ring_z1 - {k})"], ["ring_ri", f"-(ring_z0 + {k})"]]
+            for a, b in zip(p, p[1:] + p[:1]):
+                s.line(a, b)
         s.finish()
         c.append(cmd("solid.revolve", axis="Z", angle="360 deg", operation="new", name=name, body_name=name))
+    if SMOOTH:                                  # the bayonet first: its entry meets the USB notch
+        c += bayonet(RINGS)
+        c += smooth_ring_extras()
+    else:
+        c += ring_extras()
+        c += bayonet(RINGS)
+    return c
+
+
+def round_band(s, ri, ro, z0, z1, rb, rf, k="0.4 mm"):
+    """Band profile between radii ri < ro and heights z0 < z1 (expressions), its outer edges
+    rounded (rb at z0, the back; rf at z1, the front), its inner edges chamfered k."""
+    c45 = 0.707107
+    s.line([f"{ri} + {k}", f"-({z0})"], [f"{ro} - {rb}", f"-({z0})"])
+    s.arc3([f"{ro} - {rb}", f"-({z0})"], [f"{ro} - {rb} + {rb}*{c45}", f"-({z0} + {rb} - {rb}*{c45})"],
+           [ro, f"-({z0} + {rb})"])
+    s.line([ro, f"-({z0} + {rb})"], [ro, f"-({z1} - {rf})"])
+    s.arc3([ro, f"-({z1} - {rf})"], [f"{ro} - {rf} + {rf}*{c45}", f"-({z1} - {rf} + {rf}*{c45})"],
+           [f"{ro} - {rf}", f"-({z1})"])
+    s.line([f"{ro} - {rf}", f"-({z1})"], [f"{ri} + {k}", f"-({z1})"])
+    s.line([f"{ri} + {k}", f"-({z1})"], [ri, f"-({z1} - {k})"])
+    s.line([ri, f"-({z1} - {k})"], [ri, f"-({z0} + {k})"])
+    s.line([ri, f"-({z0} + {k})"], [f"{ri} + {k}", f"-({z0})"])
+
+
+def smooth_ring_extras():
+    """The smooth pod's bezel notches, pendant loop and wrist holder loops."""
+    c = []
+    R = ["Pendant ring", "Wrist ring"]
+    # the bezel covers the case side, so it has notches in its front edge where the USB-C port
+    # (+y) and the speaker grille (-y) sit when the pod is locked (the microSD stays covered, as
+    # on the other pods: take the pod out to change the card)
+    if END:                                     # USB-C at +x; meets the bayonet entry at 350 deg
+        s = Sk(c, "USB notch", plane="YZ", offset="ring_ri - 1 mm")
+        pill(s, "0 mm", "(usb_notch_z + 1.65 mm)", "usb_w + 3 mm", "usb_h + 1.4 mm")
+    else:
+        s = Sk(c, "USB notch", plane="XZ", offset="ring_ri - 1 mm")
+        pill(s, "0 mm", "-(usb_notch_z + 1.65 mm)", "usb_w + 3 mm", "usb_h + 1.4 mm")     # meets the bayonet entry at 110 deg
+    s.finish()
+    c.append(ext("USB notch", "ring_t + 2 mm", "cut", R))
+    s = Sk(c, "Grille notch", plane="XZ", offset="-(ring_ro + 1 mm)")
+    pill(s, "spk_cx", "-grille_zc", "grille_l + 1.6 mm", "grille_h + 1.6 mm")
+    s.finish()
+    c.append(ext("Grille notch", "ring_t + 2 mm", "cut", R))
+    # pendant: a round loop for the cord at -x (up when worn), its hole along the pod's axis: a
+    # rounded band revolved round the hole, slimmer than the bezel, overlapping it by 1.2 mm
+    s = Sk(c, "Cord loop profile", plane="XZ")
+    round_band(s, "loop_hole_r", "loop_hole_r + loop_wall", "ring_z0 + 1 mm", "ring_z1 - 1 mm", "1.4 mm", "1 mm")
+    s.finish()
+    c.append(cmd("solid.revolve", axis="Z", angle="360 deg", operation="new", name="Cord loop", body_name="Cord loop"))
+    c.append(cmd("solid.move", bodies=["Cord loop"], translate=["-(ring_ro + loop_hole_r + loop_wall - 1.2 mm)",
+                                                                  "0 mm", "0 mm"], name="Cord loop placed"))
+    c.append(combine("Cord loop joined", "Pendant ring", ["Cord loop"], "join"))
+    # wrist: a cup under the bezel that follows the case's rounded back (cup_gap from it, cup_t
+    # thick), so the wrist side is one smooth shell. The strap (along x, round the wrist) runs
+    # flat under the cup through two keepers near its edges: a bar under the strap, held by a
+    # post each side of it. Fabric and the smooth cup are what touch the skin.
+    g, t = CUP_GAP, CUP_T
+    q = quarter(BOT_A, BOT_B)
+    base = [(R_OUT - BOT_A + dx, BOT_B + dz) for dx, dz in q]            # the case's back, bottom to side
+    pt = lambda r, z, d: [plus("r_out", r - R_OUT + d), neg(plus("bot_b", z - BOT_B - d))]
+    inner, outer = [pt(r, z, g) for r, z in base], [pt(r, z, g + t) for r, z in base]
+    s = Sk(c, "Wrist cup profile", plane="XZ")
+    s.line(["0 mm", f"-(-{g} mm)"], inner[0])
+    si = s.spline(inner)
+    top = f"-(ring_z0 + 0.6 mm)"
+    s.line(f"{si}.end", [plus("r_out", g), top])
+    s.line([plus("r_out", g), top], [plus("r_out", g + t), top])
+    s.line([plus("r_out", g + t), top], outer[-1])
+    so = s.spline(outer[::-1])
+    s.line(f"{so}.end", ["0 mm", f"-(-{g + t} mm)"])
+    s.line(["0 mm", f"-(-{g + t} mm)"], ["0 mm", f"-(-{g} mm)"])
+    s.finish()
+    c.append(cmd("solid.revolve", axis="Z", angle="360 deg", operation="new", name="Wrist cup", body_name="Wrist cup"))
+    c.append(combine("Wrist cup joined", "Wrist ring", ["Wrist cup"], "join"))
+    zc = f"(-{g + t} mm)"                                              # the cup's underside
+    zbar = f"({zc} - strap_gap - bar_t)"
+    for tag, sg in (("+x", ""), ("-x", "-")):
+        xc = f"{sg}keeper_x"
+        c.append(box(f"Keeper bar ({tag})", ["keeper_l", "strap_w + 5 mm", "bar_t"],
+                     [xc, "0 mm", f"{zbar} + bar_t/2"], "join", ["Wrist ring"]))
+        for ty, sy in (("+y", ""), ("-y", "-")):
+            h = f"({zc} + 0.6 mm - {zbar})"                             # up into the cup's floor
+            c.append(box(f"Keeper post ({tag}, {ty})", ["keeper_l", "2 mm", h],
+                         [xc, f"{sy}(strap_w/2 + 1.5 mm)", f"{zbar} + {h}/2"], "join", ["Wrist ring"]))
+    zb_v = -(g + t + 2.2 + 1.4)
+    bottom = [[sx * x, 0.0, zb_v] for sx in (1, -1) for x in (KEEPER_X - 3.0, KEEPER_X + 3.0)]
+    c.append(cmd("solid.fillet", edges=bottom, radius="0.6 mm", body="Wrist ring", name="Keeper bars rounded"))
+    return c
+
+
+def ring_extras():
+    c = []
     # pendant: the lanyard tab of the other cases, on the ring at -x (up when worn)
     xw, xe = "(-ring_ro)", "(-ring_ri - 0.5 mm)"
     xc = f"({xw} - (tab_reach - tab_w/2))"
@@ -705,11 +1027,34 @@ def stage_pod():
                      [f"{sg}(ring_ri + {ln}/2)", "0 mm", "(ring_z0 + ring_z1)/2"], "join", ["Wrist ring"]))
         c.append(box(f"Strap slot ({tag})", ["strap_gap", "strap_w + 1 mm", "ring_z1 - ring_z0 + 2 mm"],
                      [f"{sg}(ring_ro + strap_gap/2)", "0 mm", "(ring_z0 + ring_z1)/2"], "cut", ["Wrist ring"]))
-    # bayonet pockets, cut into both rings: the lug turns in them. Their floor follows the lug's
+    # clip ring: a flat on the outside at -x (top when worn) that keys the clip so it cannot slide round
+    c.append(box("Clip flat", ["2 mm", "clip_w + 0.4 mm", "ring_z1 - ring_z0 + 2 mm"],
+                 ["-(ring_ro - 0.5 mm) - 1 mm", "0 mm", "(ring_z0 + ring_z1)/2"], "cut", ["Clip ring"]))
+    # the clip: a side profile extruded clip_w wide (it prints lying on its side). A C hook over the
+    # ring band at the flat (put it on before the pod; the pod then stops it sliding off), a spine
+    # down past the pod's back, and a spring arm under the back, clip_gap from it, with a lead in
+    so, si, li = "(ring_ro + 1.65 mm)", "(ring_ro - 0.35 mm)", "(ring_ri + 0.65 mm)"
+    zf1, zf2, zb1, zb2 = "ring_z1 + 0.15 mm", "ring_z1 + 1.35 mm", "ring_z0 - 0.15 mm", "ring_z0 - 1.35 mm"
+    pts = [(f"-{so}", zf2), (f"-{li}", zf2), (f"-{li}", zf1), (f"-{si}", zf1), (f"-{si}", zb1), (f"-{li}", zb1),
+           (f"-{li}", zb2), (f"-{si}", zb2), (f"-{si}", "2 mm - clip_gap"), (f"-({si} - 2 mm)", "-clip_gap"),
+           ("clip_len - 4 mm", "-clip_gap"), ("clip_len", "-(clip_gap + 0.9 mm)"),
+           ("clip_len", "-(clip_gap + 0.9 mm + clip_t)"), ("clip_len - 4 mm", "-(clip_gap + clip_t)"),
+           (f"-{so}", "-(clip_gap + clip_t)")]
+    s = Sk(c, "Clip profile", plane="XZ", offset="-clip_w/2")
+    for (x0, z0), (x1, z1) in zip(pts, pts[1:] + pts[:1]):
+        s.line([x0, f"-({z0})"], [x1, f"-({z1})"])
+    s.finish()
+    c.append(ext("Clip", "clip_w", "new", body_name="Clip"))
+    return c
+
+
+def bayonet(RINGS):
+    c = []
+    # bayonet pockets, cut into every ring: the lug turns in them. Their floor follows the lug's
     # 45 degree underside 0.15 mm below it, so with the ring printed upside down it is a 45 degree
     # overhang, and the flat roof becomes a floor
     r0, r1 = "ring_ri - 0.5 mm", "ring_ri + lug_p + 0.2 mm"
-    half = math.degrees(2.3 / RING_RI)                        # lug half width + 0.3 mm clearance
+    half = math.degrees((1.8 if END else 2.3) / RING_RI)      # lug half width + 0.3 mm clearance
     zf, zr = "lug_z0 - 0.15 mm", "lug_z1 + 0.15 mm"
     for i, a in enumerate(LUGS):
         s = Sk(c, f"Bayonet pocket {i + 1} profile", plane="XZ")
@@ -719,23 +1064,25 @@ def stage_pod():
             s.line(u, v)
         s.finish()
         tool = f"Bayonet pocket {i + 1}"
-        c.append(cmd("solid.revolve", axis="Z", angle=f"{TURN + 2 * half:.4f} deg", operation="new", name=tool,
+        c.append(cmd("solid.revolve", axis="Z", angle=f"{abs(TURN) + 2 * half:.4f} deg", operation="new", name=tool,
                      body_name=tool))
-        c.append(cmd("solid.move", bodies=[tool], axis=[0, 0, 1], angle=f"{a - half:.4f} deg", origin=[0, 0, 0],
+        c.append(cmd("solid.move", bodies=[tool], axis=[0, 0, 1], angle=f"{a + min(TURN, 0) - half:.4f} deg", origin=[0, 0, 0],
                      translate=["0 mm", "0 mm", "0 mm"], name=f"{tool} turned"))
-        c.append(combine(f"{tool} (pendant)", "Pendant ring", [tool], keep=True))
-        c.append(combine(f"{tool} (wrist)", "Wrist ring", [tool]))
+        for j, ring in enumerate(RINGS):          # the last ring uses the tool up
+            c.append(combine(f"{tool} ({ring.split()[0].lower()})", ring, [tool], keep=j < len(RINGS) - 1))
     # the way in, from the ring's front face down to the pocket
     s = Sk(c, "Bayonet entries", offset=zf)
     for a in LUGS:
-        sector(s, r0, r1, a + TURN - half, a + TURN + half)
+        # smooth rings: the entry's outer wall 0.05 mm inside the pocket's (the lug still clears it
+        # by 0.35 mm); on the same cylinder as the pocket's, the cut at 350 deg fails in the kernel
+        sector(s, r0, "ring_ri + lug_p + 0.15 mm" if SMOOTH else r1, a + TURN - half, a + TURN + half)
     s.finish()
     c.append(ext("Bayonet entries", "ring_z1 - lug_z0 + 1 mm", "cut", RINGS))
     # click: a bump on each pocket roof, `click` into the lug's path, that the lug rides over just
     # before it locks (it prints standing up, as the ring is printed upside down)
     for name in RINGS:
         for i, a in enumerate(LUGS):
-            ca, sa = math.cos(math.radians(a + 7)), math.sin(math.radians(a + 7))
+            ca, sa = math.cos(math.radians(a + math.copysign(7, TURN))), math.sin(math.radians(a + math.copysign(7, TURN)))
             c.append(cmd("solid.sphere", radius="0.4 mm", operation="join", targets=[name],
                          center=[f"(ring_ri + 0.5 mm)*{ca:.6f}", f"(ring_ri + 0.5 mm)*{sa:.6f}",
                                  "lug_z1 + 0.4 mm - click"], name=f"{name} click {i + 1}"))
@@ -753,12 +1100,13 @@ def main():
     for f in os.listdir(OUT):
         if f.endswith(".json"):
             os.remove(os.path.join(OUT, f))
-    face = stage_reactor() if FACE == "reactor" else stage_tron()
+    face = {"reactor": stage_reactor, "tron": stage_tron, "plain": lambda: []}[FACE]()
+    rings = (["Pendant ring", "Wrist ring"] if SMOOTH else ["Pendant ring", "Wrist ring", "Clip ring", "Clip"]) if POD else []
     stages = [("01_params", stage_params()), ("02_base_shell", stage_base_shell()), ("03_inside", stage_inside()),
               ("04_cover", stage_cover()), ("05_lid", stage_lid()),
               *([("05b_pod", stage_pod())] if POD else []),
-              ("06_place", stage_place(["Base", "Lid", "Speaker cover"] + (["Pendant ring", "Wrist ring"] if POD else []))),
-              ("07_face", face)]
+              ("06_place", stage_place(["Base", "Lid", "Speaker cover"] + rings)),
+              *([("07_face", face)] if face else [])]
     for name, cmds in stages:
         with open(os.path.join(OUT, name + ".json"), "w") as f:
             json.dump(cmds, f, indent=1)

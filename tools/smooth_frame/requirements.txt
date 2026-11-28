@@ -1,0 +1,5 @@
+numpy
+scipy
+scikit-image
+numpy-stl
+fast-simplification

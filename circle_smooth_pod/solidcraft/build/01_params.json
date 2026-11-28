@@ -1,0 +1,772 @@
+[
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "floor_t",
+   "expression": "0.8 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bat_t",
+   "expression": "5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bat_swell",
+   "expression": "0.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tape",
+   "expression": "0.1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bff_comp",
+   "expression": "1.45 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bff_pcb",
+   "expression": "1.57 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "stack_gap",
+   "expression": "1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "z_xiao",
+   "expression": "floor_t + bat_t + bat_swell + tape + stack_gap"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ceil_z",
+   "expression": "z_xiao + 4.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lid_skin",
+   "expression": "1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "z_top",
+   "expression": "ceil_z + lid_skin"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_notch_z",
+   "expression": "z_xiao + 1.3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "r_in",
+   "expression": "23.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tongue_t",
+   "expression": "0.9 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rim_t",
+   "expression": "0.95 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rim_h",
+   "expression": "1.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "fit_hi",
+   "expression": "0.1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "fit",
+   "expression": "0.1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "extra_r",
+   "expression": "0.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "r_out",
+   "expression": "r_in + tongue_t + fit_hi + rim_t + extra_r"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "wall_top",
+   "expression": "ceil_z - rim_h"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tongue_top",
+   "expression": "ceil_z - 0.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "r_tongue",
+   "expression": "r_in + tongue_t"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bot_a",
+   "expression": "3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bot_b",
+   "expression": "5.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bot_t",
+   "expression": "1.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "edge_r_top",
+   "expression": "2.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_w",
+   "expression": "10 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_reach",
+   "expression": "6.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_t",
+   "expression": "3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_slot_l",
+   "expression": "5.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_slot_h",
+   "expression": "2.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_slot_off",
+   "expression": "1.7 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_edge_r",
+   "expression": "0.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "xiao_x1",
+   "expression": "21.1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "xiao_x0",
+   "expression": "xiao_x1 - 20.95 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bff_x0",
+   "expression": "xiao_x0 - 0.3 mm - 20.7 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "led_y",
+   "expression": "-5.7 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "led_x0",
+   "expression": "xiao_x1 - 2.84 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "led_x1",
+   "expression": "xiao_x1 - 0.68 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ledge_l",
+   "expression": "1.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ledge_w",
+   "expression": "7 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "board_top_y",
+   "expression": "16.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "board_bot_y",
+   "expression": "board_top_y - 21 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_w",
+   "expression": "9.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_h",
+   "expression": "3.9 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sd_slot_w",
+   "expression": "12.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sd_slot_h",
+   "expression": "1.9 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sd_flare",
+   "expression": "1.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sd_z",
+   "expression": "z_xiao + bff_pcb"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_l",
+   "expression": "16 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_w",
+   "expression": "9 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_t",
+   "expression": "3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_cx",
+   "expression": "0 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_cy",
+   "expression": "-16.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_front",
+   "expression": "1.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_seat",
+   "expression": "0.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_port_w",
+   "expression": "10 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_back",
+   "expression": "1.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_box_wall",
+   "expression": "1 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_cover_t",
+   "expression": "0.8 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "duct_floor",
+   "expression": "0.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_face_z",
+   "expression": "ceil_z - spk_front"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "spk_box_bot",
+   "expression": "spk_face_z - spk_t - spk_back"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grille_l",
+   "expression": "10.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grille_h",
+   "expression": "2.8 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grille_zc",
+   "expression": "ceil_z - 3.42 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grille_d",
+   "expression": "0.9 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grille_recess",
+   "expression": "0.3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "plenum_r0",
+   "expression": "r_in + 1.15 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "plenum_r1",
+   "expression": "r_in + 2.05 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "mic_x",
+   "expression": "xiao_x0 + 1.55 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "mic_y",
+   "expression": "-4.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "led_x",
+   "expression": "5.7 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "led_y0",
+   "expression": "13.56 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "led_y1",
+   "expression": "15.72 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "reset_x",
+   "expression": "xiao_x1 - 1.92 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "reset_y",
+   "expression": "5.72 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "hole_d",
+   "expression": "1.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "reset_hole_d",
+   "expression": "1.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "snap_r",
+   "expression": "0.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "snap_proud",
+   "expression": "0.3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "groove_w",
+   "expression": "0.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "groove_d",
+   "expression": "0.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "flex_d",
+   "expression": "0.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "inlay_d",
+   "expression": "0.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "dome_h",
+   "expression": "3.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "button_r",
+   "expression": "11.3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "button_groove_w",
+   "expression": "0.7 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "flex_r",
+   "expression": "10.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lug_w",
+   "expression": "3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lug_p",
+   "expression": "0.8 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lug_z0",
+   "expression": "6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lug_z1",
+   "expression": "9 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ring_fit",
+   "expression": "0.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ring_t",
+   "expression": "2.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ring_z0",
+   "expression": "bot_b"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ring_z1",
+   "expression": "wall_top - 0.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ring_ri",
+   "expression": "r_out + ring_fit"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ring_ro",
+   "expression": "ring_ri + ring_t"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "click",
+   "expression": "0.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "strap_w",
+   "expression": "20 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "strap_gap",
+   "expression": "2.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bar_t",
+   "expression": "1.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ring_round_back",
+   "expression": "1.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ring_round_front",
+   "expression": "0.8 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "loop_hole_r",
+   "expression": "2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "loop_wall",
+   "expression": "2.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "keeper_x",
+   "expression": "16 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "keeper_l",
+   "expression": "6 mm"
+  }
+ }
+]
