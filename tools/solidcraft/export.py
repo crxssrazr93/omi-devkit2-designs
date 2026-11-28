@@ -20,7 +20,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LOW_FIT = "0.25 mm"
 INLAY = "Lid inlay*"          # every body whose name starts "Lid inlay"
-FLIP = ("lid_high_tolerance", "lid_low_tolerance", "lid_inlay")   # STL turned top face down (OWN designs)
+FLIP = ("lid_high_tolerance", "lid_low_tolerance", "lid_inlay", "ring_pendant", "ring_wrist")   # STL turned over (OWN designs)
 
 # design folder -> (design file, parts); a part is (file name, bodies, low tolerance run?)
 OWN = [("base", ["Base"], False), ("lid_high_tolerance", ["Lid"], False), ("lid_low_tolerance", ["Lid"], True),
@@ -33,6 +33,8 @@ DESIGNS = {
     "triangle_tron": ("triangle_tron/solidcraft/triangle_tron.sc", TRI),
     "circle": ("circle/solidcraft/circle.sc", OWN),
     "circle_tron": ("circle_tron/solidcraft/circle_tron.sc", OWN),
+    "circle_pod": ("circle_pod/solidcraft/circle_pod.sc", OWN + [("ring_pendant", ["Pendant ring"], False),
+                                                             ("ring_wrist", ["Wrist ring"], False)]),
     "rectangle": ("rectangle/solidcraft/rectangle.sc", OWN + [("sd_door", ["SD door"], False)]),
     "rectangle_502040": ("rectangle_502040/solidcraft/rectangle_502040.sc", OWN + [("sd_door", ["SD door"], False)]),
 }

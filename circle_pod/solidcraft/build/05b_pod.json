@@ -1,0 +1,1522 @@
+[
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Bayonet lugs",
+   "offset": "lug_z0"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(r_out - 0.5 mm)*0.866025 - (-lug_w/2)*-0.500000",
+     "(r_out - 0.5 mm)*-0.500000 + (-lug_w/2)*0.866025"
+    ],
+    [
+     "(r_out + lug_p)*0.866025 - (-lug_w/2)*-0.500000",
+     "(r_out + lug_p)*-0.500000 + (-lug_w/2)*0.866025"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(r_out + lug_p)*0.866025 - (-lug_w/2)*-0.500000",
+     "(r_out + lug_p)*-0.500000 + (-lug_w/2)*0.866025"
+    ],
+    [
+     "(r_out + lug_p)*0.866025 - (lug_w/2)*-0.500000",
+     "(r_out + lug_p)*-0.500000 + (lug_w/2)*0.866025"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(r_out + lug_p)*0.866025 - (lug_w/2)*-0.500000",
+     "(r_out + lug_p)*-0.500000 + (lug_w/2)*0.866025"
+    ],
+    [
+     "(r_out - 0.5 mm)*0.866025 - (lug_w/2)*-0.500000",
+     "(r_out - 0.5 mm)*-0.500000 + (lug_w/2)*0.866025"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(r_out - 0.5 mm)*0.866025 - (lug_w/2)*-0.500000",
+     "(r_out - 0.5 mm)*-0.500000 + (lug_w/2)*0.866025"
+    ],
+    [
+     "(r_out - 0.5 mm)*0.866025 - (-lug_w/2)*-0.500000",
+     "(r_out - 0.5 mm)*-0.500000 + (-lug_w/2)*0.866025"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(r_out - 0.5 mm)*0.000000 - (-lug_w/2)*1.000000",
+     "(r_out - 0.5 mm)*1.000000 + (-lug_w/2)*0.000000"
+    ],
+    [
+     "(r_out + lug_p)*0.000000 - (-lug_w/2)*1.000000",
+     "(r_out + lug_p)*1.000000 + (-lug_w/2)*0.000000"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(r_out + lug_p)*0.000000 - (-lug_w/2)*1.000000",
+     "(r_out + lug_p)*1.000000 + (-lug_w/2)*0.000000"
+    ],
+    [
+     "(r_out + lug_p)*0.000000 - (lug_w/2)*1.000000",
+     "(r_out + lug_p)*1.000000 + (lug_w/2)*0.000000"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(r_out + lug_p)*0.000000 - (lug_w/2)*1.000000",
+     "(r_out + lug_p)*1.000000 + (lug_w/2)*0.000000"
+    ],
+    [
+     "(r_out - 0.5 mm)*0.000000 - (lug_w/2)*1.000000",
+     "(r_out - 0.5 mm)*1.000000 + (lug_w/2)*0.000000"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(r_out - 0.5 mm)*0.000000 - (lug_w/2)*1.000000",
+     "(r_out - 0.5 mm)*1.000000 + (lug_w/2)*0.000000"
+    ],
+    [
+     "(r_out - 0.5 mm)*0.000000 - (-lug_w/2)*1.000000",
+     "(r_out - 0.5 mm)*1.000000 + (-lug_w/2)*0.000000"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(r_out - 0.5 mm)*-0.866025 - (-lug_w/2)*-0.500000",
+     "(r_out - 0.5 mm)*-0.500000 + (-lug_w/2)*-0.866025"
+    ],
+    [
+     "(r_out + lug_p)*-0.866025 - (-lug_w/2)*-0.500000",
+     "(r_out + lug_p)*-0.500000 + (-lug_w/2)*-0.866025"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(r_out + lug_p)*-0.866025 - (-lug_w/2)*-0.500000",
+     "(r_out + lug_p)*-0.500000 + (-lug_w/2)*-0.866025"
+    ],
+    [
+     "(r_out + lug_p)*-0.866025 - (lug_w/2)*-0.500000",
+     "(r_out + lug_p)*-0.500000 + (lug_w/2)*-0.866025"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(r_out + lug_p)*-0.866025 - (lug_w/2)*-0.500000",
+     "(r_out + lug_p)*-0.500000 + (lug_w/2)*-0.866025"
+    ],
+    [
+     "(r_out - 0.5 mm)*-0.866025 - (lug_w/2)*-0.500000",
+     "(r_out - 0.5 mm)*-0.500000 + (lug_w/2)*-0.866025"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(r_out - 0.5 mm)*-0.866025 - (lug_w/2)*-0.500000",
+     "(r_out - 0.5 mm)*-0.500000 + (lug_w/2)*-0.866025"
+    ],
+    [
+     "(r_out - 0.5 mm)*-0.866025 - (-lug_w/2)*-0.500000",
+     "(r_out - 0.5 mm)*-0.500000 + (-lug_w/2)*-0.866025"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "lug_z1 - lug_z0",
+   "operation": "join",
+   "name": "Bayonet lugs",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "edges": [
+    [
+     19.70207793609597,
+     -11.37500000000001,
+     6.8
+    ],
+    [
+     1.3930357340301143e-15,
+     22.75,
+     6.8
+    ],
+    [
+     -19.70207793609598,
+     -11.375000000000002,
+     6.8
+    ]
+   ],
+   "distance": "lug_p - 0.15 mm",
+   "tangent_chain": false,
+   "body": "Base",
+   "name": "Lug undersides (45 deg)"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Pendant ring profile"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri + 0.4 mm",
+     "-ring_z0"
+    ],
+    [
+     "ring_ro - 0.4 mm",
+     "-ring_z0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ro - 0.4 mm",
+     "-ring_z0"
+    ],
+    [
+     "ring_ro",
+     "-(ring_z0 + 0.4 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ro",
+     "-(ring_z0 + 0.4 mm)"
+    ],
+    [
+     "ring_ro",
+     "-(ring_z1 - 0.4 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ro",
+     "-(ring_z1 - 0.4 mm)"
+    ],
+    [
+     "ring_ro - 0.4 mm",
+     "-ring_z1"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ro - 0.4 mm",
+     "-ring_z1"
+    ],
+    [
+     "ring_ri + 0.4 mm",
+     "-ring_z1"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri + 0.4 mm",
+     "-ring_z1"
+    ],
+    [
+     "ring_ri",
+     "-(ring_z1 - 0.4 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri",
+     "-(ring_z1 - 0.4 mm)"
+    ],
+    [
+     "ring_ri",
+     "-(ring_z0 + 0.4 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri",
+     "-(ring_z0 + 0.4 mm)"
+    ],
+    [
+     "ring_ri + 0.4 mm",
+     "-ring_z0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "Z",
+   "angle": "360 deg",
+   "operation": "new",
+   "name": "Pendant ring",
+   "body_name": "Pendant ring"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Wrist ring profile"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri + 0.4 mm",
+     "-ring_z0"
+    ],
+    [
+     "ring_ro - 0.4 mm",
+     "-ring_z0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ro - 0.4 mm",
+     "-ring_z0"
+    ],
+    [
+     "ring_ro",
+     "-(ring_z0 + 0.4 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ro",
+     "-(ring_z0 + 0.4 mm)"
+    ],
+    [
+     "ring_ro",
+     "-(ring_z1 - 0.4 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ro",
+     "-(ring_z1 - 0.4 mm)"
+    ],
+    [
+     "ring_ro - 0.4 mm",
+     "-ring_z1"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ro - 0.4 mm",
+     "-ring_z1"
+    ],
+    [
+     "ring_ri + 0.4 mm",
+     "-ring_z1"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri + 0.4 mm",
+     "-ring_z1"
+    ],
+    [
+     "ring_ri",
+     "-(ring_z1 - 0.4 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri",
+     "-(ring_z1 - 0.4 mm)"
+    ],
+    [
+     "ring_ri",
+     "-(ring_z0 + 0.4 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri",
+     "-(ring_z0 + 0.4 mm)"
+    ],
+    [
+     "ring_ri + 0.4 mm",
+     "-ring_z0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "Z",
+   "angle": "360 deg",
+   "operation": "new",
+   "name": "Wrist ring",
+   "body_name": "Wrist ring"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Ring tab outline",
+   "offset": "ring_z1 - tab_t"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(-ring_ri - 0.5 mm)",
+     "-tab_w/2"
+    ],
+    [
+     "((-ring_ro) - (tab_reach - tab_w/2))",
+     "-tab_w/2"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "((-ring_ro) - (tab_reach - tab_w/2))",
+     "tab_w/2"
+    ],
+    [
+     "(-ring_ri - 0.5 mm)",
+     "tab_w/2"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(-ring_ri - 0.5 mm)",
+     "tab_w/2"
+    ],
+    [
+     "(-ring_ri - 0.5 mm)",
+     "-tab_w/2"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "((-ring_ro) - (tab_reach - tab_w/2))",
+    "0 mm"
+   ],
+   "start": "l1.end",
+   "end": "l2.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(((-ring_ro) - (tab_reach - tab_w/2)) - tab_slot_off) + (tab_slot_h/2)",
+     "-(tab_slot_l/2 - tab_slot_h/2)"
+    ],
+    [
+     "(((-ring_ro) - (tab_reach - tab_w/2)) - tab_slot_off) + (tab_slot_h/2)",
+     "(tab_slot_l/2 - tab_slot_h/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(((-ring_ro) - (tab_reach - tab_w/2)) - tab_slot_off) - (tab_slot_h/2)",
+     "(tab_slot_l/2 - tab_slot_h/2)"
+    ],
+    [
+     "(((-ring_ro) - (tab_reach - tab_w/2)) - tab_slot_off) - (tab_slot_h/2)",
+     "-(tab_slot_l/2 - tab_slot_h/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(((-ring_ro) - (tab_reach - tab_w/2)) - tab_slot_off)",
+    "(tab_slot_l/2 - tab_slot_h/2)"
+   ],
+   "start": "l4.end",
+   "end": "l5.start"
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(((-ring_ro) - (tab_reach - tab_w/2)) - tab_slot_off)",
+    "-(tab_slot_l/2 - tab_slot_h/2)"
+   ],
+   "start": "l5.end",
+   "end": "l4.start"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "tab_t",
+   "operation": "new",
+   "name": "Ring tab",
+   "body_name": "Ring tab"
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "edges": [
+    [
+     -30.849999999999998,
+     0.0,
+     6.199999999999999
+    ],
+    [
+     -28.849999999999998,
+     0.0,
+     6.199999999999999
+    ]
+   ],
+   "radius": "tab_edge_r",
+   "body": "Ring tab",
+   "name": "Ring tab edges"
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Pendant ring",
+   "tools": [
+    "Ring tab"
+   ],
+   "operation": "join",
+   "name": "Ring tab joined"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "(ring_ro + strap_gap + bar_t - ring_ri)",
+   "width": "strap_w + 4 mm",
+   "height": "ring_z1 - ring_z0",
+   "center": [
+    "(ring_ri + (ring_ro + strap_gap + bar_t - ring_ri)/2)",
+    "0 mm",
+    "(ring_z0 + ring_z1)/2"
+   ],
+   "operation": "join",
+   "name": "Strap loop (+x)",
+   "targets": [
+    "Wrist ring"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "strap_gap",
+   "width": "strap_w + 1 mm",
+   "height": "ring_z1 - ring_z0 + 2 mm",
+   "center": [
+    "(ring_ro + strap_gap/2)",
+    "0 mm",
+    "(ring_z0 + ring_z1)/2"
+   ],
+   "operation": "cut",
+   "name": "Strap slot (+x)",
+   "targets": [
+    "Wrist ring"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "(ring_ro + strap_gap + bar_t - ring_ri)",
+   "width": "strap_w + 4 mm",
+   "height": "ring_z1 - ring_z0",
+   "center": [
+    "-(ring_ri + (ring_ro + strap_gap + bar_t - ring_ri)/2)",
+    "0 mm",
+    "(ring_z0 + ring_z1)/2"
+   ],
+   "operation": "join",
+   "name": "Strap loop (-x)",
+   "targets": [
+    "Wrist ring"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "strap_gap",
+   "width": "strap_w + 1 mm",
+   "height": "ring_z1 - ring_z0 + 2 mm",
+   "center": [
+    "-(ring_ro + strap_gap/2)",
+    "0 mm",
+    "(ring_z0 + ring_z1)/2"
+   ],
+   "operation": "cut",
+   "name": "Strap slot (-x)",
+   "targets": [
+    "Wrist ring"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Bayonet pocket 1 profile"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri - 0.5 mm",
+     "-(lug_z0 - 0.15 mm)"
+    ],
+    [
+     "r_out + 0.3 mm",
+     "-(lug_z0 - 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "r_out + 0.3 mm",
+     "-(lug_z0 - 0.15 mm)"
+    ],
+    [
+     "ring_ri + lug_p + 0.2 mm",
+     "-(lug_z0 - 0.15 mm + ring_fit + lug_p - 0.1 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri + lug_p + 0.2 mm",
+     "-(lug_z0 - 0.15 mm + ring_fit + lug_p - 0.1 mm)"
+    ],
+    [
+     "ring_ri + lug_p + 0.2 mm",
+     "-(lug_z1 + 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri + lug_p + 0.2 mm",
+     "-(lug_z1 + 0.15 mm)"
+    ],
+    [
+     "ring_ri - 0.5 mm",
+     "-(lug_z1 + 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri - 0.5 mm",
+     "-(lug_z1 + 0.15 mm)"
+    ],
+    [
+     "ring_ri - 0.5 mm",
+     "-(lug_z0 - 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "Z",
+   "angle": "32.0073 deg",
+   "operation": "new",
+   "name": "Bayonet pocket 1",
+   "body_name": "Bayonet pocket 1"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "Bayonet pocket 1"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": "323.9963 deg",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "translate": [
+    "0 mm",
+    "0 mm",
+    "0 mm"
+   ],
+   "name": "Bayonet pocket 1 turned"
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Pendant ring",
+   "tools": [
+    "Bayonet pocket 1"
+   ],
+   "operation": "cut",
+   "name": "Bayonet pocket 1 (pendant)",
+   "keep_tools": true
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Wrist ring",
+   "tools": [
+    "Bayonet pocket 1"
+   ],
+   "operation": "cut",
+   "name": "Bayonet pocket 1 (wrist)"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Bayonet pocket 2 profile"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri - 0.5 mm",
+     "-(lug_z0 - 0.15 mm)"
+    ],
+    [
+     "r_out + 0.3 mm",
+     "-(lug_z0 - 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "r_out + 0.3 mm",
+     "-(lug_z0 - 0.15 mm)"
+    ],
+    [
+     "ring_ri + lug_p + 0.2 mm",
+     "-(lug_z0 - 0.15 mm + ring_fit + lug_p - 0.1 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri + lug_p + 0.2 mm",
+     "-(lug_z0 - 0.15 mm + ring_fit + lug_p - 0.1 mm)"
+    ],
+    [
+     "ring_ri + lug_p + 0.2 mm",
+     "-(lug_z1 + 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri + lug_p + 0.2 mm",
+     "-(lug_z1 + 0.15 mm)"
+    ],
+    [
+     "ring_ri - 0.5 mm",
+     "-(lug_z1 + 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri - 0.5 mm",
+     "-(lug_z1 + 0.15 mm)"
+    ],
+    [
+     "ring_ri - 0.5 mm",
+     "-(lug_z0 - 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "Z",
+   "angle": "32.0073 deg",
+   "operation": "new",
+   "name": "Bayonet pocket 2",
+   "body_name": "Bayonet pocket 2"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "Bayonet pocket 2"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": "83.9963 deg",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "translate": [
+    "0 mm",
+    "0 mm",
+    "0 mm"
+   ],
+   "name": "Bayonet pocket 2 turned"
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Pendant ring",
+   "tools": [
+    "Bayonet pocket 2"
+   ],
+   "operation": "cut",
+   "name": "Bayonet pocket 2 (pendant)",
+   "keep_tools": true
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Wrist ring",
+   "tools": [
+    "Bayonet pocket 2"
+   ],
+   "operation": "cut",
+   "name": "Bayonet pocket 2 (wrist)"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Bayonet pocket 3 profile"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri - 0.5 mm",
+     "-(lug_z0 - 0.15 mm)"
+    ],
+    [
+     "r_out + 0.3 mm",
+     "-(lug_z0 - 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "r_out + 0.3 mm",
+     "-(lug_z0 - 0.15 mm)"
+    ],
+    [
+     "ring_ri + lug_p + 0.2 mm",
+     "-(lug_z0 - 0.15 mm + ring_fit + lug_p - 0.1 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri + lug_p + 0.2 mm",
+     "-(lug_z0 - 0.15 mm + ring_fit + lug_p - 0.1 mm)"
+    ],
+    [
+     "ring_ri + lug_p + 0.2 mm",
+     "-(lug_z1 + 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri + lug_p + 0.2 mm",
+     "-(lug_z1 + 0.15 mm)"
+    ],
+    [
+     "ring_ri - 0.5 mm",
+     "-(lug_z1 + 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri - 0.5 mm",
+     "-(lug_z1 + 0.15 mm)"
+    ],
+    [
+     "ring_ri - 0.5 mm",
+     "-(lug_z0 - 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "Z",
+   "angle": "32.0073 deg",
+   "operation": "new",
+   "name": "Bayonet pocket 3",
+   "body_name": "Bayonet pocket 3"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "Bayonet pocket 3"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": "203.9963 deg",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "translate": [
+    "0 mm",
+    "0 mm",
+    "0 mm"
+   ],
+   "name": "Bayonet pocket 3 turned"
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Pendant ring",
+   "tools": [
+    "Bayonet pocket 3"
+   ],
+   "operation": "cut",
+   "name": "Bayonet pocket 3 (pendant)",
+   "keep_tools": true
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Wrist ring",
+   "tools": [
+    "Bayonet pocket 3"
+   ],
+   "operation": "cut",
+   "name": "Bayonet pocket 3 (wrist)"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Bayonet entries",
+   "offset": "lug_z0 - 0.15 mm"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(ring_ri - 0.5 mm)*0.961244 - (0 mm)*-0.275699",
+     "(ring_ri - 0.5 mm)*-0.275699 + (0 mm)*0.961244"
+    ],
+    [
+     "(ring_ri + lug_p + 0.2 mm)*0.961244 - (0 mm)*-0.275699",
+     "(ring_ri + lug_p + 0.2 mm)*-0.275699 + (0 mm)*0.961244"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    "(ring_ri + lug_p + 0.2 mm)*0.961244 - (0 mm)*-0.275699",
+    "(ring_ri + lug_p + 0.2 mm)*-0.275699 + (0 mm)*0.961244"
+   ],
+   "through": [
+    "(ring_ri + lug_p + 0.2 mm)*0.984808 - (0 mm)*-0.173648",
+    "(ring_ri + lug_p + 0.2 mm)*-0.173648 + (0 mm)*0.984808"
+   ],
+   "end": [
+    "(ring_ri + lug_p + 0.2 mm)*0.997569 - (0 mm)*-0.069693",
+    "(ring_ri + lug_p + 0.2 mm)*-0.069693 + (0 mm)*0.997569"
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(ring_ri + lug_p + 0.2 mm)*0.997569 - (0 mm)*-0.069693",
+     "(ring_ri + lug_p + 0.2 mm)*-0.069693 + (0 mm)*0.997569"
+    ],
+    [
+     "(ring_ri - 0.5 mm)*0.997569 - (0 mm)*-0.069693",
+     "(ring_ri - 0.5 mm)*-0.069693 + (0 mm)*0.997569"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    "(ring_ri - 0.5 mm)*0.997569 - (0 mm)*-0.069693",
+    "(ring_ri - 0.5 mm)*-0.069693 + (0 mm)*0.997569"
+   ],
+   "through": [
+    "(ring_ri - 0.5 mm)*0.984808 - (0 mm)*-0.173648",
+    "(ring_ri - 0.5 mm)*-0.173648 + (0 mm)*0.984808"
+   ],
+   "end": [
+    "(ring_ri - 0.5 mm)*0.961244 - (0 mm)*-0.275699",
+    "(ring_ri - 0.5 mm)*-0.275699 + (0 mm)*0.961244"
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(ring_ri - 0.5 mm)*-0.241860 - (0 mm)*0.970311",
+     "(ring_ri - 0.5 mm)*0.970311 + (0 mm)*-0.241860"
+    ],
+    [
+     "(ring_ri + lug_p + 0.2 mm)*-0.241860 - (0 mm)*0.970311",
+     "(ring_ri + lug_p + 0.2 mm)*0.970311 + (0 mm)*-0.241860"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    "(ring_ri + lug_p + 0.2 mm)*-0.241860 - (0 mm)*0.970311",
+    "(ring_ri + lug_p + 0.2 mm)*0.970311 + (0 mm)*-0.241860"
+   ],
+   "through": [
+    "(ring_ri + lug_p + 0.2 mm)*-0.342020 - (0 mm)*0.939693",
+    "(ring_ri + lug_p + 0.2 mm)*0.939693 + (0 mm)*-0.342020"
+   ],
+   "end": [
+    "(ring_ri + lug_p + 0.2 mm)*-0.438429 - (0 mm)*0.898766",
+    "(ring_ri + lug_p + 0.2 mm)*0.898766 + (0 mm)*-0.438429"
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(ring_ri + lug_p + 0.2 mm)*-0.438429 - (0 mm)*0.898766",
+     "(ring_ri + lug_p + 0.2 mm)*0.898766 + (0 mm)*-0.438429"
+    ],
+    [
+     "(ring_ri - 0.5 mm)*-0.438429 - (0 mm)*0.898766",
+     "(ring_ri - 0.5 mm)*0.898766 + (0 mm)*-0.438429"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    "(ring_ri - 0.5 mm)*-0.438429 - (0 mm)*0.898766",
+    "(ring_ri - 0.5 mm)*0.898766 + (0 mm)*-0.438429"
+   ],
+   "through": [
+    "(ring_ri - 0.5 mm)*-0.342020 - (0 mm)*0.939693",
+    "(ring_ri - 0.5 mm)*0.939693 + (0 mm)*-0.342020"
+   ],
+   "end": [
+    "(ring_ri - 0.5 mm)*-0.241860 - (0 mm)*0.970311",
+    "(ring_ri - 0.5 mm)*0.970311 + (0 mm)*-0.241860"
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(ring_ri - 0.5 mm)*-0.719384 - (0 mm)*-0.694612",
+     "(ring_ri - 0.5 mm)*-0.694612 + (0 mm)*-0.719384"
+    ],
+    [
+     "(ring_ri + lug_p + 0.2 mm)*-0.719384 - (0 mm)*-0.694612",
+     "(ring_ri + lug_p + 0.2 mm)*-0.694612 + (0 mm)*-0.719384"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    "(ring_ri + lug_p + 0.2 mm)*-0.719384 - (0 mm)*-0.694612",
+    "(ring_ri + lug_p + 0.2 mm)*-0.694612 + (0 mm)*-0.719384"
+   ],
+   "through": [
+    "(ring_ri + lug_p + 0.2 mm)*-0.642788 - (0 mm)*-0.766044",
+    "(ring_ri + lug_p + 0.2 mm)*-0.766044 + (0 mm)*-0.642788"
+   ],
+   "end": [
+    "(ring_ri + lug_p + 0.2 mm)*-0.559140 - (0 mm)*-0.829073",
+    "(ring_ri + lug_p + 0.2 mm)*-0.829073 + (0 mm)*-0.559140"
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(ring_ri + lug_p + 0.2 mm)*-0.559140 - (0 mm)*-0.829073",
+     "(ring_ri + lug_p + 0.2 mm)*-0.829073 + (0 mm)*-0.559140"
+    ],
+    [
+     "(ring_ri - 0.5 mm)*-0.559140 - (0 mm)*-0.829073",
+     "(ring_ri - 0.5 mm)*-0.829073 + (0 mm)*-0.559140"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    "(ring_ri - 0.5 mm)*-0.559140 - (0 mm)*-0.829073",
+    "(ring_ri - 0.5 mm)*-0.829073 + (0 mm)*-0.559140"
+   ],
+   "through": [
+    "(ring_ri - 0.5 mm)*-0.642788 - (0 mm)*-0.766044",
+    "(ring_ri - 0.5 mm)*-0.766044 + (0 mm)*-0.642788"
+   ],
+   "end": [
+    "(ring_ri - 0.5 mm)*-0.719384 - (0 mm)*-0.694612",
+    "(ring_ri - 0.5 mm)*-0.694612 + (0 mm)*-0.719384"
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "ring_z1 - lug_z0 + 1 mm",
+   "operation": "cut",
+   "name": "Bayonet entries",
+   "targets": [
+    "Pendant ring",
+    "Wrist ring"
+   ]
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "0.4 mm",
+   "operation": "join",
+   "targets": [
+    "Pendant ring"
+   ],
+   "center": [
+    "(ring_ri + 0.5 mm)*0.920505",
+    "(ring_ri + 0.5 mm)*-0.390731",
+    "lug_z1 + 0.4 mm - click"
+   ],
+   "name": "Pendant ring click 1"
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "0.4 mm",
+   "operation": "join",
+   "targets": [
+    "Pendant ring"
+   ],
+   "center": [
+    "(ring_ri + 0.5 mm)*-0.121869",
+    "(ring_ri + 0.5 mm)*0.992546",
+    "lug_z1 + 0.4 mm - click"
+   ],
+   "name": "Pendant ring click 2"
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "0.4 mm",
+   "operation": "join",
+   "targets": [
+    "Pendant ring"
+   ],
+   "center": [
+    "(ring_ri + 0.5 mm)*-0.798636",
+    "(ring_ri + 0.5 mm)*-0.601815",
+    "lug_z1 + 0.4 mm - click"
+   ],
+   "name": "Pendant ring click 3"
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "0.4 mm",
+   "operation": "join",
+   "targets": [
+    "Wrist ring"
+   ],
+   "center": [
+    "(ring_ri + 0.5 mm)*0.920505",
+    "(ring_ri + 0.5 mm)*-0.390731",
+    "lug_z1 + 0.4 mm - click"
+   ],
+   "name": "Wrist ring click 1"
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "0.4 mm",
+   "operation": "join",
+   "targets": [
+    "Wrist ring"
+   ],
+   "center": [
+    "(ring_ri + 0.5 mm)*-0.121869",
+    "(ring_ri + 0.5 mm)*0.992546",
+    "lug_z1 + 0.4 mm - click"
+   ],
+   "name": "Wrist ring click 2"
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "0.4 mm",
+   "operation": "join",
+   "targets": [
+    "Wrist ring"
+   ],
+   "center": [
+    "(ring_ri + 0.5 mm)*-0.798636",
+    "(ring_ri + 0.5 mm)*-0.601815",
+    "lug_z1 + 0.4 mm - click"
+   ],
+   "name": "Wrist ring click 3"
+  }
+ }
+]

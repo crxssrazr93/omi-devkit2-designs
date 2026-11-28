@@ -1,9 +1,12 @@
 """Circle enclosure as a parametric SolidCraft design (generator).
 
-    python3 tools/solidcraft/circle_build.py [reactor|tron]
+    python3 tools/solidcraft/circle_build.py [reactor|tron] [pod]
 
 Writes one SolidCraft command script per build stage into circle/solidcraft/build
 (arc reactor face, the default) or circle_tron/solidcraft/build (Tron Legacy face).
+With `pod` (arc reactor face) it writes circle_pod/solidcraft/build: the same case without
+its lanyard tab, with three bayonet lugs on its side, and two rings that twist onto it (a
+pendant ring with the cord loop and a wrist ring for a 20 mm strap).
 Run the stages in order on an empty design (or join them with `jq -s add` and give them
 to `solidcraft-cli run`). They rebuild circle/omi_circle.py with a feature history:
 revolved profiles, sketches whose points are expressions of named parameters, extrudes,
@@ -20,7 +23,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 FACE = sys.argv[1] if len(sys.argv) > 1 else "reactor"
 assert FACE in ("reactor", "tron")
-OUT = os.path.join(ROOT, "circle" if FACE == "reactor" else "circle_tron", "solidcraft", "build")
+POD = "pod" in sys.argv[2:]
+assert not (POD and FACE == "tron")
+OUT = os.path.join(ROOT, "circle_pod" if POD else "circle" if FACE == "reactor" else "circle_tron", "solidcraft", "build")
 
 
 def mm(v):
@@ -74,6 +79,10 @@ class Sk:
         if cw:
             p["clockwise"] = True
         self.c.append(cmd("sketch.arc.center_point", **p))
+        return self._id("a")
+
+    def arc3(self, start, through, end):
+        self.c.append(cmd("sketch.arc.three_point", start=self.xf(start), through=self.xf(through), end=self.xf(end)))
         return self._id("a")
 
     def circle(self, center, r):
@@ -209,6 +218,16 @@ BOT_A, BOT_B, BOT_T, FLOOR, EDGE_R = 3.0, 5.5, 1.2, 0.8, 2.5
 LID_H = 1.0 + 1.5                         # z_top - wall_top
 TICKS = 24
 
+# pod: bayonet lugs on the case side, rings that twist onto them (model frame, degrees from +x;
+# the lanyard side is 180, the microSD mouth 270 and must stay clear of the lugs)
+if POD:
+    PARAMS += [("lug_w", "4 mm"), ("lug_p", "1 mm"), ("lug_z0", "6.8 mm"), ("lug_z1", "8.2 mm"),
+               ("ring_fit", "0.2 mm"), ("ring_t", "2.4 mm"), ("ring_z0", "bot_b"), ("ring_z1", "9.2 mm"),
+               ("ring_ri", "r_out + ring_fit"), ("ring_ro", "ring_ri + ring_t"), ("click", "0.2 mm"),
+               ("strap_w", "20 mm"), ("strap_gap", "2.2 mm"), ("bar_t", "2 mm")]
+LUGS, TURN = (330, 90, 210), 20           # lug angles when locked; the pod turns 20 degrees to lock
+RING_RI, RING_RO, RING_Z1 = R_OUT + 0.2, R_OUT + 0.2 + 2.4, 9.2
+
 
 def quarter(a, b, n=24):
     """omi_circle._quarter about (0, 0): offsets (dx from the ellipse centre, dz from its centre)
@@ -243,7 +262,8 @@ def stage_base_shell():
     c.append(cmd("solid.cylinder", radius="r_tongue", height="tongue_top - wall_top + 1 mm",
                  base=[0, 0, "wall_top - 1 mm"], operation="join", targets=B, name="Tongue"))
     # lanyard tab at -x, wall face at r_out, reaching bot_a + 1 back into the wall
-    c += tab()
+    if not POD:                                     # the pod hangs from a ring instead
+        c += tab()
     # inside: the curved floor edge follows the outside (bot_t thick), clipped to r_in
     qi = quarter(BOT_A, BOT_B - FLOOR)
     cx = R_OUT - BOT_T - BOT_A
@@ -614,6 +634,114 @@ def stage_tron():
     return c
 
 
+def polar(r, a, t="0 mm"):
+    """Point at radius expression r and angle a (deg), moved t (expression) along the tangent."""
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    return [f"({r})*{c:.6f} - ({t})*{s:.6f}", f"({r})*{s:.6f} + ({t})*{c:.6f}"]
+
+
+def sector(s, r0, r1, a0, a1):
+    """Closed ring sector between radius expressions r0 < r1, from a0 to a1 degrees."""
+    s.line(polar(r0, a0), polar(r1, a0))
+    s.arc3(polar(r1, a0), polar(r1, (a0 + a1) / 2), polar(r1, a1))
+    s.line(polar(r1, a1), polar(r0, a1))
+    s.arc3(polar(r0, a1), polar(r0, (a0 + a1) / 2), polar(r0, a0))
+
+
+def stage_pod():
+    """Bayonet: three lugs on the case side (45 degree underside, prints without support), and
+    two rings with matching L slots: in from the ring top at the entry, then a 20 degree turn into
+    a pocket with a small click bump. The rings print upside down (front face on the bed)."""
+    c = []
+    RINGS = ["Pendant ring", "Wrist ring"]
+    # lugs: flat blocks from inside the wall to lug_p proud, the bottom outer edge chamfered 45 deg
+    s = Sk(c, "Bayonet lugs", offset="lug_z0")
+    for a in LUGS:
+        r0, r1, t = "r_out - 0.5 mm", "r_out + lug_p", "lug_w/2"
+        s.line(polar(r0, a, f"-{t}"), polar(r1, a, f"-{t}"))
+        s.line(polar(r1, a, f"-{t}"), polar(r1, a, t))
+        s.line(polar(r1, a, t), polar(r0, a, t))
+        s.line(polar(r0, a, t), polar(r0, a, f"-{t}"))
+    s.finish()
+    c.append(ext("Bayonet lugs", "lug_z1 - lug_z0", "join", ["Base"]))
+    e = [[(R_OUT + 1.0) * math.cos(math.radians(a)), (R_OUT + 1.0) * math.sin(math.radians(a)), 6.8] for a in LUGS]
+    c.append(cmd("solid.chamfer", edges=e, distance="lug_p - 0.15 mm", tangent_chain=False, body="Base",
+                 name="Lug undersides (45 deg)"))
+    # the two rings: a band round the case side with small chamfers on all four edges
+    for name in RINGS:
+        s = Sk(c, f"{name} profile", plane="XZ")
+        k = "0.4 mm"
+        p = [["ring_ri + " + k, "-ring_z0"], ["ring_ro - " + k, "-ring_z0"], ["ring_ro", f"-(ring_z0 + {k})"],
+             ["ring_ro", f"-(ring_z1 - {k})"], ["ring_ro - " + k, "-ring_z1"], ["ring_ri + " + k, "-ring_z1"],
+             ["ring_ri", f"-(ring_z1 - {k})"], ["ring_ri", f"-(ring_z0 + {k})"]]
+        for a, b in zip(p, p[1:] + p[:1]):
+            s.line(a, b)
+        s.finish()
+        c.append(cmd("solid.revolve", axis="Z", angle="360 deg", operation="new", name=name, body_name=name))
+    # pendant: the lanyard tab of the other cases, on the ring at -x (up when worn)
+    xw, xe = "(-ring_ro)", "(-ring_ri - 0.5 mm)"
+    xc = f"({xw} - (tab_reach - tab_w/2))"
+    s = Sk(c, "Ring tab outline", offset="ring_z1 - tab_t")      # flush with the face that prints on the bed
+    l1 = s.line([xe, "-tab_w/2"], [xc, "-tab_w/2"])
+    l2 = s.line([xc, "tab_w/2"], [xe, "tab_w/2"])
+    s.line([xe, "tab_w/2"], [xe, "-tab_w/2"])
+    s.arc([xc, "0 mm"], f"{l1}.end", f"{l2}.start", cw=True)
+    cxs = f"({xc} - tab_slot_off)"
+    r, h = "(tab_slot_h/2)", "(tab_slot_l/2 - tab_slot_h/2)"
+    m1 = s.line([f"{cxs} + {r}", f"-{h}"], [f"{cxs} + {r}", h])
+    m2 = s.line([f"{cxs} - {r}", h], [f"{cxs} - {r}", f"-{h}"])
+    s.arc([cxs, h], f"{m1}.end", f"{m2}.start")
+    s.arc([cxs, f"-{h}"], f"{m2}.end", f"{m1}.start")
+    s.finish()
+    c.append(ext("Ring tab", "tab_t", "new", body_name="Ring tab"))
+    xo, zt = -RING_RO - (6.5 - 5.0), RING_Z1 - 3.0               # round the edges that print on top
+    c.append(cmd("solid.fillet", edges=[[xo - 5.0, 0.0, zt], [xo - 1.7 - 1.3, 0.0, zt]], radius="tab_edge_r",
+                 body="Ring tab", name="Ring tab edges"))
+    c.append(combine("Ring tab joined", "Pendant ring", ["Ring tab"], "join"))
+    # wrist: a strap loop each side (along the arm), slot for a strap_w strap
+    for tag, sg in (("+x", ""), ("-x", "-")):
+        ln = "(ring_ro + strap_gap + bar_t - ring_ri)"
+        c.append(box(f"Strap loop ({tag})", [ln, "strap_w + 4 mm", "ring_z1 - ring_z0"],
+                     [f"{sg}(ring_ri + {ln}/2)", "0 mm", "(ring_z0 + ring_z1)/2"], "join", ["Wrist ring"]))
+        c.append(box(f"Strap slot ({tag})", ["strap_gap", "strap_w + 1 mm", "ring_z1 - ring_z0 + 2 mm"],
+                     [f"{sg}(ring_ro + strap_gap/2)", "0 mm", "(ring_z0 + ring_z1)/2"], "cut", ["Wrist ring"]))
+    # bayonet pockets, cut into both rings: the lug turns in them. Their floor follows the lug's
+    # 45 degree underside 0.15 mm below it, so with the ring printed upside down it is a 45 degree
+    # overhang, and the flat roof becomes a floor
+    r0, r1 = "ring_ri - 0.5 mm", "ring_ri + lug_p + 0.2 mm"
+    half = math.degrees(2.3 / RING_RI)                        # lug half width + 0.3 mm clearance
+    zf, zr = "lug_z0 - 0.15 mm", "lug_z1 + 0.15 mm"
+    for i, a in enumerate(LUGS):
+        s = Sk(c, f"Bayonet pocket {i + 1} profile", plane="XZ")
+        p = [[r0, f"-({zf})"], ["r_out + 0.3 mm", f"-({zf})"],
+             [r1, f"-({zf} + ring_fit + lug_p - 0.1 mm)"], [r1, f"-({zr})"], [r0, f"-({zr})"]]
+        for u, v in zip(p, p[1:] + p[:1]):
+            s.line(u, v)
+        s.finish()
+        tool = f"Bayonet pocket {i + 1}"
+        c.append(cmd("solid.revolve", axis="Z", angle=f"{TURN + 2 * half:.4f} deg", operation="new", name=tool,
+                     body_name=tool))
+        c.append(cmd("solid.move", bodies=[tool], axis=[0, 0, 1], angle=f"{a - half:.4f} deg", origin=[0, 0, 0],
+                     translate=["0 mm", "0 mm", "0 mm"], name=f"{tool} turned"))
+        c.append(combine(f"{tool} (pendant)", "Pendant ring", [tool], keep=True))
+        c.append(combine(f"{tool} (wrist)", "Wrist ring", [tool]))
+    # the way in, from the ring's front face down to the pocket
+    s = Sk(c, "Bayonet entries", offset=zf)
+    for a in LUGS:
+        sector(s, r0, r1, a + TURN - half, a + TURN + half)
+    s.finish()
+    c.append(ext("Bayonet entries", "ring_z1 - lug_z0 + 1 mm", "cut", RINGS))
+    # click: a bump on each pocket roof, `click` into the lug's path, that the lug rides over just
+    # before it locks (it prints standing up, as the ring is printed upside down)
+    for name in RINGS:
+        for i, a in enumerate(LUGS):
+            ca, sa = math.cos(math.radians(a + 7)), math.sin(math.radians(a + 7))
+            c.append(cmd("solid.sphere", radius="0.4 mm", operation="join", targets=[name],
+                         center=[f"(ring_ri + 0.5 mm)*{ca:.6f}", f"(ring_ri + 0.5 mm)*{sa:.6f}",
+                                 "lug_z1 + 0.4 mm - click"], name=f"{name} click {i + 1}"))
+    return c
+
+
 def stage_place(bodies):
     # FreeCAD's loose bounding box of the base put the published files 0.20598 mm off centre
     return [cmd("solid.move", bodies=bodies, axis=[0, 0, 1], angle="-90 deg", origin=[0, 0, 0],
@@ -628,7 +756,9 @@ def main():
     face = stage_reactor() if FACE == "reactor" else stage_tron()
     stages = [("01_params", stage_params()), ("02_base_shell", stage_base_shell()), ("03_inside", stage_inside()),
               ("04_cover", stage_cover()), ("05_lid", stage_lid()),
-              ("06_place", stage_place(["Base", "Lid", "Speaker cover"])), ("07_face", face)]
+              *([("05b_pod", stage_pod())] if POD else []),
+              ("06_place", stage_place(["Base", "Lid", "Speaker cover"] + (["Pendant ring", "Wrist ring"] if POD else []))),
+              ("07_face", face)]
     for name, cmds in stages:
         with open(os.path.join(OUT, name + ".json"), "w") as f:
             json.dump(cmds, f, indent=1)

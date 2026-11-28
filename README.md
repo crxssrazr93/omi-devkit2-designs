@@ -16,6 +16,7 @@
 | [`triangle_tron/`](triangle_tron) | Triangle v2 plus, Tron Ares face | 46.9 x 48.5 x 13.4 |
 | [`circle/`](circle) | Circle, arc reactor face | 43.5 x 50.0 x 15.5 |
 | [`circle_tron/`](circle_tron) | Circle, Tron Legacy face | 43.5 x 50.0 x 15.5 |
+| [`circle_pod/`](circle_pod) | Circle pod, arc reactor face, twists into a pendant ring or a wrist ring (new, no zip yet) | 48.7 x 55.2 x 15.5 on the pendant ring |
 | [`rectangle/`](rectangle) | Rectangle, spider web face, 502030 battery | 40.5 x 66.8 x 7.4 |
 | [`rectangle_502040/`](rectangle_502040) | Rectangle, spider web face, 502040 battery | 40.5 x 76.8 x 7.4 |
 
