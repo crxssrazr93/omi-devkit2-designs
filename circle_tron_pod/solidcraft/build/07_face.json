@@ -1,0 +1,751 @@
+[
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Inner ring",
+   "offset": "z_top - flex_d"
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(0 mm) + r_out*0",
+    "-(0 mm) - 0.20598 mm + r_out*0"
+   ],
+   "start": [
+    "((tron_inner_r + tron_inner_w/2)*sin((180 deg + tron_gap))) + r_out*0",
+    "-((tron_inner_r + tron_inner_w/2)*cos((180 deg + tron_gap))) - 0.20598 mm + r_out*0"
+   ],
+   "end": [
+    "((tron_inner_r + tron_inner_w/2)*sin((180 deg - tron_gap))) + r_out*0",
+    "-((tron_inner_r + tron_inner_w/2)*cos((180 deg - tron_gap))) - 0.20598 mm + r_out*0"
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(tron_inner_r*sin((180 deg - tron_gap))) + r_out*0",
+    "-(tron_inner_r*cos((180 deg - tron_gap))) - 0.20598 mm + r_out*0"
+   ],
+   "start": [
+    "((tron_inner_r + tron_inner_w/2)*sin((180 deg - tron_gap))) + r_out*0",
+    "-((tron_inner_r + tron_inner_w/2)*cos((180 deg - tron_gap))) - 0.20598 mm + r_out*0"
+   ],
+   "end": [
+    "((tron_inner_r - tron_inner_w/2)*sin((180 deg - tron_gap))) + r_out*0",
+    "-((tron_inner_r - tron_inner_w/2)*cos((180 deg - tron_gap))) - 0.20598 mm + r_out*0"
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(0 mm) + r_out*0",
+    "-(0 mm) - 0.20598 mm + r_out*0"
+   ],
+   "start": [
+    "((tron_inner_r - tron_inner_w/2)*sin((180 deg - tron_gap))) + r_out*0",
+    "-((tron_inner_r - tron_inner_w/2)*cos((180 deg - tron_gap))) - 0.20598 mm + r_out*0"
+   ],
+   "end": [
+    "((tron_inner_r - tron_inner_w/2)*sin((180 deg + tron_gap))) + r_out*0",
+    "-((tron_inner_r - tron_inner_w/2)*cos((180 deg + tron_gap))) - 0.20598 mm + r_out*0"
+   ],
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(tron_inner_r*sin((180 deg + tron_gap))) + r_out*0",
+    "-(tron_inner_r*cos((180 deg + tron_gap))) - 0.20598 mm + r_out*0"
+   ],
+   "start": [
+    "((tron_inner_r - tron_inner_w/2)*sin((180 deg + tron_gap))) + r_out*0",
+    "-((tron_inner_r - tron_inner_w/2)*cos((180 deg + tron_gap))) - 0.20598 mm + r_out*0"
+   ],
+   "end": [
+    "((tron_inner_r + tron_inner_w/2)*sin((180 deg + tron_gap))) + r_out*0",
+    "-((tron_inner_r + tron_inner_w/2)*cos((180 deg + tron_gap))) - 0.20598 mm + r_out*0"
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "flex_d + 1 mm",
+   "operation": "new",
+   "name": "Inner ring",
+   "body_name": "Tron grooves"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Rails",
+   "offset": "z_top - groove_d"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(tron_rail_y + ((tron_rail_w)/2)) + r_out*0",
+     "-(((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(tron_rail_y + ((tron_rail_w)/2)) + r_out*0",
+     "-(((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(tron_rail_y - ((tron_rail_w)/2)) + r_out*0",
+     "-(((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(tron_rail_y - ((tron_rail_w)/2)) + r_out*0",
+     "-(((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(tron_rail_y) + r_out*0",
+    "-(((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l1.end",
+   "end": "l2.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(tron_rail_y) + r_out*0",
+    "-(((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l2.end",
+   "end": "l1.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(-tron_rail_y + ((tron_rail_w)/2)) + r_out*0",
+     "-(((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(-tron_rail_y + ((tron_rail_w)/2)) + r_out*0",
+     "-(((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(-tron_rail_y - ((tron_rail_w)/2)) + r_out*0",
+     "-(((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(-tron_rail_y - ((tron_rail_w)/2)) + r_out*0",
+     "-(((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(-tron_rail_y) + r_out*0",
+    "-(((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l3.end",
+   "end": "l4.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(-tron_rail_y) + r_out*0",
+    "-(((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l4.end",
+   "end": "l3.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(tron_rail_y + ((tron_rail_w)/2)) + r_out*0",
+     "-(-((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(tron_rail_y + ((tron_rail_w)/2)) + r_out*0",
+     "-(-((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(tron_rail_y - ((tron_rail_w)/2)) + r_out*0",
+     "-(-((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(tron_rail_y - ((tron_rail_w)/2)) + r_out*0",
+     "-(-((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(tron_rail_y) + r_out*0",
+    "-(-((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l5.end",
+   "end": "l6.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(tron_rail_y) + r_out*0",
+    "-(-((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l6.end",
+   "end": "l5.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(-tron_rail_y + ((tron_rail_w)/2)) + r_out*0",
+     "-(-((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(-tron_rail_y + ((tron_rail_w)/2)) + r_out*0",
+     "-(-((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(-tron_rail_y - ((tron_rail_w)/2)) + r_out*0",
+     "-(-((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(-tron_rail_y - ((tron_rail_w)/2)) + r_out*0",
+     "-(-((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(-tron_rail_y) + r_out*0",
+    "-(-((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l7.end",
+   "end": "l8.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(-tron_rail_y) + r_out*0",
+    "-(-((sqrt(tron_inner_r^2 - tron_rail_y^2) + sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) - sqrt(tron_inner_r^2 - tron_rail_y^2) + tron_rail_w))/2 - (tron_rail_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l8.end",
+   "end": "l7.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "groove_d + 1 mm",
+   "operation": "join",
+   "name": "Rails",
+   "targets": [
+    "Tron grooves"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Inlay field",
+   "offset": "z_top - inlay_d"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "(0 mm) + r_out*0",
+    "-(0 mm) - 0.20598 mm + r_out*0"
+   ],
+   "radius": "tron_rim_in"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "inlay_d",
+   "operation": "new",
+   "name": "Inlay field",
+   "body_name": "Lid inlay"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Ticks",
+   "offset": "z_top - inlay_d - 0.5 mm"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(tron_rail_y + ((tron_tick_w)/2)) + r_out*0",
+     "-(((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(tron_rail_y + ((tron_tick_w)/2)) + r_out*0",
+     "-(((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(tron_rail_y - ((tron_tick_w)/2)) + r_out*0",
+     "-(((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(tron_rail_y - ((tron_tick_w)/2)) + r_out*0",
+     "-(((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(tron_rail_y) + r_out*0",
+    "-(((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l1.end",
+   "end": "l2.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(tron_rail_y) + r_out*0",
+    "-(((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l2.end",
+   "end": "l1.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(-tron_rail_y + ((tron_tick_w)/2)) + r_out*0",
+     "-(((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(-tron_rail_y + ((tron_tick_w)/2)) + r_out*0",
+     "-(((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(-tron_rail_y - ((tron_tick_w)/2)) + r_out*0",
+     "-(((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(-tron_rail_y - ((tron_tick_w)/2)) + r_out*0",
+     "-(((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(-tron_rail_y) + r_out*0",
+    "-(((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l3.end",
+   "end": "l4.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(-tron_rail_y) + r_out*0",
+    "-(((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l4.end",
+   "end": "l3.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(tron_rail_y + ((tron_tick_w)/2)) + r_out*0",
+     "-(-((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(tron_rail_y + ((tron_tick_w)/2)) + r_out*0",
+     "-(-((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(tron_rail_y - ((tron_tick_w)/2)) + r_out*0",
+     "-(-((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(tron_rail_y - ((tron_tick_w)/2)) + r_out*0",
+     "-(-((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(tron_rail_y) + r_out*0",
+    "-(-((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l5.end",
+   "end": "l6.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(tron_rail_y) + r_out*0",
+    "-(-((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l6.end",
+   "end": "l5.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(-tron_rail_y + ((tron_tick_w)/2)) + r_out*0",
+     "-(-((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(-tron_rail_y + ((tron_tick_w)/2)) + r_out*0",
+     "-(-((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(-tron_rail_y - ((tron_tick_w)/2)) + r_out*0",
+     "-(-((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(-tron_rail_y - ((tron_tick_w)/2)) + r_out*0",
+     "-(-((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(-tron_rail_y) + r_out*0",
+    "-(-((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) + (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l7.end",
+   "end": "l8.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(-tron_rail_y) + r_out*0",
+    "-(-((sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2))/2) - (((sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2) - sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2) + tron_tick_w))/2 - (tron_tick_w)/2)) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l8.end",
+   "end": "l7.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "inlay_d + 1 mm",
+   "operation": "cut",
+   "name": "Ticks",
+   "targets": [
+    "Lid inlay"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Hole rims",
+   "offset": "z_top - inlay_d - 1 mm"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "(mic_y) + r_out*0",
+    "-(mic_x) - 0.20598 mm + r_out*0"
+   ],
+   "radius": "tron_hole_rim"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(led_y0) + r_out*0",
+     "-(led_x + (tron_hole_rim)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(led_y1) + r_out*0",
+     "-(led_x + (tron_hole_rim)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(led_y1) + r_out*0",
+     "-(led_x - (tron_hole_rim)) - 0.20598 mm + r_out*0"
+    ],
+    [
+     "(led_y0) + r_out*0",
+     "-(led_x - (tron_hole_rim)) - 0.20598 mm + r_out*0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(led_y1) + r_out*0",
+    "-(led_x) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l1.end",
+   "end": "l2.start"
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "(led_y0) + r_out*0",
+    "-(led_x) - 0.20598 mm + r_out*0"
+   ],
+   "start": "l2.end",
+   "end": "l1.start"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "(reset_y) + r_out*0",
+    "-(reset_x) - 0.20598 mm + r_out*0"
+   ],
+   "radius": "tron_reset_rim"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "3 mm",
+   "operation": "cut",
+   "name": "Hole rims",
+   "targets": [
+    "Lid inlay"
+   ]
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Lid",
+   "tools": [
+    "Lid inlay"
+   ],
+   "operation": "cut",
+   "name": "Inlay recess",
+   "keep_tools": true
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Lid",
+   "tools": [
+    "Tron grooves"
+   ],
+   "operation": "cut",
+   "name": "Faceplate grooves",
+   "keep_tools": true
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Lid inlay",
+   "tools": [
+    "Tron grooves"
+   ],
+   "operation": "cut",
+   "name": "Grooves through the inlay"
+  }
+ }
+]

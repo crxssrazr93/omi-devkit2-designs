@@ -663,5 +663,33 @@
    "name": "bar_t",
    "expression": "2 mm"
   }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "clip_w",
+   "expression": "12 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "clip_t",
+   "expression": "1.8 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "clip_gap",
+   "expression": "0.7 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "clip_len",
+   "expression": "12 mm"
+  }
  }
 ]

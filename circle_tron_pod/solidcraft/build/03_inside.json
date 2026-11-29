@@ -1,0 +1,892 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "24 mm",
+   "width": "0.8 mm",
+   "height": "1 mm",
+   "center": [
+    "0 mm",
+    "10.8 mm",
+    "floor_t + 0.5 mm"
+   ],
+   "operation": "join",
+   "name": "Battery rib (long side)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "4.7 mm",
+   "width": "0.8 mm",
+   "height": "1 mm",
+   "center": [
+    "9.65 mm",
+    "-10.8 mm",
+    "floor_t + 0.5 mm"
+   ],
+   "operation": "join",
+   "name": "Battery rib (PCM side, +x)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "4.7 mm",
+   "width": "0.8 mm",
+   "height": "1 mm",
+   "center": [
+    "-9.65 mm",
+    "-10.8 mm",
+    "floor_t + 0.5 mm"
+   ],
+   "operation": "join",
+   "name": "Battery rib (PCM side, -x)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "snap_r",
+   "center": [
+    "(r_tongue - snap_r + snap_proud)*cos(30 deg)",
+    "(r_tongue - snap_r + snap_proud)*sin(30 deg)",
+    "((wall_top + tongue_top)/2)"
+   ],
+   "operation": "join",
+   "targets": [
+    "Base"
+   ],
+   "name": "Snap bump 1"
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "snap_r",
+   "center": [
+    "(r_tongue - snap_r + snap_proud)*cos(150 deg)",
+    "(r_tongue - snap_r + snap_proud)*sin(150 deg)",
+    "((wall_top + tongue_top)/2)"
+   ],
+   "operation": "join",
+   "targets": [
+    "Base"
+   ],
+   "name": "Snap bump 2"
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "snap_r",
+   "center": [
+    "(r_tongue - snap_r + snap_proud)*cos(210 deg)",
+    "(r_tongue - snap_r + snap_proud)*sin(210 deg)",
+    "((wall_top + tongue_top)/2)"
+   ],
+   "operation": "join",
+   "targets": [
+    "Base"
+   ],
+   "name": "Snap bump 3"
+  }
+ },
+ {
+  "command": "solid.sphere",
+  "params": {
+   "radius": "snap_r",
+   "center": [
+    "(r_tongue - snap_r + snap_proud)*cos(330 deg)",
+    "(r_tongue - snap_r + snap_proud)*sin(330 deg)",
+    "((wall_top + tongue_top)/2)"
+   ],
+   "operation": "join",
+   "targets": [
+    "Base"
+   ],
+   "name": "Snap bump 4"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "microSD ramp",
+   "offset": "floor_t"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(sd_slot_w/2 + 1 mm)",
+     "-10.4 mm"
+    ],
+    [
+     "-(sd_slot_w/2 + 1 mm)",
+     "-10.4 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(sd_slot_w/2 + 1 mm)",
+     "-10.4 mm"
+    ],
+    [
+     "-(sd_slot_w/2 + 1 mm)",
+     "-sqrt((r_in + 0.1 mm)^2 - (sd_slot_w/2 + 1 mm)^2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(sd_slot_w/2 + 1 mm)",
+     "-sqrt((r_in + 0.1 mm)^2 - (sd_slot_w/2 + 1 mm)^2)"
+    ],
+    [
+     "(sd_slot_w/2 + 1 mm)",
+     "-10.4 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "0 mm",
+    "0 mm"
+   ],
+   "start": "l2.end",
+   "end": "l3.start"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "sd_z - floor_t",
+   "operation": "join",
+   "name": "microSD ramp",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "sd_slot_w",
+   "width": "2*(r_out - r_in) + 2 mm",
+   "height": "sd_slot_h",
+   "center": [
+    "0 mm",
+    "-r_out",
+    "sd_z - 0.05 mm + sd_slot_h/2"
+   ],
+   "operation": "cut",
+   "name": "microSD slot",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "microSD mouth (slot end)",
+   "offset": "-(r_out - sd_flare)"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "0 mm - ((sd_slot_w)/2 - (sd_slot_h)/2)",
+     "-(sd_z - 0.05 mm + sd_slot_h/2) + ((sd_slot_h)/2)"
+    ],
+    [
+     "0 mm + ((sd_slot_w)/2 - (sd_slot_h)/2)",
+     "-(sd_z - 0.05 mm + sd_slot_h/2) + ((sd_slot_h)/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "0 mm + ((sd_slot_w)/2 - (sd_slot_h)/2)",
+     "-(sd_z - 0.05 mm + sd_slot_h/2) - ((sd_slot_h)/2)"
+    ],
+    [
+     "0 mm - ((sd_slot_w)/2 - (sd_slot_h)/2)",
+     "-(sd_z - 0.05 mm + sd_slot_h/2) - ((sd_slot_h)/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "0 mm + ((sd_slot_w)/2 - (sd_slot_h)/2)",
+    "-(sd_z - 0.05 mm + sd_slot_h/2)"
+   ],
+   "start": "l1.end",
+   "end": "l2.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "0 mm - ((sd_slot_w)/2 - (sd_slot_h)/2)",
+    "-(sd_z - 0.05 mm + sd_slot_h/2)"
+   ],
+   "start": "l2.end",
+   "end": "l1.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "microSD mouth (outside)",
+   "offset": "-(r_out - sd_flare) - sd_flare - 1 mm"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "0 mm - ((sd_slot_w + 2*(sd_flare + 1 mm))/2 - (sd_slot_h + 2*(sd_flare + 1 mm))/2)",
+     "-(sd_z - 0.05 mm + sd_slot_h/2) + ((sd_slot_h + 2*(sd_flare + 1 mm))/2)"
+    ],
+    [
+     "0 mm + ((sd_slot_w + 2*(sd_flare + 1 mm))/2 - (sd_slot_h + 2*(sd_flare + 1 mm))/2)",
+     "-(sd_z - 0.05 mm + sd_slot_h/2) + ((sd_slot_h + 2*(sd_flare + 1 mm))/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "0 mm + ((sd_slot_w + 2*(sd_flare + 1 mm))/2 - (sd_slot_h + 2*(sd_flare + 1 mm))/2)",
+     "-(sd_z - 0.05 mm + sd_slot_h/2) - ((sd_slot_h + 2*(sd_flare + 1 mm))/2)"
+    ],
+    [
+     "0 mm - ((sd_slot_w + 2*(sd_flare + 1 mm))/2 - (sd_slot_h + 2*(sd_flare + 1 mm))/2)",
+     "-(sd_z - 0.05 mm + sd_slot_h/2) - ((sd_slot_h + 2*(sd_flare + 1 mm))/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "0 mm + ((sd_slot_w + 2*(sd_flare + 1 mm))/2 - (sd_slot_h + 2*(sd_flare + 1 mm))/2)",
+    "-(sd_z - 0.05 mm + sd_slot_h/2)"
+   ],
+   "start": "l1.end",
+   "end": "l2.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "0 mm - ((sd_slot_w + 2*(sd_flare + 1 mm))/2 - (sd_slot_h + 2*(sd_flare + 1 mm))/2)",
+    "-(sd_z - 0.05 mm + sd_slot_h/2)"
+   ],
+   "start": "l2.end",
+   "end": "l1.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.loft",
+  "params": {
+   "sections": [
+    {
+     "sketch": "microSD mouth (slot end)"
+    },
+    {
+     "sketch": "microSD mouth (outside)"
+    }
+   ],
+   "operation": "cut",
+   "targets": [
+    "Base"
+   ],
+   "name": "microSD mouth"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "USB opening",
+   "offset": "r_in - 2 mm"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "0 mm - ((usb_w)/2 - (usb_h)/2)",
+     "-(usb_notch_z + 1.65 mm) + ((usb_h)/2)"
+    ],
+    [
+     "0 mm + ((usb_w)/2 - (usb_h)/2)",
+     "-(usb_notch_z + 1.65 mm) + ((usb_h)/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "0 mm + ((usb_w)/2 - (usb_h)/2)",
+     "-(usb_notch_z + 1.65 mm) - ((usb_h)/2)"
+    ],
+    [
+     "0 mm - ((usb_w)/2 - (usb_h)/2)",
+     "-(usb_notch_z + 1.65 mm) - ((usb_h)/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "0 mm + ((usb_w)/2 - (usb_h)/2)",
+    "-(usb_notch_z + 1.65 mm)"
+   ],
+   "start": "l1.end",
+   "end": "l2.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "0 mm - ((usb_w)/2 - (usb_h)/2)",
+    "-(usb_notch_z + 1.65 mm)"
+   ],
+   "start": "l2.end",
+   "end": "l1.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "8 mm",
+   "operation": "cut",
+   "name": "USB opening",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Speaker duct notch",
+   "offset": "ceil_z - spk_front + spk_seat - duct_floor - 0.1 mm"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(spk_port_w/2 + 1 mm)",
+     "-r_out + 4 mm"
+    ],
+    [
+     "-(spk_port_w/2 + 1 mm)",
+     "-r_out + 4 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(spk_port_w/2 + 1 mm)",
+     "-r_out + 4 mm"
+    ],
+    [
+     "-(spk_port_w/2 + 1 mm)",
+     "-sqrt((plenum_r1 + 0.1 mm)^2 - (spk_port_w/2 + 1 mm)^2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(spk_port_w/2 + 1 mm)",
+     "-sqrt((plenum_r1 + 0.1 mm)^2 - (spk_port_w/2 + 1 mm)^2)"
+    ],
+    [
+     "(spk_port_w/2 + 1 mm)",
+     "-r_out + 4 mm"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "0 mm",
+    "0 mm"
+   ],
+   "start": "l2.end",
+   "end": "l3.start"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "z_top - ceil_z + spk_front - spk_seat + duct_floor + 1.1 mm",
+   "operation": "cut",
+   "name": "Speaker duct notch",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Grille recess",
+   "offset": "-r_out - 2 mm"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "spk_cx - ((grille_l)/2 - (grille_h)/2)",
+     "-grille_zc + ((grille_h)/2)"
+    ],
+    [
+     "spk_cx + ((grille_l)/2 - (grille_h)/2)",
+     "-grille_zc + ((grille_h)/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "spk_cx + ((grille_l)/2 - (grille_h)/2)",
+     "-grille_zc - ((grille_h)/2)"
+    ],
+    [
+     "spk_cx - ((grille_l)/2 - (grille_h)/2)",
+     "-grille_zc - ((grille_h)/2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "spk_cx + ((grille_l)/2 - (grille_h)/2)",
+    "-grille_zc"
+   ],
+   "start": "l1.end",
+   "end": "l2.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "spk_cx - ((grille_l)/2 - (grille_h)/2)",
+    "-grille_zc"
+   ],
+   "start": "l2.end",
+   "end": "l1.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "4 mm",
+   "operation": "new",
+   "name": "Grille recess tool",
+   "body_name": "Grille recess tool"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "radius": "r_out - grille_recess",
+   "height": "30 mm",
+   "operation": "new",
+   "body_name": "Grille recess limit",
+   "name": "Grille recess limit"
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Grille recess tool",
+   "tools": [
+    "Grille recess limit"
+   ],
+   "operation": "cut",
+   "name": "Grille recess depth"
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Base",
+   "tools": [
+    "Grille recess tool"
+   ],
+   "operation": "cut",
+   "name": "Grille recess"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Grille holes",
+   "offset": "-plenum_r0 - 0.3 mm"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx - 3.12500 mm",
+    "-(grille_zc - 0.54127 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx - 1.87500 mm",
+    "-(grille_zc - 0.54127 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx - 0.62500 mm",
+    "-(grille_zc - 0.54127 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx + 0.62500 mm",
+    "-(grille_zc - 0.54127 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx + 1.87500 mm",
+    "-(grille_zc - 0.54127 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx + 3.12500 mm",
+    "-(grille_zc - 0.54127 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx - 3.75000 mm",
+    "-(grille_zc + 0.54127 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx - 2.50000 mm",
+    "-(grille_zc + 0.54127 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx - 1.25000 mm",
+    "-(grille_zc + 0.54127 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx",
+    "-(grille_zc + 0.54127 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx + 1.25000 mm",
+    "-(grille_zc + 0.54127 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx + 2.50000 mm",
+    "-(grille_zc + 0.54127 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.circle.center",
+  "params": {
+   "center": [
+    "spk_cx + 3.75000 mm",
+    "-(grille_zc + 0.54127 mm)"
+   ],
+   "radius": "grille_d/2"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "4 mm",
+   "operation": "cut",
+   "name": "Grille holes",
+   "targets": [
+    "Base"
+   ],
+   "direction": "negative"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "name": "Grille air pocket",
+   "offset": "grille_zc - grille_h/2 + 0.1 mm"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "(spk_port_w/2)",
+     "-sqrt(plenum_r0^2 - (spk_port_w/2)^2)"
+    ],
+    [
+     "(spk_port_w/2)",
+     "-sqrt(plenum_r1^2 - (spk_port_w/2)^2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(spk_port_w/2)",
+     "-sqrt(plenum_r1^2 - (spk_port_w/2)^2)"
+    ],
+    [
+     "-(spk_port_w/2)",
+     "-sqrt(plenum_r0^2 - (spk_port_w/2)^2)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "0 mm",
+    "0 mm"
+   ],
+   "start": "l1.end",
+   "end": "l2.start",
+   "clockwise": true
+  }
+ },
+ {
+  "command": "sketch.arc.center_point",
+  "params": {
+   "center": [
+    "0 mm",
+    "0 mm"
+   ],
+   "start": "l2.end",
+   "end": "l1.start"
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "ceil_z - spk_front + spk_seat - duct_floor + 0.2 mm - (grille_zc - grille_h/2 + 0.1 mm)",
+   "operation": "cut",
+   "name": "Grille air pocket",
+   "targets": [
+    "Base"
+   ]
+  }
+ }
+]

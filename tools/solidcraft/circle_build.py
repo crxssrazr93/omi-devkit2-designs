@@ -837,7 +837,8 @@ def sector(s, r0, r1, a0, a1):
 def stage_pod():
     """Bayonet: three lugs on the case side (45 degree underside, prints without support), and
     two rings with matching L slots: in from the ring top at the entry, then a 20 degree turn into
-    a pocket with a small click bump. The rings print upside down (front face on the bed)."""
+    a pocket with a small click (a bump on the roof for the smooth pod, a rib on the outer wall for
+    the others). The rings print upside down (front face on the bed)."""
     c = []
     RINGS = ["Pendant ring", "Wrist ring"] if SMOOTH else ["Pendant ring", "Wrist ring", "Clip ring"]
     # lugs: flat blocks from inside the wall to lug_p proud, the bottom outer edge chamfered 45 deg
@@ -1078,14 +1079,25 @@ def bayonet(RINGS):
         sector(s, r0, "ring_ri + lug_p + 0.15 mm" if SMOOTH else r1, a + TURN - half, a + TURN + half)
     s.finish()
     c.append(ext("Bayonet entries", "ring_z1 - lug_z0 + 1 mm", "cut", RINGS))
-    # click: a bump on each pocket roof, `click` into the lug's path, that the lug rides over just
-    # before it locks (it prints standing up, as the ring is printed upside down)
     for name in RINGS:
         for i, a in enumerate(LUGS):
             ca, sa = math.cos(math.radians(a + math.copysign(7, TURN))), math.sin(math.radians(a + math.copysign(7, TURN)))
-            c.append(cmd("solid.sphere", radius="0.4 mm", operation="join", targets=[name],
-                         center=[f"(ring_ri + 0.5 mm)*{ca:.6f}", f"(ring_ri + 0.5 mm)*{sa:.6f}",
-                                 "lug_z1 + 0.4 mm - click"], name=f"{name} click {i + 1}"))
+            if SMOOTH:
+                # click: a bump on each pocket roof, `click` into the lug's path, that the lug rides over just
+                # before it locks (it prints standing up, as the ring is printed upside down)
+                c.append(cmd("solid.sphere", radius="0.4 mm", operation="join", targets=[name],
+                             center=[f"(ring_ri + 0.5 mm)*{ca:.6f}", f"(ring_ri + 0.5 mm)*{sa:.6f}",
+                                     "lug_z1 + 0.4 mm - click"], name=f"{name} click {i + 1}"))
+            else:
+                # click: a round rib (r 0.8) standing up the pocket's outer wall, reaching `click` inside the
+                # lug's outer face, that the lug pushes past just before it locks; the whole ring gives a
+                # little (outwards at the three ribs). A bump on the roof could not click: the pod has
+                # 0.2 mm of play front to back in the pockets and just moves away from it, and 0.2 mm
+                # layers round it off. Side to side there is no such play, and the rib prints as walls.
+                rc = "(ring_ri - ring_fit + lug_p - click + 0.8 mm)"
+                c.append(cmd("solid.cylinder", radius="0.8 mm", height="lug_z1 - lug_z0 + 0.6 mm",
+                             base=[f"{rc}*{ca:.6f}", f"{rc}*{sa:.6f}", "lug_z0 - 0.3 mm"], axis="Z",
+                             operation="join", targets=[name], name=f"{name} click {i + 1}"))
     return c
 
 

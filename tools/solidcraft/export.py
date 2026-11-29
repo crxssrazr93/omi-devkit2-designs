@@ -20,7 +20,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LOW_FIT = "0.25 mm"
 INLAY = "Lid inlay*"          # every body whose name starts "Lid inlay"
-FLIP = ("lid_high_tolerance", "lid_low_tolerance", "lid_inlay", "ring_pendant", "ring_wrist")   # STL turned over (OWN designs)
+FLIP = ("lid_high_tolerance", "lid_low_tolerance", "lid_inlay", "ring_pendant", "ring_wrist", "ring_clip")   # STL turned over (OWN designs)
 
 # design folder -> (design file, parts); a part is (file name, bodies, low tolerance run?)
 OWN = [("base", ["Base"], False), ("lid_high_tolerance", ["Lid"], False), ("lid_low_tolerance", ["Lid"], True),
@@ -28,13 +28,15 @@ OWN = [("base", ["Base"], False), ("lid_high_tolerance", ["Lid"], False), ("lid_
 TRI = [("base", ["Base"], False), ("lid_high_tolerance", ["Lid (high tolerance)", "Mic insert"], False),
        ("lid_low_tolerance", ["Lid (low tolerance)", "Mic insert"], False), ("lid_inlay", [INLAY], False),
        ("speaker_seal", ["Speaker seal"], False)]
+POD = [("ring_pendant", ["Pendant ring"], False), ("ring_wrist", ["Wrist ring"], False),
+       ("ring_clip", ["Clip ring"], False), ("clip", ["Clip"], False)]
 DESIGNS = {
     "triangle": ("triangle/solidcraft/triangle.sc", TRI),
     "triangle_tron": ("triangle_tron/solidcraft/triangle_tron.sc", TRI),
     "circle": ("circle/solidcraft/circle.sc", OWN),
     "circle_tron": ("circle_tron/solidcraft/circle_tron.sc", OWN),
-    "circle_pod": ("circle_pod/solidcraft/circle_pod.sc", OWN + [("ring_pendant", ["Pendant ring"], False),
-                                                             ("ring_wrist", ["Wrist ring"], False)]),
+    "circle_pod": ("circle_pod/solidcraft/circle_pod.sc", OWN + POD),
+    "circle_tron_pod": ("circle_tron_pod/solidcraft/circle_tron_pod.sc", OWN + POD),
     "rectangle": ("rectangle/solidcraft/rectangle.sc", OWN + [("sd_door", ["SD door"], False)]),
     "rectangle_502040": ("rectangle_502040/solidcraft/rectangle_502040.sc", OWN + [("sd_door", ["SD door"], False)]),
 }
@@ -50,6 +52,19 @@ def flip_stl(path):
         v = list(struct.unpack_from("<12f", data, o))
         for k in range(0, 12, 3):
             v[k + 1], v[k + 2] = -v[k + 1], -v[k + 2]
+        struct.pack_into("<12f", data, o, *v)
+    open(path, "wb").write(data)
+
+
+def side_stl(path):
+    """Turn a binary STL 90 degrees about y, (x, y, z) -> (z, y, -x), so the clip lies on its side."""
+    data = bytearray(open(path, "rb").read())
+    n = struct.unpack_from("<I", data, 80)[0]
+    for i in range(n):
+        o = 84 + 50 * i
+        v = list(struct.unpack_from("<12f", data, o))
+        for k in range(0, 12, 3):
+            v[k], v[k + 2] = v[k + 2], -v[k]
         struct.pack_into("<12f", data, o, *v)
     open(path, "wb").write(data)
 
@@ -87,9 +102,13 @@ def export(design, out_dir, tmp):
         script = os.path.join(tmp, f"{design}_{int(low)}.json")
         json.dump(cmds, open(script, "w"), indent=1)
         cli("run", script, "--in", sc, "--quiet", *(["--param", f"fit={LOW_FIT}"] if low else []))
+    files = [p[0] for p in parts]
     if parts is not TRI:
         for fname in FLIP:
-            flip_stl(os.path.join(out_dir, fname + ".stl"))
+            if fname in files:
+                flip_stl(os.path.join(out_dir, fname + ".stl"))
+    if "clip" in files:
+        side_stl(os.path.join(out_dir, "clip.stl"))
     print(f"{design}: {len(parts)} parts -> {os.path.relpath(out_dir, ROOT)}")
 
 

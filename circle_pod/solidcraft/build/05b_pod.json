@@ -525,6 +525,151 @@
  {
   "command": "sketch.create",
   "params": {
+   "plane": "XZ",
+   "name": "Clip ring profile"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri + 0.4 mm",
+     "-ring_z0"
+    ],
+    [
+     "ring_ro - 0.4 mm",
+     "-ring_z0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ro - 0.4 mm",
+     "-ring_z0"
+    ],
+    [
+     "ring_ro",
+     "-(ring_z0 + 0.4 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ro",
+     "-(ring_z0 + 0.4 mm)"
+    ],
+    [
+     "ring_ro",
+     "-(ring_z1 - 0.4 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ro",
+     "-(ring_z1 - 0.4 mm)"
+    ],
+    [
+     "ring_ro - 0.4 mm",
+     "-ring_z1"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ro - 0.4 mm",
+     "-ring_z1"
+    ],
+    [
+     "ring_ri + 0.4 mm",
+     "-ring_z1"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri + 0.4 mm",
+     "-ring_z1"
+    ],
+    [
+     "ring_ri",
+     "-(ring_z1 - 0.4 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri",
+     "-(ring_z1 - 0.4 mm)"
+    ],
+    [
+     "ring_ri",
+     "-(ring_z0 + 0.4 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "ring_ri",
+     "-(ring_z0 + 0.4 mm)"
+    ],
+    [
+     "ring_ri + 0.4 mm",
+     "-ring_z0"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "Z",
+   "angle": "360 deg",
+   "operation": "new",
+   "name": "Clip ring",
+   "body_name": "Clip ring"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
    "plane": "XY",
    "name": "Ring tab outline",
    "offset": "ring_z1 - tab_t"
@@ -760,6 +905,274 @@
   }
  },
  {
+  "command": "solid.box",
+  "params": {
+   "length": "2 mm",
+   "width": "clip_w + 0.4 mm",
+   "height": "ring_z1 - ring_z0 + 2 mm",
+   "center": [
+    "-(ring_ro - 0.5 mm) - 1 mm",
+    "0 mm",
+    "(ring_z0 + ring_z1)/2"
+   ],
+   "operation": "cut",
+   "name": "Clip flat",
+   "targets": [
+    "Clip ring"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "name": "Clip profile",
+   "offset": "-clip_w/2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(ring_ro + 1.65 mm)",
+     "-(ring_z1 + 1.35 mm)"
+    ],
+    [
+     "-(ring_ri + 0.65 mm)",
+     "-(ring_z1 + 1.35 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(ring_ri + 0.65 mm)",
+     "-(ring_z1 + 1.35 mm)"
+    ],
+    [
+     "-(ring_ri + 0.65 mm)",
+     "-(ring_z1 + 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(ring_ri + 0.65 mm)",
+     "-(ring_z1 + 0.15 mm)"
+    ],
+    [
+     "-(ring_ro - 0.35 mm)",
+     "-(ring_z1 + 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(ring_ro - 0.35 mm)",
+     "-(ring_z1 + 0.15 mm)"
+    ],
+    [
+     "-(ring_ro - 0.35 mm)",
+     "-(ring_z0 - 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(ring_ro - 0.35 mm)",
+     "-(ring_z0 - 0.15 mm)"
+    ],
+    [
+     "-(ring_ri + 0.65 mm)",
+     "-(ring_z0 - 0.15 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(ring_ri + 0.65 mm)",
+     "-(ring_z0 - 0.15 mm)"
+    ],
+    [
+     "-(ring_ri + 0.65 mm)",
+     "-(ring_z0 - 1.35 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(ring_ri + 0.65 mm)",
+     "-(ring_z0 - 1.35 mm)"
+    ],
+    [
+     "-(ring_ro - 0.35 mm)",
+     "-(ring_z0 - 1.35 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(ring_ro - 0.35 mm)",
+     "-(ring_z0 - 1.35 mm)"
+    ],
+    [
+     "-(ring_ro - 0.35 mm)",
+     "-(2 mm - clip_gap)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(ring_ro - 0.35 mm)",
+     "-(2 mm - clip_gap)"
+    ],
+    [
+     "-((ring_ro - 0.35 mm) - 2 mm)",
+     "-(-clip_gap)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-((ring_ro - 0.35 mm) - 2 mm)",
+     "-(-clip_gap)"
+    ],
+    [
+     "clip_len - 4 mm",
+     "-(-clip_gap)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "clip_len - 4 mm",
+     "-(-clip_gap)"
+    ],
+    [
+     "clip_len",
+     "-(-(clip_gap + 0.9 mm))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "clip_len",
+     "-(-(clip_gap + 0.9 mm))"
+    ],
+    [
+     "clip_len",
+     "-(-(clip_gap + 0.9 mm + clip_t))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "clip_len",
+     "-(-(clip_gap + 0.9 mm + clip_t))"
+    ],
+    [
+     "clip_len - 4 mm",
+     "-(-(clip_gap + clip_t))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "clip_len - 4 mm",
+     "-(-(clip_gap + clip_t))"
+    ],
+    [
+     "-(ring_ro + 1.65 mm)",
+     "-(-(clip_gap + clip_t))"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     "-(ring_ro + 1.65 mm)",
+     "-(-(clip_gap + clip_t))"
+    ],
+    [
+     "-(ring_ro + 1.65 mm)",
+     "-(ring_z1 + 1.35 mm)"
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "clip_w",
+   "operation": "new",
+   "name": "Clip",
+   "body_name": "Clip"
+  }
+ },
+ {
   "command": "sketch.create",
   "params": {
    "plane": "XZ",
@@ -904,7 +1317,19 @@
     "Bayonet pocket 1"
    ],
    "operation": "cut",
-   "name": "Bayonet pocket 1 (wrist)"
+   "name": "Bayonet pocket 1 (wrist)",
+   "keep_tools": true
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Clip ring",
+   "tools": [
+    "Bayonet pocket 1"
+   ],
+   "operation": "cut",
+   "name": "Bayonet pocket 1 (clip)"
   }
  },
  {
@@ -1052,7 +1477,19 @@
     "Bayonet pocket 2"
    ],
    "operation": "cut",
-   "name": "Bayonet pocket 2 (wrist)"
+   "name": "Bayonet pocket 2 (wrist)",
+   "keep_tools": true
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Clip ring",
+   "tools": [
+    "Bayonet pocket 2"
+   ],
+   "operation": "cut",
+   "name": "Bayonet pocket 2 (clip)"
   }
  },
  {
@@ -1200,7 +1637,19 @@
     "Bayonet pocket 3"
    ],
    "operation": "cut",
-   "name": "Bayonet pocket 3 (wrist)"
+   "name": "Bayonet pocket 3 (wrist)",
+   "keep_tools": true
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "Clip ring",
+   "tools": [
+    "Bayonet pocket 3"
+   ],
+   "operation": "cut",
+   "name": "Bayonet pocket 3 (clip)"
   }
  },
  {
@@ -1419,104 +1868,171 @@
    "name": "Bayonet entries",
    "targets": [
     "Pendant ring",
-    "Wrist ring"
+    "Wrist ring",
+    "Clip ring"
    ]
   }
  },
  {
-  "command": "solid.sphere",
+  "command": "solid.cylinder",
   "params": {
-   "radius": "0.4 mm",
+   "radius": "0.8 mm",
+   "height": "lug_z1 - lug_z0 + 0.6 mm",
+   "base": [
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*0.920505",
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*-0.390731",
+    "lug_z0 - 0.3 mm"
+   ],
+   "axis": "Z",
    "operation": "join",
    "targets": [
     "Pendant ring"
-   ],
-   "center": [
-    "(ring_ri + 0.5 mm)*0.920505",
-    "(ring_ri + 0.5 mm)*-0.390731",
-    "lug_z1 + 0.4 mm - click"
    ],
    "name": "Pendant ring click 1"
   }
  },
  {
-  "command": "solid.sphere",
+  "command": "solid.cylinder",
   "params": {
-   "radius": "0.4 mm",
+   "radius": "0.8 mm",
+   "height": "lug_z1 - lug_z0 + 0.6 mm",
+   "base": [
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*-0.121869",
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*0.992546",
+    "lug_z0 - 0.3 mm"
+   ],
+   "axis": "Z",
    "operation": "join",
    "targets": [
     "Pendant ring"
-   ],
-   "center": [
-    "(ring_ri + 0.5 mm)*-0.121869",
-    "(ring_ri + 0.5 mm)*0.992546",
-    "lug_z1 + 0.4 mm - click"
    ],
    "name": "Pendant ring click 2"
   }
  },
  {
-  "command": "solid.sphere",
+  "command": "solid.cylinder",
   "params": {
-   "radius": "0.4 mm",
+   "radius": "0.8 mm",
+   "height": "lug_z1 - lug_z0 + 0.6 mm",
+   "base": [
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*-0.798636",
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*-0.601815",
+    "lug_z0 - 0.3 mm"
+   ],
+   "axis": "Z",
    "operation": "join",
    "targets": [
     "Pendant ring"
-   ],
-   "center": [
-    "(ring_ri + 0.5 mm)*-0.798636",
-    "(ring_ri + 0.5 mm)*-0.601815",
-    "lug_z1 + 0.4 mm - click"
    ],
    "name": "Pendant ring click 3"
   }
  },
  {
-  "command": "solid.sphere",
+  "command": "solid.cylinder",
   "params": {
-   "radius": "0.4 mm",
+   "radius": "0.8 mm",
+   "height": "lug_z1 - lug_z0 + 0.6 mm",
+   "base": [
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*0.920505",
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*-0.390731",
+    "lug_z0 - 0.3 mm"
+   ],
+   "axis": "Z",
    "operation": "join",
    "targets": [
     "Wrist ring"
-   ],
-   "center": [
-    "(ring_ri + 0.5 mm)*0.920505",
-    "(ring_ri + 0.5 mm)*-0.390731",
-    "lug_z1 + 0.4 mm - click"
    ],
    "name": "Wrist ring click 1"
   }
  },
  {
-  "command": "solid.sphere",
+  "command": "solid.cylinder",
   "params": {
-   "radius": "0.4 mm",
+   "radius": "0.8 mm",
+   "height": "lug_z1 - lug_z0 + 0.6 mm",
+   "base": [
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*-0.121869",
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*0.992546",
+    "lug_z0 - 0.3 mm"
+   ],
+   "axis": "Z",
    "operation": "join",
    "targets": [
     "Wrist ring"
-   ],
-   "center": [
-    "(ring_ri + 0.5 mm)*-0.121869",
-    "(ring_ri + 0.5 mm)*0.992546",
-    "lug_z1 + 0.4 mm - click"
    ],
    "name": "Wrist ring click 2"
   }
  },
  {
-  "command": "solid.sphere",
+  "command": "solid.cylinder",
   "params": {
-   "radius": "0.4 mm",
+   "radius": "0.8 mm",
+   "height": "lug_z1 - lug_z0 + 0.6 mm",
+   "base": [
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*-0.798636",
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*-0.601815",
+    "lug_z0 - 0.3 mm"
+   ],
+   "axis": "Z",
    "operation": "join",
    "targets": [
     "Wrist ring"
    ],
-   "center": [
-    "(ring_ri + 0.5 mm)*-0.798636",
-    "(ring_ri + 0.5 mm)*-0.601815",
-    "lug_z1 + 0.4 mm - click"
-   ],
    "name": "Wrist ring click 3"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "radius": "0.8 mm",
+   "height": "lug_z1 - lug_z0 + 0.6 mm",
+   "base": [
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*0.920505",
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*-0.390731",
+    "lug_z0 - 0.3 mm"
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "targets": [
+    "Clip ring"
+   ],
+   "name": "Clip ring click 1"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "radius": "0.8 mm",
+   "height": "lug_z1 - lug_z0 + 0.6 mm",
+   "base": [
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*-0.121869",
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*0.992546",
+    "lug_z0 - 0.3 mm"
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "targets": [
+    "Clip ring"
+   ],
+   "name": "Clip ring click 2"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "radius": "0.8 mm",
+   "height": "lug_z1 - lug_z0 + 0.6 mm",
+   "base": [
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*-0.798636",
+    "(ring_ri - ring_fit + lug_p - click + 0.8 mm)*-0.601815",
+    "lug_z0 - 0.3 mm"
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "targets": [
+    "Clip ring"
+   ],
+   "name": "Clip ring click 3"
   }
  }
 ]
