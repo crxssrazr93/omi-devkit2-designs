@@ -43,6 +43,94 @@ def srgb(c):
     return tuple(((x + 0.055) / 1.055) ** 2.4 if x > 0.04045 else x / 12.92 for x in c)
 
 
+def strap_mesh(name, path, x, half_w, half_t):
+    """A flat band: the closed path (y, z) in a plane x = const, half_w wide (along x), 2 * half_t thick."""
+    import bmesh
+    n = len(path)
+    verts, faces = [], []
+    for i in range(n):
+        (y0, z0), (y1, z1) = path[i - 1], path[(i + 1) % n]
+        ty, tz = y1 - y0, z1 - z0
+        ln = math.hypot(ty, tz) or 1.0
+        ny, nz = -tz / ln, ty / ln
+        y, z = path[i]
+        for sx, st in ((-1, 1), (1, 1), (1, -1), (-1, -1)):
+            verts.append((x + sx * half_w, y + st * half_t * ny, z + st * half_t * nz))
+    for i in range(n):
+        a, b = 4 * i, 4 * ((i + 1) % n)
+        for j in range(4):
+            faces.append((a + j, a + (j + 1) % 4, b + (j + 1) % 4, b + j))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def lineup(spec_l, shown, base_name, k):
+    """The lineup: each piece (pendant frame, pod, watch frame) set down on the floor (z = 0), a NATO
+    strap through the watch frame's loops and round behind it like a wrist, a cord through the pendant's
+    loop. The pieces stand as previews.lineup() put them: centres at x = LINEUP_X, z = 40 mm, faces to
+    -y; the loops' through points 30.4 mm from the centre, 4.3 mm (watch) and 3.45 mm (pendant) behind it."""
+    from mathutils import Matrix
+    groups = {key: [o for o in shown if base_name(o) in set(names)] for key, names in spec_l["groups"].items()}
+    nylon = material("Strap", (0.022, 0.022, 0.026), 0.85)
+    p = nylon.node_tree.nodes["Principled BSDF"]
+    p.inputs["Sheen Weight"].default_value = 0.4
+    xw = spec_l["x"][spec_l["watch"]]
+    # the strap: a 36 mm circle round the back through both loops, and straight behind the pod's back
+    yl, zl, rho = 4.3, 30.4, 36.0
+    yc = yl + math.sqrt(rho * rho - zl * zl)
+    t0 = math.atan2(zl, yl - yc)
+    path = [(yc + rho * math.cos(t0 - (2 * t0) * i / 80), 40 + rho * math.sin(t0 - (2 * t0) * i / 80)) for i in range(81)]
+    path += [(7.9, 40 - 24.0 + 48.0 * i / 12) for i in range(13)]
+    band = strap_mesh("NATO strap", [(y * k, z * k) for y, z in path], xw * k, 10.0 * k, 0.65 * k)
+    band.data.materials.append(nylon)
+    for poly in band.data.polygons:
+        poly.use_smooth = True
+    groups[spec_l["watch"]].append(band)
+    bpy.context.view_layer.update()
+    drop = {}
+    for key, objs in groups.items():
+        z0 = min((o.matrix_world @ Vector(c)).z for o in objs for c in o.bound_box)
+        drop[key] = -z0
+        for o in objs:
+            o.matrix_world = Matrix.Translation((0, 0, -z0)) @ o.matrix_world
+    bpy.context.view_layer.update()
+    # the cord (added to the pendant's group): down in front of the loop's bar, through the loop, up behind it
+    xp, dz = spec_l["x"][spec_l["pendant"]] * k, drop[spec_l["pendant"]]
+    yh, zh = 3.45, 40 + 30.4
+    pts = [(-2.9, 160), (-2.9, 40), (-2.7, 34), (-1.9, 31.2), (0, 30.2), (1.9, 31.2), (2.7, 34), (2.9, 40), (2.9, 160)]
+    cu = bpy.data.curves.new("Cord", "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = 1.1 * k
+    cu.bevel_resolution = 6
+    cu.use_fill_caps = True
+    sp = cu.splines.new("NURBS")
+    sp.points.add(len(pts) - 1)
+    for pt, (dy, dzz) in zip(sp.points, pts):
+        pt.co = (xp, (yh + dy) * k, (zh - 30.4 + dzz) * k + dz, 1)
+    sp.order_u = 3
+    sp.use_endpoint_u = True
+    cord = bpy.data.objects.new("Cord", cu)
+    bpy.context.scene.collection.objects.link(cord)
+    cord.data.materials.append(nylon)
+    groups[spec_l["pendant"]].append(cord)
+    # turn each piece 40 degrees about its own upright axis, so the strap's loop round the back shows
+    for key, objs in groups.items():
+        c = Vector((spec_l["x"][key] * k, 0, 0))
+        m = Matrix.Translation(c) @ Matrix.Rotation(math.radians(-40), 4, "Z") @ Matrix.Translation(-c)
+        for o in objs:
+            o.matrix_world = m @ o.matrix_world
+    bpy.context.view_layer.update()
+    return shown + [band]
+
+
 def render(shot, inverted):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
@@ -74,6 +162,8 @@ def render(shot, inverted):
         shown.append(o)
         if role == "case":
             mat = case
+        elif role == "frame":                   # the smooth pod's frames: white in both looks
+            mat = white
         elif role == "inlay":
             mat = inlay
         else:
@@ -101,7 +191,10 @@ def render(shot, inverted):
         print("roles shown", Counter(names.get(base_name(o)) for o in shown))
         print("unmatched", [o.name for o in meshes if names.get(base_name(o)) is None][:15])
         print("visible missing", sorted(visible - {base_name(o) for o in meshes})[:15])
-    pts = [o.matrix_world @ Vector(c) for o in shown for c in o.bound_box]
+    framed = shown
+    if shot.get("lineup"):
+        framed = lineup(shot["lineup"], shown, base_name, k)
+    pts = [o.matrix_world @ Vector(c) for o in framed for c in o.bound_box]
     lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
     hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
     size = (hi - lo).length
@@ -109,6 +202,8 @@ def render(shot, inverted):
     cam = shot["camera"]
     yaw, pitch = cam["yaw"], cam["pitch"]
     target = Vector(cam["target"]) * k
+    if shot.get("lineup"):                     # the pieces were set down: frame what is there
+        target = (lo + hi) / 2
     view = Vector((-math.sin(yaw) * math.cos(pitch), -math.cos(yaw) * math.cos(pitch), math.sin(pitch)))
 
     # white sweep under the parts, its back wall away from the camera
@@ -124,6 +219,8 @@ def render(shot, inverted):
     sweep.scale = (size * 14, size * 14, size * 14)
     sweep.location = (target.x, target.y, lo.z - size * 0.002)
     sweep.rotation_euler = (0, 0, math.atan2(-view.x, view.y) if abs(pitch) < 1.4 else 0)
+    if shot.get("lineup"):                     # low camera: the curved wall must be behind the pieces
+        sweep.rotation_euler.z += math.pi
     for poly in sweep.data.polygons:
         poly.use_smooth = True
     sweep.data.materials.append(material("Sweep", srgb((0.74, 0.75, 0.77)), 0.7))
@@ -156,6 +253,8 @@ def render(shot, inverted):
     if abs(pitch) > 1.4:                       # straight down: fit the parts themselves, with a margin
         height = max((hi.y - lo.y) * 1.12, (hi.x - lo.x) * 1.12 * h / w)
         target = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, target.z))
+    if shot.get("lineup"):                     # nearly front on: the row's width and height, with a margin
+        height = max((hi.z - lo.z) * 1.35, (hi.x - lo.x) * 1.15 * h / w)
     cd = bpy.data.cameras.new("Cam")
     cd.lens = 90
     cd.sensor_fit = "VERTICAL"

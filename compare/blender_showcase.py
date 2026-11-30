@@ -23,13 +23,14 @@ sys.path.insert(0, HERE)
 import previews as pv  # noqa: E402
 
 OUT = os.path.join(pv.SCENES, "blender")
-SHOTS = ("1_closed", "2_open", "3_exploded", "4_exploded_line", "5_exploded_shell", "6_top", "8_wrist", "9_clip")
+SHOTS = ("1_closed", "2_open", "3_exploded", "4_exploded_line", "5_exploded_shell", "6_top", "8_wrist", "9_clip",
+         "9_lineup")
 POD_DESIGNS = ("circle_pod", "circle_tron_pod")
 
 
 def roles(d):
     printed, inlay, other, elec, hide = pv.groups(d)
-    r = {n: "case" for n in printed + other}
+    r = {n: "frame" if n in pv.FRAMES else "case" for n in printed + other}     # the frames stay white
     r.update({n: "inlay" for n in inlay})
     r.update({b["name"]: "elec" for b in elec})
     return r, set(hide + other)
@@ -65,6 +66,10 @@ def export(names):
             shots.append({"name": name, "label": label, "glb": key + ".glb", "camera": cam, "wide": wide,
                           "visible": sorted(n for n in role if n not in hidden),
                           "inverted": d not in POD_DESIGNS})
+            if name == "9_lineup":                  # Blender sets each piece on the floor, adds a cord and a strap
+                own = pv.own_names(d)
+                shots[-1]["lineup"] = {"groups": pv.lineup_groups(d, own, pv.groups(d)[1]), "x": pv.LINEUP_X,
+                                       "pendant": pv.PF, "watch": pv.WF}
         json.dump({"design": d, "short": short, "roles": role, "shots": shots, "base_bbox": pv.bbox(d, ["Base"])},
                   open(os.path.join(folder, "shots.json"), "w"), indent=1)
         print(d, len(shots), "shots,", len(done), "scenes")

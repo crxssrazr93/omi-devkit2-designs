@@ -27,15 +27,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 FACE = sys.argv[1] if len(sys.argv) > 1 else "reactor"
 assert FACE in ("reactor", "tron", "plain")
-POD = "pod" in sys.argv[2:]
-SMOOTH = FACE == "plain"                  # the plain smooth pod: domed lid, rounded rings, no faceplate
+# the smooth pod: flat top plate with a rounded shoulder, boards end to end; `plain` is its stock lid,
+# `reactor smooth` and `tron smooth` put the arc reactor or Tron Legacy faceplate on the same lid
+SMOOTH = FACE == "plain" or "smooth" in sys.argv[2:]
+POD = "pod" in sys.argv[2:] or SMOOTH
 assert POD or not SMOOTH, "the plain face is made as a pod only: plain pod"
 # The smooth pod lays the boards end to end (XIAO with USB-C at +x, the Audio BFF face up beyond its
 # far end with the microSD edge at -x, the speaker beside them at -y) instead of folding the BFF under
 # the XIAO: 1.8 mm thinner, about 51 mm across, USB-C and microSD still centred on the wall.
 END = SMOOTH
-OUT = os.path.join(ROOT, {"reactor": "circle", "tron": "circle_tron", "plain": "circle_smooth"}[FACE]
-                   + ("_pod" if POD else ""), "solidcraft", "build")
+if SMOOTH:
+    OUT = os.path.join(ROOT, "circle_smooth_pod", "solidcraft", "build" if FACE == "plain" else "build_" + FACE)
+else:
+    OUT = os.path.join(ROOT, {"reactor": "circle", "tron": "circle_tron"}[FACE] + ("_pod" if POD else ""),
+                       "solidcraft", "build")
 
 
 def mm(v):
@@ -232,17 +237,23 @@ if END:
                    ("bff_x0", "xiao_x0 - 0.3 mm - 20.7 mm"),                      # BFF PCB's microSD end
                    ("led_y", "-5.7 mm"), ("led_x0", "xiao_x1 - 2.84 mm"), ("led_x1", "xiao_x1 - 0.68 mm"),
                    ("ledge_l", "1.5 mm"), ("ledge_w", "7 mm")]          # board end ledges
-if FACE == "reactor":
-    PARAMS += [("reactor_r", "15.8 mm"), ("core_r", "6.5 mm"), ("hole_ring_r", "1.9 mm")]
-elif SMOOTH:
+if SMOOTH:
     # dome: z = wall_top + dome_h * (1 - (r/r_out)^DOME_N)^(1/DOME_N), vertical where it meets the side
+    # (end to end: the flat top plate and its shoulder); face_r: the flat top's edge
     PARAMS += [("dome_h", "3.5 mm"), ("button_r", "11.3 mm"), ("button_groove_w", "0.7 mm"),
-               ("flex_r", "10.5 mm")]
-else:
-    PARAMS += [("tron_rim_in", "17.6 mm"), ("tron_inner_r", "11.3 mm"), ("tron_inner_w", "3 mm"),
-               ("tron_gap", "14 deg"), ("tron_rail_y", "9.8 mm"), ("tron_rail_w", "0.35 mm"),
-               ("tron_tick_l", "1.4 mm"), ("tron_tick_w", "0.8 mm"), ("tron_hole_rim", "1.3 mm"),
-               ("tron_reset_rim", "1.1 mm")]
+               ("flex_r", "10.5 mm")] + ([("face_r", "r_out - 1.5 mm")] if FACE != "plain" else [])
+# The faceplates. On the smooth pod's larger flat top (24.45 mm radius against 19.25) the art is the
+# circle's scaled by 1.27, the holes keep their size, and the Tron inner ring stays on the button
+# (button_r), where the lid's 1 mm skin flexes.
+if FACE == "reactor":
+    PARAMS += ([("reactor_r", "20.1 mm"), ("core_r", "8.25 mm")] if SMOOTH else
+               [("reactor_r", "15.8 mm"), ("core_r", "6.5 mm")]) + [("hole_ring_r", "1.9 mm")]
+elif FACE == "tron":
+    PARAMS += [("tron_rim_in", "22.35 mm" if SMOOTH else "17.6 mm"),
+               ("tron_inner_r", "button_r" if SMOOTH else "11.3 mm"), ("tron_inner_w", "3.4 mm" if SMOOTH else "3 mm"),
+               ("tron_gap", "14 deg"), ("tron_rail_y", "9.8 mm"), ("tron_rail_w", "0.4 mm" if SMOOTH else "0.35 mm"),
+               ("tron_tick_l", "1.8 mm" if SMOOTH else "1.4 mm"), ("tron_tick_w", "1 mm" if SMOOTH else "0.8 mm"),
+               ("tron_hole_rim", "1.3 mm"), ("tron_reset_rim", "1.1 mm")]
 
 # numbers the curve points are worked out from (as the FreeCAD script does)
 R_IN, WALL, EXTRA_R = (23.4, 0.9 + 0.1 + 0.95, 0.6) if END else (18.8, 0.9 + 0.1 + 0.95, 1.0)
@@ -611,7 +622,9 @@ def stage_lid():
         c.append(cmd("solid.cylinder", radius="2 mm", height="4 mm", base=["mic_x", "mic_y", "ceil_z - 1 mm"],
                      operation="cut", targets=["Flex hollow"], name="Flex hollow clear of the mic"))
         c.append(combine("Flex hollow cut", "Lid", ["Flex hollow"]))
-        # the flex hinge round the button: one ring groove in the dome, flex_d deep
+    if FACE == "plain":
+        # the flex hinge round the button: one ring groove in the dome, flex_d deep (a faceplate
+        # draws its own: the reactor's triangle, the Tron inner ring)
         fb = dome(11.3 / R_OUT)
         s = Sk(c, "Button groove", offset=f"wall_top + dome_h*{fb:.5f} - flex_d")
         s.circle(["0 mm", "0 mm"], "button_r + button_groove_w/2")
@@ -689,6 +702,35 @@ def stage_lid():
 # `placed`. Each cutting tool is ONE body: its pieces are joined to a thin carrier disc that
 # lies above the lid top, so a tool never falls apart into bodies that would have to be named.
 ONE = {"touching": "one_body"}
+# the lid's top face, the flat top's edge, and the scale of the circle's offsets from that edge
+T = "(wall_top + dome_h)" if SMOOTH else "z_top"
+FR = "face_r" if SMOOTH else "r_out - edge_r_top"
+K = 1.27 if SMOOTH else 1.0
+
+
+def off(v):
+    return mm(round(v * K, 3))
+
+
+def art(p):
+    """The faceplate art's frame: the circle's art has its top (the lanyard side) at -x; the smooth
+    pod hangs from its cord at +y, so there the art turns 90 degrees clockwise. The holes do not turn."""
+    if not SMOOTH or not isinstance(p, list):
+        return placed(p)
+    x, y = (f"({v})" if isinstance(v, str) else mm(v) for v in p)
+    return placed([y, f"-{x}"])
+
+
+def led_pill(s, r):
+    """The capsule round the LED pair: across the board on the folded circle, along it end to end."""
+    if not END:
+        return vpill(s, "led_x", "led_y0", "led_y1", r)
+    r = f"({r})"
+    l1 = s.line(["led_x0", f"led_y - {r}"], ["led_x1", f"led_y - {r}"])
+    l2 = s.line(["led_x1", f"led_y + {r}"], ["led_x0", f"led_y + {r}"])
+    a1 = s.arc(["led_x1", "led_y"], f"{l1}.end", f"{l2}.start")
+    a2 = s.arc(["led_x0", "led_y"], f"{l2}.end", f"{l1}.start")
+    return [l1, l2, a1, a2]
 
 
 def carrier(c, name, z0, r="r_out"):
@@ -698,10 +740,10 @@ def carrier(c, name, z0, r="r_out"):
 
 def keepouts(c, r, name):
     """Capsules round the mic, the LED pair and reset (one body), that grooves stop at."""
-    carrier(c, name, "z_top + 4.5 mm")
-    s = Sk(c, name, offset="z_top - 5 mm", xf=placed)
+    carrier(c, name, f"{T} + 4.5 mm")
+    s = Sk(c, name, offset=f"{T} - 5 mm", xf=placed)
     s.circle(["mic_x", "mic_y"], r)
-    vpill(s, "led_x", "led_y0", "led_y1", r)
+    led_pill(s, r)
     s.circle(["reset_x", "reset_y"], r)
     s.finish()
     c.append(ext(name, "10 mm", "join", [name], **ONE))
@@ -722,13 +764,13 @@ def stage_reactor():
     c = []
     keepouts(c, "hole_ring_r + groove_w/2 - 0.1 mm", "Hole keepouts")
     G = ["Face grooves"]
-    carrier(c, "Face grooves", "z_top + 0.5 mm")
+    carrier(c, "Face grooves", f"{T} + 0.5 mm")
     # reactor lines: inner ring, core triangle, 24 segments to the outer groove (0.4 deep)
-    s = Sk(c, "Reactor lines", offset="z_top - groove_d", xf=placed)
+    s = Sk(c, "Reactor lines", offset=f"{T} - groove_d", xf=art)
     ring = s.circle(["0 mm", "0 mm"], "reactor_r")
     core = triangle(s, tri_pts("core_r"))
     ticks = []
-    r_o = "(r_out - edge_r_top - 1.5 mm)"
+    r_o = f"({FR} - {off(1.5)})"
     for i in range(TICKS):
         a = i * 360 / TICKS + 360 / TICKS / 2
         ticks.append(s.line([f"reactor_r*cos({a:g} deg)", f"reactor_r*sin({a:g} deg)"],
@@ -737,27 +779,27 @@ def stage_reactor():
     thin = {"thin": True, "thickness": "groove_w", "side": "center"}
     c.append(ext("Reactor lines", "groove_d + 1 mm", "join", G, curves=[ring] + core + ticks, **thin, **ONE))
     # the big triangle is also the button flex groove (0.5 deep)
-    s = Sk(c, "Flex triangle", offset="z_top - flex_d", xf=placed)
+    s = Sk(c, "Flex triangle", offset=f"{T} - flex_d", xf=art)
     tri = triangle(s, tri_pts("reactor_r"))
     s.finish()
     c.append(ext("Flex triangle", "flex_d + 1 mm", "join", G, curves=tri, **thin, **ONE))
     # outer decorative groove (0.5 deep)
-    s = Sk(c, "Outer groove", offset="z_top - 0.5 mm", xf=placed)
-    s.circle(["0 mm", "0 mm"], "r_out - edge_r_top - 1.2 mm")
-    s.circle(["0 mm", "0 mm"], "r_out - edge_r_top - 1.8 mm")
+    s = Sk(c, "Outer groove", offset=f"{T} - 0.5 mm", xf=placed)
+    s.circle(["0 mm", "0 mm"], f"{FR} - {off(1.2)}")
+    s.circle(["0 mm", "0 mm"], f"{FR} - {off(1.8)}")
     s.finish()
     c.append(ext("Outer groove", "1.5 mm", "join", G, **ONE))
     c.append(combine("Grooves stop at the hole rings", "Face grooves", ["Hole keepouts"], keep=True))
     # ring grooves round the holes (0.5 deep)
-    s = Sk(c, "Hole rings", offset="z_top - flex_d", xf=placed)
+    s = Sk(c, "Hole rings", offset=f"{T} - flex_d", xf=placed)
     r1 = s.circle(["mic_x", "mic_y"], "hole_ring_r")
-    led = vpill(s, "led_x", "led_y0", "led_y1", "hole_ring_r")
+    led = led_pill(s, "hole_ring_r")
     r3 = s.circle(["reset_x", "reset_y"], "hole_ring_r")
     s.finish()
     c.append(ext("Hole rings", "flex_d + 1 mm", "join", G, curves=[r1] + led + [r3], **thin, **ONE))
     # dark inlay: the band outside the inner ring and the big triangle round the core
-    s = Sk(c, "Inlay field", offset="z_top - inlay_d", xf=placed)
-    s.circle(["0 mm", "0 mm"], "r_out - edge_r_top - 0.2 mm")
+    s = Sk(c, "Inlay field", offset=f"{T} - inlay_d", xf=art)
+    s.circle(["0 mm", "0 mm"], f"{FR} - {off(0.2)}")
     s.circle(["0 mm", "0 mm"], "reactor_r + groove_w/2")
     triangle(s, tri_pts("reactor_r", "-groove_w/2"))
     triangle(s, tri_pts("core_r", "groove_w/2"))
@@ -780,7 +822,7 @@ def stage_tron():
     a0, a1 = "(180 deg + tron_gap)", "(180 deg - tron_gap)"
     P = lambda r, a: [f"{r}*cos({a})", f"{r}*sin({a})"]
     # inner light ring: a 3 mm wide groove, split at the top, round ends (also the button flex groove)
-    s = Sk(c, "Inner ring", offset="z_top - flex_d", xf=placed)
+    s = Sk(c, "Inner ring", offset=f"{T} - flex_d", xf=art)
     s.arc(["0 mm", "0 mm"], P(th, a0), P(th, a1))
     s.arc(P("tron_inner_r", a1), P(th, a1), P(tl, a1))
     s.arc(["0 mm", "0 mm"], P(tl, a1), P(tl, a0), cw=True)
@@ -791,26 +833,26 @@ def stage_tron():
     x0 = "sqrt(tron_inner_r^2 - tron_rail_y^2)"
     x1 = "sqrt((tron_rim_in - tron_tick_l)^2 - tron_rail_y^2)"
     x2 = "sqrt((tron_rim_in + 0.3 mm)^2 - tron_rail_y^2)"
-    s = Sk(c, "Rails", offset="z_top - groove_d", xf=placed)
+    s = Sk(c, "Rails", offset=f"{T} - groove_d", xf=art)
     for sx in ("", "-"):
         for sy in ("", "-"):
             pill(s, f"{sx}(({x0} + {x1})/2)", f"{sy}tron_rail_y", f"({x1} - {x0} + tron_rail_w)", "tron_rail_w")
     s.finish()
     c.append(ext("Rails", "groove_d + 1 mm", "join", ["Tron grooves"]))
     # dark inlay: everything inside the glowing rim, less the bright ticks and the rims round the holes
-    s = Sk(c, "Inlay field", offset="z_top - inlay_d", xf=placed)
+    s = Sk(c, "Inlay field", offset=f"{T} - inlay_d", xf=placed)
     s.circle(["0 mm", "0 mm"], "tron_rim_in")
     s.finish()
     c.append(ext("Inlay field", "inlay_d", "new", body_name="Lid inlay"))
-    s = Sk(c, "Ticks", offset="z_top - inlay_d - 0.5 mm", xf=placed)
+    s = Sk(c, "Ticks", offset=f"{T} - inlay_d - 0.5 mm", xf=art)
     for sx in ("", "-"):
         for sy in ("", "-"):
             pill(s, f"{sx}(({x1} + {x2})/2)", f"{sy}tron_rail_y", f"({x2} - {x1} + tron_tick_w)", "tron_tick_w")
     s.finish()
     c.append(ext("Ticks", "inlay_d + 1 mm", "cut", ["Lid inlay"]))
-    s = Sk(c, "Hole rims", offset="z_top - inlay_d - 1 mm", xf=placed)
+    s = Sk(c, "Hole rims", offset=f"{T} - inlay_d - 1 mm", xf=placed)
     s.circle(["mic_x", "mic_y"], "tron_hole_rim")
-    vpill(s, "led_x", "led_y0", "led_y1", "tron_hole_rim")
+    led_pill(s, "tron_hole_rim")
     s.circle(["reset_x", "reset_y"], "tron_reset_rim")
     s.finish()
     c.append(ext("Hole rims", "3 mm", "cut", ["Lid inlay"]))

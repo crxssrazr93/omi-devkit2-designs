@@ -18,10 +18,14 @@ camera. It writes, per design:
 import json
 import math
 import os
+import shutil
 import subprocess
 import sys
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "solidcraft"))
+from export import flip_stl  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCENES = os.environ.get("PREVIEW_DIR", "/tmp/solidcraft-mcp-3456435-182087eb/previews")
@@ -42,7 +46,65 @@ DESIGNS = {
                   "rectangle_502030"),
     "rectangle_502040": ("rectangle_502040/solidcraft/rectangle_502040.sc", "rectangle_502040/omi_rect_502040.FCStd",
                          "Rectangle (502040 battery)", "rectangle_502040"),
+    # the smooth pod, with its three faces: the triangle's electronics (both boards face up, every part
+    # named and coloured) are moved into its end to end layout (SMOOTH_ELEC), and the watch and pendant
+    # frames come in as meshes (they are made by tools/smooth_frame/sdf_frame.py, not in the .sc)
+    "circle_smooth_pod": ("circle_smooth_pod/solidcraft/circle_smooth_pod.sc", "triangle/omi_triangle_plus.FCStd",
+                          "Smooth pod", "circle_smooth_pod"),
+    "circle_smooth_pod_reactor": ("circle_smooth_pod/solidcraft/circle_smooth_pod_reactor.sc",
+                                  "triangle/omi_triangle_plus.FCStd", "Smooth pod, arc reactor face",
+                                  "circle_smooth_pod_reactor"),
+    "circle_smooth_pod_tron": ("circle_smooth_pod/solidcraft/circle_smooth_pod_tron.sc", "triangle/omi_triangle_plus.FCStd",
+                               "Smooth pod, Tron Legacy face", "circle_smooth_pod_tron"),
 }
+# where each design's views go (default: <design>/renders)
+RENDERS = {"circle_smooth_pod": "circle_smooth_pod/renders",
+           "circle_smooth_pod_reactor": "circle_smooth_pod/renders/reactor",
+           "circle_smooth_pod_tron": "circle_smooth_pod/renders/tron"}
+# The triangle's electronics into the smooth pod's placed frame (mm; rows of a 3 x 4 matrix), from
+# circle_build.py's end to end numbers: the XIAO's PCB from y -21.31 (USB-C end) to -0.36 and the
+# BFF's from -0.06 to 20.64 (microSD end), both face up on z_xiao = 7.1, centred on x = 0; the
+# battery under them (floor 0.8); the speaker face up in the lid's box at x = -16.2, 7.1 to 10.1;
+# the button under the lid's flex skin (12.7), across the gap between the boards and beside the BFF's
+# tall connector (3.4 mm, at the end next to the XIAO), clear of the mic.
+SMOOTH_ELEC = [
+    ("xiao_model", [[-1, 0, 0, 9.54], [0, -1, 0, -3.716], [0, 0, 1, -0.25]]),
+    ("audio_bff_model", [[-1, 0, 0, -8.46], [0, -1, 0, 17.404], [0, 0, 1, -0.25]]),
+    ("sd_card", [[-1, 0, 0, -8.46], [0, -1, 0, 17.404], [0, 0, 1, -0.25]]),
+    ("battery_502030", [[0, -1, 0, 7.11], [1, 0, 0, -2.0], [0, 0, 1, -0.2]]),
+    ("speaker", [[0, 1, 0, -3.5], [1, 0, 0, -0.206], [0, 0, -1, 15.5]]),
+    ("button", [[1, 0, 0, 6.61], [0, 1, 0, -2.336], [0, 0, 1, 0.85]]),
+]
+PF, WF = "frame_pendant", "frame_watch"           # the frame meshes, named after their files
+FRAMES = (PF, WF)
+# The circles' FreeCAD model lost its part names (one plain battery block, no labels, kapton or
+# silkscreen), so the circles use the triangle's parts too, in their folded layout: the XIAO face up
+# (PCB z 9.67, USB-C at +x), the BFF face down under it (PCB z 7.55 to 9.12, microSD end at -x), the
+# battery on the floor, the speaker face up under the lid, the button on the XIAO's shield. Matched to
+# the old model's parts to 0.1 mm.
+CIRCLE_ELEC = [
+    ("xiao_model", [[0, 1, 0, -1.23], [-1, 0, 0, 9.34], [0, 0, 1, 2.32]]),
+    ("audio_bff_model", [[0, 1, 0, -1.24], [1, 0, 0, 8.25], [0, 0, -1, 16.47]]),
+    ("sd_card", [[0, 1, 0, -1.24], [1, 0, 0, 8.25], [0, 0, -1, 16.47]]),
+    ("battery_502030", [[0, -1, 0, 7.11], [1, 0, 0, -2.0], [0, 0, 1, -0.2]]),
+    ("speaker", [[0, 1, 0, 2.0], [1, 0, 0, -0.21], [0, 0, -1, 18.32]]),
+    ("button", [[1, 0, 0, 4.41], [0, 1, 0, 3.06], [0, 0, 1, 2.57]]),
+]
+TRIANGLE_ELEC = "triangle/omi_triangle_plus.FCStd"
+
+
+def layout(d):
+    """The moves that put the triangle's electronics into a design, or None (the design's own model)."""
+    return SMOOTH_ELEC if smooth(d) else CIRCLE_ELEC if d.startswith("circle") else None
+SMOOTH_FRAMES = os.path.join(ROOT, "circle_smooth_pod", "export")      # frame_<kind>.stl, turned for printing
+
+
+def smooth(d):
+    return d.startswith("circle_smooth_pod")
+
+
+def renders_dir(d):
+    return os.path.join(ROOT, RENDERS.get(d, os.path.join(d, "renders")))
 CASE = "#ecebe7"          # printed parts (white PLA)
 INLAY = "#1c1c1f"         # faceplate inlay (black)
 PRINTED = ("Base", "Lid", "Lid (high tolerance)", "Mic insert", "Speaker cover", "SD door", "Pendant ring")
@@ -102,7 +164,11 @@ def groups(d):
     printed, inlay, other, elec, hide = [], [], [], [], []
     for b in bodies(d):
         n = b["name"]
-        if n in own:
+        if n in FRAMES:                         # the smooth pod's frames: the pendant one shows
+            (printed if n == PF else other).append(n)
+        elif smooth(d) and n in ("Pendant ring", "Wrist ring"):
+            hide.append(n)                      # the .sc's first rings, replaced by the frames
+        elif n in own:
             (printed if n in PRINTED else inlay if n.startswith("Lid inlay") else other).append(n)
         elif n.startswith("omi_") or b.get("volume_mm3") is None:
             hide.append(n)
@@ -115,9 +181,10 @@ def setup_cmds(d):
     """Colour everything and hide what the previews never show."""
     printed, inlay, other, elec, hide = groups(d)
     c = [step("appearance.assign", bodies=printed + other, color=CASE,
-              pbr={"metallic": 0, "roughness": 0.55, "dielectric_ior": 1.5}),
-         step("appearance.assign", bodies=inlay, color=INLAY,
-              pbr={"metallic": 0, "roughness": 0.45, "dielectric_ior": 1.5})]
+              pbr={"metallic": 0, "roughness": 0.55, "dielectric_ior": 1.5})]
+    if inlay:                                   # the smooth pod's stock lid has none
+        c.append(step("appearance.assign", bodies=inlay, color=INLAY,
+                      pbr={"metallic": 0, "roughness": 0.45, "dielectric_ior": 1.5}))
     by = {}
     for b in elec:
         by.setdefault(electronics_colour(b), []).append(b["name"])
@@ -140,6 +207,8 @@ def build_scenes(names):
         cli("eval", sc, "--quiet", "--json-out", own)
         names_ = [b["name"] for b in json.load(open(own))["bodies"]]
         json.dump(names_, open(os.path.join(SCENES, d + "_own.json"), "w"))
+        if layout(d):
+            fc = TRIANGLE_ELEC
         cmds = [step("file.insert_step", path=os.path.join(ROOT, fc), flatten=True, history="solids",
                      name="Electronics", link=False)]
         if d.startswith("triangle"):
@@ -148,6 +217,23 @@ def build_scenes(names):
             lid = ["Lid (high tolerance)", "Mic insert"] + [n for n in names_ if n.startswith("Lid inlay")]
             cmds.append(step("solid.move", bodies=lid, name="Lid onto base",
                              matrix=[[-1, 0, 0, 8.0773], [0, 1, 0, -21.2], [0, 0, -1, 13.4]]))
+        if layout(d):
+            # the electronics' names, from a first insert into an empty design
+            probe = os.path.join(SCENES, "_triangle_elec.json")
+            if not os.path.exists(probe):
+                js = os.path.join(SCENES, "_probe.json")
+                json.dump(cmds, open(js, "w"))
+                cli("eval", js, "--quiet", "--json-out", probe)
+            elec = [b["name"] for b in json.load(open(probe))["bodies"]]
+            for pre, m in layout(d):
+                ns = [n for n in elec if n.split(":")[0].split(" (")[0] == pre]
+                cmds.append(step("solid.move", bodies=ns, matrix=m, name=f"{pre} placed"))
+        if smooth(d):
+            for name in FRAMES:                         # the body takes the file's name
+                stl = os.path.join(SCENES, name + ".stl")
+                shutil.copyfile(os.path.join(SMOOTH_FRAMES, name + ".stl"), stl)
+                flip_stl(stl)                           # back from the print orientation
+                cmds.append(step("file.insert_mesh", path=stl, crease_angle_degrees=80))   # smooth shading, no stray edges
         js = os.path.join(SCENES, d + "_scene.json")
         json.dump(cmds, open(js, "w"))
         cli("run", js, "--in", sc, "--save", scene_path(d), "--quiet")
@@ -181,9 +267,10 @@ def view_plan(d):
     own = own_names(d)
     _, inlay, _, elec, _ = groups(d)
     elec = [b["name"] for b in elec]
+    sm = smooth(d)
     pod = "Pendant ring" in own
     lid = [n for n in own if n in LID] + inlay + (["Speaker cover"] if not d.startswith("triangle") else [])
-    ring = ["Pendant ring"] if pod else []
+    ring = ([PF] if sm else ["Pendant ring"]) if pod else []
     base = [n for n in own if n in ("Base", "SD door")]
     case = base + lid + ring
     lo, hi = bbox(d, case)
@@ -218,7 +305,15 @@ def view_plan(d):
     sec = {"plane": "XZ", "at": cy, "flip": True}
     a("13_section_side", "Section, side", [], camera(lo, hi, 0, 0), sec)
     a("14_section_iso", "Section", [], camera(lo, hi, 0.5, 0.45), sec)
-    if pod:
+    if sm:
+        wr = [WF]
+        rlo, rhi = bbox(d, base + wr)
+        a("15_pendant_frame", "Pendant frame (cord loop)", [], camera(lo, hi, PI * 0.85, 0.35), None)
+        a("16_watch_frame", "Watch frame (20 mm strap)", hide(ring) + show(wr), camera(rlo, rhi, PI / 4, 0.5), None)
+        a("17_watch_frame_back", "Watch frame, wrist side", hide(ring) + show(wr), camera(rlo, rhi, PI / 4, -0.7), None)
+        a("18_frames_apart", "The pod and its two frames", hide(elec) + show(wr) + move(ring, -1.6 * gap)
+          + move(wr, -3.2 * gap), camera([rlo[0], rlo[1], lo[2] - 3.4 * gap], hi, PI / 4, 0.35), None)
+    elif pod:
         wr, clip = ["Wrist ring"], ["Clip ring", "Clip"]
         rlo, rhi = bbox(d, base + ["Wrist ring"])
         clo, chi = bbox(d, base + clip)
@@ -264,14 +359,44 @@ def view_plan(d):
                  camera(elo, [hi[0], hi[1], hi[2] + 1.2 * gap], PI / 4, 0.35), None, False),
                 ("6_top", "Top", [], camera(lo, hi, 0, PI / 2), None, False),
                 ("7_side", "Section", [], camera(lo, hi, 0.5, 0.45), sec, False)]
-    if pod:
+    if sm:
+        showcase += [("8_wrist", "Watch frame", v[15][2], v[15][3], None, False),
+                     ("9_lineup", "Pendant frame, pod, watch frame", *lineup(d, own, inlay, elec), None, False)]
+    elif pod:
         showcase += [("8_wrist", "Wrist ring", v[15][2], v[15][3], None, False),
                      ("9_clip", "Clip ring and clip", v[16][2], v[16][3], None, False)]
     inverted = [step("appearance.assign", bodies=[n for n in own if n in PRINTED or n in RINGS], color=INLAY,
-                     pbr={"metallic": 0, "roughness": 0.3, "dielectric_ior": 1.5}),
-                step("appearance.assign", bodies=inlay, color=CASE,
-                     pbr={"metallic": 0, "roughness": 0.5, "dielectric_ior": 1.5})]
+                     pbr={"metallic": 0, "roughness": 0.3, "dielectric_ior": 1.5})]
+    if inlay:
+        inverted.append(step("appearance.assign", bodies=inlay, color=CASE,
+                             pbr={"metallic": 0, "roughness": 0.5, "dielectric_ior": 1.5}))
     return v, angles, showcase, inverted
+
+
+LINEUP_X = {PF: -68.0, "pod": 0.0, WF: 68.0}
+
+
+def lineup_groups(d, own, inlay):
+    """The lineup's three pieces: the pendant frame, the closed pod, the watch frame."""
+    pod = [n for n in own if n in ("Base", "Speaker cover") or n in LID] + inlay
+    return {PF: [PF], "pod": pod, WF: [WF]}
+
+
+def lineup(d, own, inlay, elec):
+    """Each piece stood on its edge, face to the camera, the cord (or the strap loops) up, side by
+    side: (commands, camera). Blender then sets each piece down on the floor."""
+    cmds = [step("browser.visibility", items=elec, visible=False),
+            step("browser.visibility", items=[WF], visible=True)]
+    c = (0.0, -0.20598, 6.85)                        # the pod's centre
+    for key, ns in lineup_groups(d, own, inlay).items():
+        th = math.radians(-45 if key == WF else 90)       # cord, or strap loops, to +y
+        co, si = math.cos(th), math.sin(th)
+        R = [[co, -si, 0], [0, 0, -1], [si, co, 0]]                  # turn about z, then stand up about x
+        t = [LINEUP_X[key] - sum(R[i][j] * c[j] for j in range(3)) if i == 0 else
+             (0.0 if i == 1 else 40.0) - sum(R[i][j] * c[j] for j in range(3)) for i in range(3)]
+        cmds.append(step("solid.move", bodies=ns, matrix=[R[i] + [t[i]] for i in range(3)]))
+    lo, hi = [-108.0, -15.0, 0.0], [108.0, 15.0, 80.0]
+    return cmds, camera(lo, hi, 0.32, 0.14, fill=1.2)
 
 
 def snap(d, out, cmds, cam, section, wide=False):
@@ -344,7 +469,7 @@ def render_views(names):
         views, angles, _, _ = view_plan(d)
         sets = []
         for sub, plan in (("views", views), ("angles", angles)):
-            folder = os.path.join(ROOT, d, "renders", sub)
+            folder = os.path.join(renders_dir(d), sub)
             os.makedirs(folder, exist_ok=True)
             for f in os.listdir(folder):            # earlier renders, some under names no longer made
                 if f.endswith(".png"):
@@ -355,9 +480,9 @@ def render_views(names):
                 snap(d, p, cmds, cam, sec)
                 done.append((p, label))
             sets.append(done)
-        sheet(sets[0], 3, (580, 435), title, os.path.join(ROOT, d, "renders", "contact_sheet.png"), title_h=70)
+        sheet(sets[0], 3, (580, 435), title, os.path.join(renders_dir(d), "contact_sheet.png"), title_h=70)
         sheet(sets[1], 4, (460, 345), title + ", all round",
-              os.path.join(ROOT, d, "renders", "contact_sheet_angles.png"), title_h=70)
+              os.path.join(renders_dir(d), "contact_sheet_angles.png"), title_h=70)
         print(d, "views:", len(views), "angles:", len(angles))
 
 

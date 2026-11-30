@@ -9,6 +9,30 @@ A plain round pod, 51.9 mm across and 13.7 mm thick, with a flat top plate and a
 
 ![Views](renders/sheet.png)
 
+![The pendant frame on its cord, the pod, and the watch frame on a NATO strap](renders/lineup.png)
+
+All the views (assembled, open with the boards, exploded, section, both frames): [`renders/contact_sheet.png`](renders/contact_sheet.png) and [`renders/contact_sheet_angles.png`](renders/contact_sheet_angles.png).
+
+## Faceplates
+
+The pod takes one of three lids. The base, the frames and everything inside stay the same; only the lid changes.
+
+| Face | Lid files | Look |
+| --- | --- | --- |
+| Stock | `lid_high_tolerance`, `lid_low_tolerance` | Plain top plate with one ring round the button |
+| Arc reactor | `lid_reactor_high_tolerance`, `lid_reactor_low_tolerance`, `lid_reactor_inlay` | The circle pod's arc reactor: a ring of 24 segments and a triangle round the core, in a dark inlay |
+| Tron Legacy | `lid_tron_high_tolerance`, `lid_tron_low_tolerance`, `lid_tron_inlay` | The Tron pod's face: a dark field with a split light ring round the button, four rails and their end ticks |
+
+* The arc reactor and Tron faces are the legacy circle pods' faces, scaled to the larger top plate (1.27 times) and turned so the top of the design points to the cord. The holes for the mic, the lights and reset keep their places and sizes, with a ring round each.
+* The button still works the same way: the lid is 1 mm thick over it, and the face's grooves (the reactor's triangle, the Tron inner ring) run round it.
+* The face is the lid's first two layers (0.4 mm), printed in a second colour: `lid_<face>_inlay` fills the 0.4 mm recess in the lid. Load the lid and its inlay together as one object with two parts and give each its filament, as in section 7 of `../PRINTING.md` (an AMS or AMS lite, or *Manual filament change* on a single colour printer: two swaps, on the first and second layers). Or print the lid alone and fill the recess with paint. A dark inlay in a light lid reads best.
+* The reactor's inlay is 24 pieces (22 segments of the ring, the triangle and the outer band). The two segments the light and reset holes cut through are left out as too small to print; with paint, leave them light or fill them.
+* Print the faceplate lids like the stock lid: top face down, no support. Printed alone, without the inlay, the layer over the recess and the Tron ring's 3.4 mm groove are short bridges (the slicer may call them floating regions; they print fine).
+
+![Arc reactor face](renders/reactor/contact_sheet.png)
+
+![Tron Legacy face](renders/tron/contact_sheet.png)
+
 ## How it locks
 
 * The pod has three lugs on its side, 3 mm wide, 3 mm tall and 0.8 mm proud. They are spaced unevenly, so the pod goes into a frame only one way round.
@@ -60,6 +84,7 @@ The circuit is the same as the circle's and the triangle's. The boards are joine
 The lid flexes in a ring round its centre (the groove in the top plate is the hinge), as on the circle. With the boards end to end, the lid's centre is over the gap between the XIAO's far end and the BFF, not over the XIAO's shield as in the folded circle.
 
 * Glue the button at the centre of the board pair, across the gap.
+* Check the BFF first: in the board models it has a 3.4 mm tall part (7.7 by 5.2 mm) at the end next to the XIAO, in the middle of the board, exactly where the gap's centre is. If yours has it there, glue the button beside it instead, about 6 mm off centre on the side away from the mic (the renders show it there). That is still well inside the part of the lid that flexes (10.5 mm across from the centre).
 * The button then sits lower than on the shield. Before you close the lid, raise it on one or two layers of foam tape until it just touches the underside of the lid (press the lid on: you should feel the button click when you press the centre, and not before).
 * Solder one leg to the D4 to SDA wire and the other to the D5 to SCL wire, as in the original Step 3.
 
@@ -73,6 +98,8 @@ Read `../PRINTING.md` first; everything there applies. These numbers are for a *
 | `lid_high_tolerance` | as exported, top face down | none | 15 min | 5.4 g |
 | `lid_low_tolerance` | as exported, top face down | none | 15 min | 5.3 g |
 | `speaker_back_cover` | as exported | none | 1 min | 0.3 g |
+| `lid_reactor_*_tolerance` | as exported, top face down, with `lid_reactor_inlay` | none | 16 min | 4.9 g, inlay 0.4 g |
+| `lid_tron_*_tolerance` | as exported, top face down, with `lid_tron_inlay` | none | 15 min | 4.7 g, inlay 0.7 g |
 | `frame_watch` | as exported, front edge down | tree, on build plate only | 30 min | 7.9 g |
 | `frame_pendant` | as exported, front edge down | tree, on build plate only | 23 min | 6.7 g |
 
@@ -104,7 +131,7 @@ Print the **base and the pendant frame** first (about 40 minutes together). Snap
 
 ## Tuning the fit
 
-The pod is `solidcraft/circle_smooth_pod.sc`, written by `python3 tools/solidcraft/circle_build.py plain pod`. The frames are written by `tools/smooth_frame/sdf_frame.py`. After a change, rebuild and run the checks (see Files).
+The pod is `solidcraft/circle_smooth_pod.sc`, written by `python3 tools/solidcraft/circle_build.py plain pod`; the faceplate designs `circle_smooth_pod_reactor.sc` and `circle_smooth_pod_tron.sc` by `circle_build.py reactor smooth` and `tron smooth` (into `solidcraft/build_reactor` and `build_tron`; join a folder's steps with `jq -s add` and run them with `solidcraft-cli run ... --save`). The frames are written by `tools/smooth_frame/sdf_frame.py`. After a change, rebuild and run the checks (see Files).
 
 | Where | Value | Now | Change it when |
 | --- | --- | --- | --- |
@@ -115,13 +142,14 @@ The pod is `solidcraft/circle_smooth_pod.sc`, written by `python3 tools/solidcra
 | `circle_build.py` | `LATCH` | on | Set `LATCH=0` for the twist lock with click ramps instead (then use `CLICK` in `sdf_frame.py`) |
 | `circle_build.py` | `lug_w`, `lug_p`, `lug_z0`, `lug_z1` | 3 mm, 0.8 mm, 6 to 9 mm | Lugs break or the notches look too big (change the frame's `LUG_` values to match) |
 | `sdf_frame.py` | `strap_loop(strap=...)` | 20 mm | Your strap is another width |
+| `circle_build.py` | `reactor_r`, `core_r` (reactor); `tron_rim_in`, `tron_inner_w`, `tron_rail_y` (Tron) | 20.1, 8.25 mm; 22.35, 3.4, 9.8 mm | The face's proportions |
 | `sdf_frame.py` | `LOOP_DROP`, `P_LOW`, `Z_PEAK` | 1.8 mm, 1.7, 7 mm | The watch frame should curve under more or less |
 
 ## Files
 
-* `solidcraft/circle_smooth_pod.sc` is the pod's design and the source of its print files. Its build steps are in `solidcraft/build/`.
-* `export/` holds the print files: `base`, `lid_high_tolerance`, `lid_low_tolerance` and `speaker_back_cover` as STEP and STL, and `frame_watch` and `frame_pendant` as STL (the frames are meshes made from a distance field, so there is no STEP).
-* `renders/` holds the product renders, made in Blender with `tools/smooth_frame/render_pod.py`.
+* `solidcraft/circle_smooth_pod.sc` is the pod's design and the source of its print files. Its build steps are in `solidcraft/build/`. `circle_smooth_pod_reactor.sc` and `circle_smooth_pod_tron.sc` are the same pod with the faceplate lids (steps in `build_reactor/` and `build_tron/`).
+* `export/` holds the print files: `base`, `lid_high_tolerance`, `lid_low_tolerance`, the faceplate lids and inlays (`lid_reactor_*`, `lid_tron_*`) and `speaker_back_cover` as STEP and STL, and `frame_watch` and `frame_pendant` as STL (the frames are meshes made from a distance field, so there is no STEP). `python3 tools/smooth_frame/export_smooth.py` writes them.
+* `renders/` holds the product renders, made in Blender with `tools/smooth_frame/render_pod.py`, and the previews of the stock pod (`contact_sheet.png`, `contact_sheet_angles.png`, `views/`, `angles/`); `renders/reactor/` and `renders/tron/` hold the same for the two faceplates. The previews are made by `python3 compare/previews.py all circle_smooth_pod circle_smooth_pod_reactor circle_smooth_pod_tron` (the electronics in them are the triangle's detailed models, laid out end to end).
 * `tools/smooth_frame/` makes and checks the frames:
   * `sdf_frame.py` builds a frame (`regen_frames.sh` builds both with the settings above);
   * `frame_fit.py` checks the pod in a frame: it drops in clear, turns with only the latch tooth touching, sits clear when locked, and how far it lifts;
@@ -142,4 +170,4 @@ The pod is `solidcraft/circle_smooth_pod.sc`, written by `python3 tools/solidcra
 * The latch's feel and strength are estimates from beam sums and published PETG data, not tests. Check the first print as described under Printing, and tune `BTN_RIN` and `BTN_STOP` if needed.
 * The print ties are small on purpose; if your printer fuses a slit shut beside a tie, cut it free with a craft knife.
 * Not water resistant: the openings and the button's slit let water in. Fine for daily wear, not for swimming or the shower.
-* A watch strap must be 20 mm wide and at most about 3 mm thick to pass through the loops (a single pass or NATO style strap).
+* A watch strap must be 20 mm wide and at most about 3 mm thick to pass through the loops (a single pass or NATO style strap). Measured in the model: 21 mm clear between each loop's arms, and 3.5 mm between the loop's bar and the frame (3.8 mm at the strap's edges). A nylon or seatbelt NATO (1.1 to 1.5 mm) threads through easily, and a leather NATO up to about 3 mm fits. The bar is round, so it does not cut the strap.
