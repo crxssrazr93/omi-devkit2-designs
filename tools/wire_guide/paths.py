@@ -168,8 +168,10 @@ def side_by_side(kind, exit_x=1.48):
     fences = []
     if kind == "triangle":
         bff, xiao = (-17.35, -3.24, 0.43, 17.46), (0.65, -3.37, 18.43, 17.59)
-        fences = [corner_fence(bff, R_BFF, zb, 1, -1, 0, 55, end=1.8, foot=0.45), corner_fence(xiao, R_XIAO, zb, -1, -1, 0, 55, end=3.0, foot=0.45),
-                  corner_fence(bff, R_BFF, zb, 1, 1, 0, 50, end=3.0, foot=0.7), corner_fence(xiao, R_XIAO, zb, -1, 1, 0, 55, end=3.0, foot=0.75)]
+        # a straight wall across both boards' ends at each end, over the joint (the wire ends in the pad
+        # holes hold the guide sideways); against the end that stands out further
+        fences = [end_fence(min(bff[1], xiao[1]), -1, bff[2] - R_BFF - 1.8, xiao[0] + R_XIAO + 3.0, zb, foot=0.45),
+                  end_fence(max(bff[3], xiao[3]), 1, bff[2] - R_BFF - 3.0, xiao[0] + R_XIAO + 3.0, zb, foot=0.75)]
     else:                                   # the 502030 boards (scene); on the arc where the case falls away
         bff, xiao, t = (0.09, -27.83, 17.87, -7.13), (-17.79, -27.96, -0.01, -7.00), 0.5
         # the boards are bridged by now: the four outer corners hold them, the BFF's on the case's long side,
@@ -294,6 +296,13 @@ def corner_fence(rect, R, zb, sx, sy, a0, a1, end=0.0, side=0.0, foot=0.7, t=FEN
     w = _arc_line(rect, R, sx, sy, a0, a1, FENCE_C + t / 2, end, side)
     f = _arc_line(rect, R, sx, sy, a0, a1, (FENCE_C + t - foot) / 2, end, side)
     return {"wall": w, "foot": f, "foot_w": t + FENCE_C + foot, "zb": zb, "t": t}
+
+
+def end_fence(y, sy, x0, x1, zb, foot=0.45):
+    """A straight wall across the boards' ends at y (sy: which way is out), x0..x1."""
+    o = sy * (FENCE_C + FENCE_T / 2)
+    of = sy * (FENCE_C + FENCE_T - foot) / 2
+    return {"wall": [(x0, y + o), (x1, y + o)], "foot": [(x0, y + of), (x1, y + of)], "foot_w": FENCE_T + FENCE_C + foot, "zb": zb, "t": FENCE_T}
 
 
 def side_fence(x, sx, y0, y1, zb, foot=0.3):
