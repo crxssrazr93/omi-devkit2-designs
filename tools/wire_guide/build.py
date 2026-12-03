@@ -114,6 +114,55 @@ def mesh_out(sdf, origin, name):
     return vol
 
 
+def fences_sdf(G, fences, z0, z1):
+    """The locating walls (paths.corner_fence / side_fence): each a wall FENCE_T thick from the plate's top up to
+    FENCE_H over the board's underside, on a wider footing through the plate (z0..z1)."""
+    q = np.stack([G[0][:, :, 0].ravel(), G[1][:, :, 0].ravel()], axis=1)
+    d = np.full(G[0].shape, 1e9)
+    for f in fences:
+        for key, half, za, zc in (("wall", P.FENCE_T / 2, z1 - 0.05, f["zb"] + P.FENCE_H), ("foot", f["foot_w"] / 2, z0, z1)):
+            line = np.array(f[key], float)
+            pts = np.concatenate([np.linspace(a, b, max(2, int(np.hypot(*(b - a)) / 0.03))) for a, b in zip(line[:-1], line[1:])])
+            r, _ = cKDTree(pts).query(q)
+            d2 = (r - half).reshape(G[0].shape[:2])[:, :, None]
+            d = np.minimum(d, np.maximum(d2, np.maximum(za - G[2], G[2] - zc)))
+    return d
+
+
+def fence_extent(fences, lo, hi):
+    """Grow a grid's box (lo, hi) to take the walls."""
+    if not fences:
+        return lo, hi
+    xy = np.array([p for f in fences for p in f["wall"] + f["foot"]])
+    top = max(f["zb"] for f in fences) + P.FENCE_H
+    m = P.FENCE_T + 0.6
+    return ((min(lo[0], xy[:, 0].min() - m), min(lo[1], xy[:, 1].min() - m), lo[2]),
+            (max(hi[0], xy[:, 0].max() + m), max(hi[1], xy[:, 1].max() + m), max(hi[2], top + 0.3)))
+
+
+def check_fences(design, fences, wires, holes):
+    """The walls clear every wire's channel and every pad hole's pocket."""
+    if not fences:
+        return
+    W = np.concatenate([w["dense"] for w in wires])
+    for i, f in enumerate(fences):
+        for key, half in (("wall", P.FENCE_T / 2), ("foot", f["foot_w"] / 2)):
+            line = np.array(f[key], float)
+            pts = np.concatenate([np.linspace(a, b, 40) for a, b in zip(line[:-1], line[1:])])
+            t = cKDTree(pts)
+            r, _ = t.query(W[:, :2])
+            near = (r < half + R_CH + 0.1)
+            if key == "wall":
+                near &= W[:, 2] > f["zb"] - 0.6           # a wire passing under the wall's top, not below the plate
+            if near.any():
+                FAIL.append(f"{design}: wall {i} {key} meets a wire at {W[near][0].round(2).tolist()}")
+            if holes:
+                rh, _ = t.query(np.array(holes)[:, :2])
+                if (rh < half + POCKET_R + 0.05).any():
+                    FAIL.append(f"{design}: wall {i} {key} meets a pad hole's pocket")
+    print(f"  {len(fences)} locating walls clear of the wires and pad holes" if not any(design in x and "wall" in x for x in FAIL) else "  locating walls: see the failures")
+
+
 def grid(lo, hi):
     xs = np.arange(lo[0], hi[0] + VOX, VOX)
     ys = np.arange(lo[1], hi[1] + VOX, VOX)
@@ -126,8 +175,10 @@ def flat_guide(layout, name):
     x0, y0, x1, y1 = pl["outline"]
     for (a0, b0, a1, b1) in pl.get("extra", []):
         x0, y0, x1, y1 = min(x0, a0), min(y0, b0), max(x1, a1), max(y1, b1)
-    G, org = grid((x0 - 0.3, y0 - 0.3, pl["z0"] - 0.3), (x1 + 0.3, y1 + 0.3, pl["z1"] + 0.3))
+    G, org = grid(*fence_extent(layout.get("fences", []), (x0 - 0.3, y0 - 0.3, pl["z0"] - 0.3), (x1 + 0.3, y1 + 0.3, pl["z1"] + 0.3)))
     body = plate_sdf(G, pl)
+    if layout.get("fences"):
+        body = np.minimum(body, fences_sdf(G, layout["fences"], pl["z0"], pl["z1"]))
     cut = channels_sdf(G, layout["wires"])
     cut = np.minimum(cut, pockets_sdf(G, layout["pockets"]))
     px0, px1, py0, py1 = layout["bat_pocket"]                # through the guide: the battery pads, their solder, the leads rising
@@ -144,8 +195,11 @@ def stencil_guide(lay, n, name):
     holes), the pad holes, and the battery pads' pocket."""
     z0, z1 = lay["plates"][n]
     x0, y0, x1, y1 = lay["outline"]
-    G, org = grid((x0 - 0.3, y0 - 0.3, z0 - 0.3), (x1 + 0.3, y1 + 0.3, z1 + 0.3))
+    fences = lay.get("fences", []) if n == 1 else []
+    G, org = grid(*fence_extent(fences, (x0 - 0.3, y0 - 0.3, z0 - 0.3), (x1 + 0.3, y1 + 0.3, z1 + 0.3)))
     body = plate_sdf(G, {"outline": lay["outline"], "z0": z0, "z1": z1, "r": 2.0})
+    if fences:
+        body = np.minimum(body, fences_sdf(G, fences, z0, z1))
     r = P.WIRE_D / 2
     pts = np.concatenate([w["dense"] for w in lay["wires"]])
     pts = pts[(pts[:, 2] + r > z0) & (pts[:, 2] - r < z1)]
@@ -449,6 +503,7 @@ def build(design):
         dense_wires(lay["wires"])
         check(design, lay["wires"])
         check_case(design, lay["wires"], lay["battery"])
+        check_fences(design, lay.get("fences", []), lay["wires"], lay["pockets"])
         if MESH[0]:
             flat_guide(lay, os.path.join(exp, "wire_guide.stl"))
         parts = {"guide": lay["wires"]}
@@ -467,6 +522,7 @@ def build(design):
         dense_wires(lay["wires"])
         check(design, lay["wires"])
         check_case(design, lay["wires"], lay["battery"])
+        check_fences(design, lay["fences"], [w for w in lay["wires"] if w["guide"] == 1], lay["holes"])
         seat = P.smooth_seat()
         for w in seat["wires"] + seat["speaker"]:
             w["drop"] = True

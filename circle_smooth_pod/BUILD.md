@@ -122,7 +122,7 @@ The boards lie end to end, face down for most of the wiring. Every picture from 
 
    ![B+ and B- on the BAT pads, bent out to the battery edge](renders/build/s03_g7_battery.png)
 
-4. **First guide onto the boards.** Lay `wire_guide_1` on the boards' backs, its holes over the pad holes, and glue it at its corners: its pocket goes round the two battery joints and the leads stay under it. Cure.
+4. **First guide onto the boards.** Lay `wire_guide_1` on the boards' backs, its holes over the pad holes. Its short walls drop round the boards' four outer corners and along both sides at the joint, so the two boards sit square and end to end without lining them up by eye. Glue it at its corners: its pocket goes round the two battery joints and the leads stay under it. Cure.
 
    ![wire_guide_1 glued on the boards](renders/build/s04_g1_guide1.png)
 

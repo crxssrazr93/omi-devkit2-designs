@@ -200,7 +200,9 @@ def flat_assembly(design, data):
          "and glue it there, so the guide stays put when it goes on the boards. From here on the board is live: keep the iron and loose ends away "
          "from the BAT pads, and do not let the battery's bare tabs touch the boards.", "",
          i("s3_battery_leads", "B+ and B- through the guide's pocket, on the BAT pads"), "",
-         "6. **Guide onto the boards.** Lower the guide onto the boards' backs so the ten bare ends go through their pad holes. Check that it lies flat "
+         "6. **Guide onto the boards.** Lower the guide onto the boards' backs so the ten bare ends go through their pad holes"
+         + (": the four short walls at its ends drop round the corners where the boards meet and square it on them, no lining up by eye. " if tri else ". ")
+         + "Check that it lies flat "
          "all over (if a corner rises, a wire is out of its channel), then glue the guide to the boards at its corners and cure.", "",
          i("s4_boards", "The guide on the boards"), "",
          "7. **Solder from the top.** Turn the boards face up. Put flux on the ten pads, solder the ten joints (2 to 3 s each) and trim flush.", "",
@@ -252,7 +254,7 @@ def pod_assembly(design, data):
             " Bend each lead along the boards to the battery side edge, the way the picture shows, and tape both aside with kapton. "
             "From here on the board is live: keep the iron and loose ends away from the BAT pads.", "",
             i("g7_battery", "B+ and B- on the BAT pads, bent out to the battery edge"), "",
-            "4. **First guide onto the boards.** Lay `wire_guide_1` on the boards' backs, its holes over the pad holes, and glue it at its corners: its pocket goes round the two battery joints and the leads stay under it. Cure.", "",
+            "4. **First guide onto the boards.** Lay `wire_guide_1` on the boards' backs, its holes over the pad holes. Its short walls drop round the boards' four outer corners and along both sides at the joint, so the two boards sit square and end to end without lining them up by eye. Glue it at its corners: its pocket goes round the two battery joints and the leads stay under it. Cure.", "",
             i("g1_guide1", "wire_guide_1 glued on the boards"), "",
             f"5. **Wires {A[0]['no']} to {A[-1]['no']}.** Push one bent end of each through its hole, press the wire into its slot, and the other end through its hole: "
             "D0 to A0 ... D5 to SCL. Dot UV glue along each slot, clear of the holes, and cure.", "", i("g2_wires1", "W1 to W6 in wire_guide_1"), "",

@@ -165,7 +165,12 @@ def side_by_side(kind, exit_x=1.48):
                 [(sd - 4.0, -6.55, zl), (lx, -6.55, zl), (lx, -8.6, zf), (lx, py, zf), (-8.6, py, zf), (-6.0, py, zw), (px, py, zw)]
             wires.append({"name": name, "group": "battery", "pts": pts})
     extra = [(-11.4, -8.5, -8.6, -7.1)] if kind != "triangle" else []
-    return {"plate": {"outline": outline if kind == "triangle" else (-17.5, -26.7, 17.6, -8.3), "z0": z0, "z1": zb,
+    fences = []
+    if kind == "triangle":
+        bff, xiao = (-17.35, -3.24, 0.43, 17.46), (0.65, -3.37, 18.43, 17.59)
+        fences = [corner_fence(bff, R_BFF, zb, 1, -1, 0, 55, end=1.8, foot=0.45), corner_fence(xiao, R_XIAO, zb, -1, -1, 0, 55, end=3.0, foot=0.45),
+                  corner_fence(bff, R_BFF, zb, 1, 1, 0, 50, end=3.0, foot=0.7), corner_fence(xiao, R_XIAO, zb, -1, 1, 0, 55, end=3.0, foot=0.75)]
+    return {"fences": fences, "plate": {"outline": outline if kind == "triangle" else (-17.5, -26.7, 17.6, -8.3), "z0": z0, "z1": zb,
                       "r": 1.5, "extra": extra}, "wires": wires,
             "pockets": pockets, "bat_pads": bat_pads, "bat_pocket": pocket, "groove": groove, "zw": zw,
             "battery": battery, "floor_leads": kind != "triangle"}
@@ -256,10 +261,46 @@ S_PARTS = {
     "BFF 0805 part": (3.82, 5.07, 4.66, 6.66, 9.67),
     "microSD socket": (-5.85, 6.10, 8.09, 19.49, 10.12),
 }
+# --- locating walls: short walls on the wire guide round the boards' rounded corners, so the boards
+# drop into place on the guide instead of being lined up by eye. Measured clear of the case, lid,
+# battery and USB-C in each scene; the rectangles have no room (their case is 0.05 to 0.4 mm off the boards).
+FENCE_T, FENCE_C, FENCE_H = 0.6, 0.12, 1.0                    # thickness, clearance to the board, height over its underside
+R_XIAO, R_BFF = 1.90, 2.55                                    # the boards' corner radii (measured on the makers' models)
+
+
+def _arc_line(rect, R, sx, sy, a0, a1, off, end=0.0, side=0.0):
+    """Centre line `off` mm outside the outline of a board (rect x0, y0, x1, y1, corner radius R) round its
+    corner (sx, sy = +-1): arc a0..a1 degrees (0 faces along the end's normal, 90 the side's), with `end` mm
+    along the end before it (when a0 is 0) and `side` mm along the side after it (when a1 is 90)."""
+    x0, y0, x1, y1 = rect
+    cx, cy, ro = (x1 - R) if sx > 0 else (x0 + R), (y1 - R) if sy > 0 else (y0 + R), R + off
+    pts = [(cx - sx * end, cy + sy * ro)] if (end and a0 == 0) else []
+    for a in [math.radians(a0 + (a1 - a0) * k / 11) for k in range(12)]:
+        pts.append((cx + sx * ro * math.sin(a), cy + sy * ro * math.cos(a)))
+    if side and a1 == 90:
+        pts.append((cx + sx * ro, cy - sy * side))
+    return pts
+
+
+def corner_fence(rect, R, zb, sx, sy, a0, a1, end=0.0, side=0.0, foot=0.7):
+    """A wall round one corner and its footing into the plate (reaching `foot` mm in under the board)."""
+    w = _arc_line(rect, R, sx, sy, a0, a1, FENCE_C + FENCE_T / 2, end, side)
+    f = _arc_line(rect, R, sx, sy, a0, a1, (FENCE_C + FENCE_T - foot) / 2, end, side)
+    return {"wall": w, "foot": f, "foot_w": FENCE_T + FENCE_C + foot, "zb": zb}
+
+
+def side_fence(x, sx, y0, y1, zb, foot=0.3):
+    """A straight wall along a side at x (sx: which way is out), y0..y1."""
+    o = sx * (FENCE_C + FENCE_T / 2)
+    of = sx * (FENCE_C + FENCE_T - foot) / 2
+    return {"wall": [(x + o, y0), (x + o, y1)], "foot": [(x + of, y0), (x + of, y1)], "foot_w": FENCE_T + FENCE_C + foot, "zb": zb}
+
+
 XIAO_TOP, BFF_TOP = 8.35, 8.67
 
 
 Z_PAD_X = XIAO_TOP + 0.3                                    # a wire's end on a castellated pad's top (XIAO)
+S_XIAO, S_BFF = (-8.89, -21.30, 8.89, -0.35), (-8.89, -0.06, 8.89, 20.64)   # the boards' outlines (scene)
 S_OUTLINE = (-8.79, -21.2, 8.79, 20.54)                      # both boards' outline, 0.1 mm inside their edges
 # plated slots on the XIAO's back (the USB-C shell's legs and two more): flush in the model, but solder
 # leaves a small bump on a real board, so guide 1 has a 0.3 mm relief over each in its top face
@@ -310,6 +351,9 @@ def smooth_guides():
     holes = [(S_XR, S_YD[k]) for k in range(6)] + [(S_XL, S_YF[k]) for k in range(6)] \
         + [(S_XL, S_YD[j]) for j in range(1, 6)] + [(S_XR, S_YF[j]) for j in range(1, 6)]
     return {"zb": zb, "wires": wires, "holes": holes, "bat_pads": S_BAT, "bat_pocket": S_POCKET,
+            "fences": [corner_fence(S_XIAO, R_XIAO, zb, sx, -1, 35, 90, side=2.0, foot=0.2) for sx in (-1, 1)] +
+                      [corner_fence(S_BFF, R_BFF, zb, sx, 1, 35, 90, side=2.0, foot=0.2) for sx in (-1, 1)] +
+                      [side_fence(sx * 8.89, sx, -4.5, 4.0, zb, foot=0.2) for sx in (-1, 1)],
             "plates": {1: (6.45, 7.10), 2: (5.80, 6.45)}, "reliefs": S_RELIEFS, "outline": S_OUTLINE,
             "battery": {"pouch": (-10.1, 10.1, -13.05, 13.79, 0.8, 5.8), "protection board": (-10.1, 10.1, -16.71, -13.05, 0.8, 5.8)}}
 
