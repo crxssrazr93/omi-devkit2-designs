@@ -25,7 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATADIR = os.path.expanduser("~/.config/OrcaSlicer")
 OUT = os.path.join(ROOT, "print_check")
-DESIGNS = ["triangle", "triangle_tron", "circle", "circle_tron", "rectangle", "rectangle_502040", "circle_pod", "circle_tron_pod"]
+DESIGNS = ["triangle", "triangle_tron", "circle", "circle_tron", "rectangle", "rectangle_502040"]
 # key -> (label, machine preset, process preset, filament preset), all stock 0.4 mm nozzle profiles
 PRINTERS = {
     "a1": ("Bambu Lab A1", "Bambu Lab A1 0.4 nozzle", "0.20mm Standard @BBL A1", "Bambu PLA Basic @BBL A1"),

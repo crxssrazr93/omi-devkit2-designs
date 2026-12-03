@@ -267,8 +267,26 @@ def stage_inside():
         tag = "USB end" if "top" in ry else "far end"
         c.append(box(f"BFF rail ({tag})", ["bff_x1 - bff_x0 - 2 mm", "1 mm", h],
                      ["(bff_x0 + bff_x1)/2", ry, f"floor_t + {h}/2"], "join", B))
-        c.append(box(f"XIAO rail ({tag})", ["xiao_x1 - xiao_x0 - 6 mm", "1 mm", h],
-                     ["(xiao_x0 + xiao_x1)/2", ry, f"floor_t + {h}/2"], "join", B))
+        if tag == "USB end":
+            c.append(box(f"XIAO rail ({tag})", ["xiao_x1 - xiao_x0 - 6 mm", "1 mm", h],
+                         ["(xiao_x0 + xiao_x1)/2", ry, f"floor_t + {h}/2"], "join", B))
+        else:
+            # a gap from x -0.3 to 2.5 mm lets the battery leads into the wire guide under the XIAO
+            # (tools/wire_guide); the two pieces still carry the board's far end
+            for part, (a, b) in (("a", ("xiao_x0 + 3 mm", "-0.3 mm")), ("b", ("2.5 mm", "xiao_x1 - 3 mm"))):
+                c.append(box(f"XIAO rail ({tag}, {part})", [f"({b}) - ({a})", "1 mm", h],
+                             [f"(({a}) + ({b}))/2", ry, f"floor_t + {h}/2"], "join", B))
+    # grooves in the floor for the battery leads (tools/wire_guide/paths.py): down through the rail gap,
+    # under the wire guide and the other wires, to the pocket under the XIAO's BAT pads. Fixed to the
+    # boards (the same for both battery sizes); 0.25 mm of floor stays under them
+    gz0, gw = "0.25 mm", "0.8 mm"
+    for tag, gx, gy in (("BAT-", 1.7, -8.306), ("BAT+", 0.5, -10.211)):
+        c.append(box(f"Battery lead groove ({tag}, along)", [gw, f"{21.2 + gy + 0.4:.3f} mm", f"floor_t - {gz0} + 0.01 mm"],
+                     [f"{gx} mm", f"{(gy + 0.4 - 21.2) / 2:.3f} mm", f"({gz0} + floor_t + 0.01 mm)/2"], "cut", B))
+        c.append(box(f"Battery lead groove ({tag}, across)", [f"{gx + 2.0 + 0.4:.3f} mm", gw, f"floor_t - {gz0} + 0.01 mm"],
+                     [f"{(gx + 0.4 - 2.0) / 2:.3f} mm", f"{gy} mm", f"({gz0} + floor_t + 0.01 mm)/2"], "cut", B))
+        c.append(box(f"Battery lead groove ({tag}, bend)", ["1.6 mm", "1.6 mm", f"floor_t - {gz0} + 0.01 mm"],   # room for the bend
+                     [f"{gx - 0.4:.3f} mm", f"{gy - 0.4:.3f} mm", f"({gz0} + floor_t + 0.01 mm)/2"], "cut", B))
     c.append(box("Battery rib (lane side)", ["0.8 mm", "14 mm", "1 mm"],
                  ["bat_cx - 10.8 mm", "bat_cy + 6 mm", "floor_t + 0.5 mm"], "join", B))
     c.append(box("Battery rib (far end)", ["14 mm", "0.8 mm", "1 mm"],

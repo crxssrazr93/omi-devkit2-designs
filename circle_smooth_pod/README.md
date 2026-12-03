@@ -74,19 +74,19 @@ The circuit is the same as the circle's and the triangle's. The boards are joine
 | Not wired between the boards | XIAO 5V, XIAO D7, BFF RX, and the D6 / TX pair |
 | On the BFF | Short jumper from 5V to 3V, as in the triangle guide |
 
-* Use thin insulated wire (30 AWG) and lay it flat along the tops of the boards. Check each pad's label on the boards themselves before you solder: once the BFF lies face up beyond the XIAO, its pins are no longer directly opposite their partners, so some wires cross the board.
+* Two thin printed guides under the boards keep the wires in order, one layer each: `wire_guide_1` (0.65 mm) carries D0 to D5 against the boards' backs, `wire_guide_2` (0.65 mm) under it the other five and the battery leads, crossing under the first five. Together they fill the 1.3 mm between the boards and the battery. The jumper stays on top of the BFF. [BUILD.md](BUILD.md) is the build guide: the parts, the numbered cut list and the assembly step by step. Check each pad's label on the boards themselves before you solder.
 * Compare the table with `pics/circuit.jpg` in the Omi repo before soldering.
-* The battery wires run under the boards. There is 1 mm between the battery and the boards, so use 30 AWG (or thinner) battery wire and one layer of kapton tape.
+* The battery leads run in `wire_guide_2` along the USB-C end and come up through a pocket in `wire_guide_1` to the BAT pads. Put one layer of kapton tape on the battery under the guides.
 * The boards rest on two end ledges, and a shelf carries the microSD card from the BFF's socket to the slot in the wall.
 
 ## Button
 
 The lid flexes in a ring round its centre (the groove in the top plate is the hinge), as on the circle. With the boards end to end, the lid's centre is over the gap between the XIAO's far end and the BFF, not over the XIAO's shield as in the folded circle.
 
-* Glue the button at the centre of the board pair, across the gap.
-* Check the BFF first: in the board models it has a 3.4 mm tall part (7.7 by 5.2 mm) at the end next to the XIAO, in the middle of the board, exactly where the gap's centre is. If yours has it there, glue the button beside it instead, about 6 mm off centre on the side away from the mic (the renders show it there). That is still well inside the part of the lid that flexes (10.5 mm across from the centre).
-* The button then sits lower than on the shield. Before you close the lid, raise it on one or two layers of foam tape until it just touches the underside of the lid (press the lid on: you should feel the button click when you press the centre, and not before).
-* Solder one leg to the D4 to SDA wire and the other to the D5 to SCL wire, as in the original Step 3.
+* The button sits in `button_seat`, a small printed seat on the XIAO's shield: its lips hook over the shield's front, left and right edges, so it settles in one place, and a foot stands on the board. The seat holds the button centred across the pod, as near the lid's centre as the speaker connector (kept, top cut off) allows, at the height of the lid's underside, so it needs no foam or shims.
+* Its two leads run in grooves along the seat and drop into D4 and D5, as in the original Step 3.
+* A wing on the seat's left corner, over the BFF's left end, carries the speaker's two leads in two more grooves, from the speaker box in the lid to the cut connector's pins. It keeps clear of the XIAO's microphone and the lid's mic ring, and stands on two feet on bare BFF board.
+* Press the lid on: you should feel the button click when you press the centre, and not before.
 
 ## Printing
 
@@ -148,7 +148,7 @@ The pod is `solidcraft/circle_smooth_pod.sc`, written by `python3 tools/solidcra
 ## Files
 
 * `solidcraft/circle_smooth_pod.sc` is the pod's design and the source of its print files. Its build steps are in `solidcraft/build/`. `circle_smooth_pod_reactor.sc` and `circle_smooth_pod_tron.sc` are the same pod with the faceplate lids (steps in `build_reactor/` and `build_tron/`).
-* `export/` holds the print files: `base`, `lid_high_tolerance`, `lid_low_tolerance`, the faceplate lids and inlays (`lid_reactor_*`, `lid_tron_*`) and `speaker_back_cover` as STEP and STL, and `frame_watch` and `frame_pendant` as STL (the frames are meshes made from a distance field, so there is no STEP). `python3 tools/smooth_frame/export_smooth.py` writes them.
+* `export/` holds the print files: `base`, `lid_high_tolerance`, `lid_low_tolerance`, the faceplate lids and inlays (`lid_reactor_*`, `lid_tron_*`) and `speaker_back_cover` as STEP and STL, and `frame_watch` and `frame_pendant` as STL (the frames are meshes made from a distance field, so there is no STEP). `python3 tools/smooth_frame/export_smooth.py` writes them. `wire_guide_1`, `wire_guide_2` and `button_seat` (STL) are the wire guides and the button's seat, made by `tools/wire_guide/build.py`.
 * `renders/` holds the product renders, made in Blender with `tools/smooth_frame/render_pod.py`, and the previews of the stock pod (`contact_sheet.png`, `contact_sheet_angles.png`, `views/`, `angles/`); `renders/reactor/` and `renders/tron/` hold the same for the two faceplates. The previews are made by `python3 compare/previews.py all circle_smooth_pod circle_smooth_pod_reactor circle_smooth_pod_tron` (the electronics in them are the triangle's detailed models, laid out end to end).
 * `tools/smooth_frame/` makes and checks the frames:
   * `sdf_frame.py` builds a frame (`regen_frames.sh` builds both with the settings above);
@@ -164,8 +164,8 @@ The pod is `solidcraft/circle_smooth_pod.sc`, written by `python3 tools/solidcra
 ## Known risks
 
 * Not printed or assembled yet. Check the boards, battery and speaker in a printed base before you print the lid.
-* The 11 wires along the boards are longer than the circle's vertical links. Keep them flat and tidy so the lid closes, and check each one for continuity and for shorts to its neighbours.
-* The button height depends on your button; shim it as described above.
+* The 11 wires are longer than the circle's vertical links. The guides keep them in place; still check each one for continuity and for shorts to its neighbours.
+* The pedestal is sized for a 4 x 4 x 1.5 mm button; a taller button needs the pedestal's top sanded down.
 * The XIAO antenna lies next to the BFF and over the battery. Check Bluetooth range with the lid off first.
 * The latch's feel and strength are estimates from beam sums and published PETG data, not tests. Check the first print as described under Printing, and tune `BTN_RIN` and `BTN_STOP` if needed.
 * The print ties are small on purpose; if your printer fuses a slit shut beside a tie, cut it free with a craft knife.

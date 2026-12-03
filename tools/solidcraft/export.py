@@ -28,15 +28,11 @@ OWN = [("base", ["Base"], False), ("lid_high_tolerance", ["Lid"], False), ("lid_
 TRI = [("base", ["Base"], False), ("lid_high_tolerance", ["Lid (high tolerance)", "Mic insert"], False),
        ("lid_low_tolerance", ["Lid (low tolerance)", "Mic insert"], False), ("lid_inlay", [INLAY], False),
        ("speaker_seal", ["Speaker seal"], False)]
-POD = [("ring_pendant", ["Pendant ring"], False), ("ring_wrist", ["Wrist ring"], False),
-       ("ring_clip", ["Clip ring"], False), ("clip", ["Clip"], False)]
 DESIGNS = {
     "triangle": ("triangle/solidcraft/triangle.sc", TRI),
     "triangle_tron": ("triangle_tron/solidcraft/triangle_tron.sc", TRI),
     "circle": ("circle/solidcraft/circle.sc", OWN),
     "circle_tron": ("circle_tron/solidcraft/circle_tron.sc", OWN),
-    "circle_pod": ("circle_pod/solidcraft/circle_pod.sc", OWN + POD),
-    "circle_tron_pod": ("circle_tron_pod/solidcraft/circle_tron_pod.sc", OWN + POD),
     "rectangle": ("rectangle/solidcraft/rectangle.sc", OWN + [("sd_door", ["SD door"], False)]),
     "rectangle_502040": ("rectangle_502040/solidcraft/rectangle_502040.sc", OWN + [("sd_door", ["SD door"], False)]),
 }

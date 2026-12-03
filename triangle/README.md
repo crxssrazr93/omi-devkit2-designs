@@ -52,8 +52,12 @@ The wall with the USB-C notch runs at 30 degrees, so the XIAO sits turned to fac
 
 So the triangle lid already has a reset hole (press it with a SIM tool or paperclip), and no new hole is added. The XIAO model is included in the FreeCAD file as a reference. If your build shows the holes off, adjust `XIAO_E` and `XIAO_ANGLE` in the script.
 
+## Wiring
+
+A thin printed wire guide holds the board to board wires and the battery leads in round bottomed channels under the boards, so nothing crosses the bottom loose, and a printed seat drops in between the cut down PicoBlade connector and the XIAO's shield and centres the button under the lid. [BUILD.md](BUILD.md) is the build guide: the parts to print and buy, the numbered cut list, and the assembly step by step with pictures.
+
 ## Files
 
-* `export/base`, `lid_high_tolerance`, `lid_low_tolerance` (in Omi's print orientation), `lid_inlay` (dark second colour, same orientation as the lids), `speaker_seal` (unchanged). The base now carries the speaker grille.
+* `export/base`, `lid_high_tolerance`, `lid_low_tolerance` (in Omi's print orientation), `lid_inlay` (dark second colour, same orientation as the lids), `speaker_seal` (unchanged), `wire_guide` and `button_seat` (STL, see [BUILD.md](BUILD.md)). The base now carries the speaker grille.
 * `solidcraft/triangle.sc` is the design and the source of the print files (`python3 tools/solidcraft/export.py triangle` from the repo root rewrites `export/`). See [`solidcraft/README.md`](solidcraft/README.md) for what can be changed in it.
 * `omi_triangle_plus.py` is the FreeCAD script the design started from, kept for reference and no longer kept in step with the `.sc` design.

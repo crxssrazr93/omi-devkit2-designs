@@ -17,8 +17,6 @@
 | [`circle/`](circle) | Circle, arc reactor face | 43.5 x 50.0 x 15.5 |
 | [`circle_tron/`](circle_tron) | Circle, Tron Legacy face | 43.5 x 50.0 x 15.5 |
 | [`circle_smooth_pod/`](circle_smooth_pod) | Smooth pod (the current pod): a round pod with the boards end to end that twists into a watch frame (20 mm or NATO strap) or a pendant frame and is released with a button on the frame; three faces on the same pod: stock, arc reactor and Tron Legacy; print in PETG ([zip](https://github.com/crxssrazr93/omi-devkit2-designs/releases/latest/download/circle-smooth-pod.zip)) | pod 51.9 across, 13.7 thick; 64.2 x 64.2 in the watch frame |
-| [`circle_pod/`](circle_pod) | Circle pod, arc reactor face (legacy), twists into a pendant ring, a wrist ring or a ring with a spring clip; print the rings and clip in PETG ([zip](https://github.com/crxssrazr93/omi-devkit2-designs/releases/latest/download/circle-pod.zip)) | 48.7 x 55.2 x 15.5 on the pendant ring |
-| [`circle_tron_pod/`](circle_tron_pod) | The same pod with the Tron Legacy face (legacy) ([zip](https://github.com/crxssrazr93/omi-devkit2-designs/releases/latest/download/circle-tron-pod.zip)) | 48.7 x 55.2 x 15.5 on the pendant ring |
 | [`rectangle/`](rectangle) | Rectangle, spider web face, 502030 battery | 40.5 x 66.8 x 7.4 |
 | [`rectangle_502040/`](rectangle_502040) | Rectangle, spider web face, 502040 battery | 40.5 x 76.8 x 7.4 |
 
@@ -31,6 +29,10 @@ Zips are on the [releases page](https://github.com/crxssrazr93/omi-devkit2-desig
 ## Parts
 
 The same parts as Omi's Triangle v2 with memory (see [Omi's guide](https://github.com/BasedHardware/omi/tree/main/omi/hardware/triangle%20v2%20w%20memory) for the full list and links): Seeed XIAO nRF52840 Sense, Adafruit Audio BFF (5769), OWS-091630W50A-8 speaker, 502030 LiPo (502040 for the long rectangle), 4 x 4 x 1.5 mm button, 28 to 30 AWG solid core wire, a microSD card.
+
+## Wiring
+
+Each design folder has a `BUILD.md`, its build guide: the parts to print (with every printed part laid out), the bill of materials, the numbered cut list (every wire's length and how much to strip), and the assembly step by step with pictures. Printed wire guides keep the wires between the boards and the battery leads in channels.
 
 ## Printing
 

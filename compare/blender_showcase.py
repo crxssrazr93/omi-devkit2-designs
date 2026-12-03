@@ -25,7 +25,6 @@ import previews as pv  # noqa: E402
 OUT = os.path.join(pv.SCENES, "blender")
 SHOTS = ("1_closed", "2_open", "3_exploded", "4_exploded_line", "5_exploded_shell", "6_top", "8_wrist", "9_clip",
          "9_lineup")
-POD_DESIGNS = ("circle_pod", "circle_tron_pod")
 
 
 def roles(d):
@@ -65,7 +64,7 @@ def export(names):
                 done[key] = glb
             shots.append({"name": name, "label": label, "glb": key + ".glb", "camera": cam, "wide": wide,
                           "visible": sorted(n for n in role if n not in hidden),
-                          "inverted": d not in POD_DESIGNS})
+                          "inverted": True})
             if name == "9_lineup":                  # Blender sets each piece on the floor, adds a cord and a strap
                 own = pv.own_names(d)
                 shots[-1]["lineup"] = {"groups": pv.lineup_groups(d, own, pv.groups(d)[1]), "x": pv.LINEUP_X,

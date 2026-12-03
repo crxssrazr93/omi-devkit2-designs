@@ -56,16 +56,142 @@
  {
   "command": "solid.box",
   "params": {
-   "length": "xiao_x1 - xiao_x0 - 6 mm",
+   "length": "(-0.3 mm) - (xiao_x0 + 3 mm)",
    "width": "1 mm",
    "height": "(wire_gap - 0.3 mm)",
    "center": [
-    "(xiao_x0 + xiao_x1)/2",
+    "((xiao_x0 + 3 mm) + (-0.3 mm))/2",
     "board_bot_y + 0.6 mm",
     "floor_t + (wire_gap - 0.3 mm)/2"
    ],
    "operation": "join",
-   "name": "XIAO rail (far end)",
+   "name": "XIAO rail (far end, a)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "(xiao_x1 - 3 mm) - (2.5 mm)",
+   "width": "1 mm",
+   "height": "(wire_gap - 0.3 mm)",
+   "center": [
+    "((2.5 mm) + (xiao_x1 - 3 mm))/2",
+    "board_bot_y + 0.6 mm",
+    "floor_t + (wire_gap - 0.3 mm)/2"
+   ],
+   "operation": "join",
+   "name": "XIAO rail (far end, b)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.8 mm",
+   "width": "13.294 mm",
+   "height": "floor_t - 0.25 mm + 0.01 mm",
+   "center": [
+    "1.7 mm",
+    "-14.553 mm",
+    "(0.25 mm + floor_t + 0.01 mm)/2"
+   ],
+   "operation": "cut",
+   "name": "Battery lead groove (BAT-, along)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "4.100 mm",
+   "width": "0.8 mm",
+   "height": "floor_t - 0.25 mm + 0.01 mm",
+   "center": [
+    "0.050 mm",
+    "-8.306 mm",
+    "(0.25 mm + floor_t + 0.01 mm)/2"
+   ],
+   "operation": "cut",
+   "name": "Battery lead groove (BAT-, across)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "1.6 mm",
+   "width": "1.6 mm",
+   "height": "floor_t - 0.25 mm + 0.01 mm",
+   "center": [
+    "1.300 mm",
+    "-8.706 mm",
+    "(0.25 mm + floor_t + 0.01 mm)/2"
+   ],
+   "operation": "cut",
+   "name": "Battery lead groove (BAT-, bend)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.8 mm",
+   "width": "11.389 mm",
+   "height": "floor_t - 0.25 mm + 0.01 mm",
+   "center": [
+    "0.5 mm",
+    "-15.505 mm",
+    "(0.25 mm + floor_t + 0.01 mm)/2"
+   ],
+   "operation": "cut",
+   "name": "Battery lead groove (BAT+, along)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.900 mm",
+   "width": "0.8 mm",
+   "height": "floor_t - 0.25 mm + 0.01 mm",
+   "center": [
+    "-0.550 mm",
+    "-10.211 mm",
+    "(0.25 mm + floor_t + 0.01 mm)/2"
+   ],
+   "operation": "cut",
+   "name": "Battery lead groove (BAT+, across)",
+   "targets": [
+    "Base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "1.6 mm",
+   "width": "1.6 mm",
+   "height": "floor_t - 0.25 mm + 0.01 mm",
+   "center": [
+    "0.100 mm",
+    "-10.611 mm",
+    "(0.25 mm + floor_t + 0.01 mm)/2"
+   ],
+   "operation": "cut",
+   "name": "Battery lead groove (BAT+, bend)",
    "targets": [
     "Base"
    ]

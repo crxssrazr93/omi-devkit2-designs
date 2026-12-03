@@ -24,10 +24,14 @@ With a white case the lights are white on black. The inverted colours (black cas
 
 Print it like `../triangle`. On a multi colour printer (AMS, MMU), load the lid and `lid_inlay` together as one object and give the inlay the second filament; the inlay is the top 0.4 mm of the lid. On a single colour printer, see the two colour section of `../PRINTING.md` (one filament swap gives the pattern).
 
+## Wiring
+
+The same wire guide and button seat as the triangle's. [BUILD.md](BUILD.md) is the build guide.
+
 ## Files
 
 * `solidcraft/triangle_tron.sc` is the design and the source of the print files (`python3 tools/solidcraft/export.py triangle_tron` from the repo root rewrites `export/`).
-* `export/` holds the print files: `base`, `lid_high_tolerance`, `lid_low_tolerance`, `speaker_seal`, `lid_inlay` (STEP and STL, lids and inlay in Omi's print orientation). Only the lids and the inlay differ from `../triangle`.
+* `export/` holds the print files: `base`, `lid_high_tolerance`, `lid_low_tolerance`, `speaker_seal`, `lid_inlay` (STEP and STL, lids and inlay in Omi's print orientation), `wire_guide` and `button_seat` (STL). Only the lids and the inlay differ from `../triangle`.
 * `build.py` and `omi_triangle_tron.FCStd` are the FreeCAD script and model this version started from, kept for reference and no longer kept in step with the `.sc` design.
 
 The faceplate is drawn for this case from scratch, inspired by the disc's look; no geometry from other models is used.

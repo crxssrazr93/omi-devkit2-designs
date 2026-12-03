@@ -34,18 +34,22 @@ The triangle and the circle both put the battery under the boards, so their thic
 
 A spider web is cut into the lid top as grooves 0.6 mm wide and 0.4 mm deep. The button's flex ring is the hub: 16 spokes run out from it, and 9 rings of threads bow in towards the hub like a real web. Every line ends in another groove: a frame runs round the flat top, the mic and reset holes each have a ring, and the frame curves round the two LED holes (they sit too close to the edge for a ring of their own), so no line just stops. Change `WEB_SPOKES`, `WEB_RINGS` or `WEB_SAG` in `tools/solidcraft/rect_build.py` (the generator that writes `solidcraft/rectangle.sc`) to change the look, or `web_hole_r` in the design. To make it stand out, a separate black part, `lid_inlay`, fills the web grooves (frame, threads, spokes and hole rings). On a multi colour printer (AMS, MMU), load the lid and `lid_inlay` together as one object and give the inlay black filament; they are already in the same print orientation (top face down), so the inlay is just the first two layers. On a single colour printer, print the lid alone and fill the grooves with black paint or a paint marker. The button's flex ring is left open so the lid still flexes there.
 
+## Wiring
+
+A thin printed wire guide holds the board to board wires and the battery leads in round bottomed channels under the boards (it lies between the base's board rails and the boards rest on it), so nothing crosses the bottom loose. [BUILD.md](BUILD.md) has the cut list (every wire's cut length and how much to strip) and the assembly, step by step.
+
 ## Files
 
 * `solidcraft/rectangle.sc` is the design and the source of the print files. Change its parameters in [SolidCraft](https://github.com/tangency-labs/solidcraft), then run `python3 tools/solidcraft/export.py rectangle` from the repo root to rewrite `export/`. See [`solidcraft/README.md`](solidcraft/README.md) for the parameters.
 * `omi_rect.py` is the FreeCAD script the design started from, kept for reference and no longer kept in step with the `.sc` design.
-* `export/base`, `lid_high_tolerance`, `lid_low_tolerance`, `speaker_back_cover`, `sd_door`, `lid_inlay` (STEP and STL; lids and the inlay are flipped for printing; the door prints as it is, outside face on the bed).
+* `export/base`, `lid_high_tolerance`, `lid_low_tolerance`, `speaker_back_cover`, `sd_door`, `lid_inlay` (STEP and STL; lids and the inlay are flipped for printing; the door prints as it is, outside face on the bed), `wire_guide` (STL, prints as it is).
 
 ## Assembly differences from the triangle guide
 
 1. Cut the top off the PicoBlade connector (triangle Step 1). The lid is only 4.6 mm above the boards, as in the triangle.
-2. Use thin battery wire (30 AWG or thinner): it runs in the 1.0 mm gap under the XIAO.
+2. Wire the boards on the wire guide ([BUILD.md](BUILD.md)): it fills the 1.0 mm gap under the boards, and the battery leads come in through a gap in the far XIAO rail.
 3. Press the speaker face down onto its ledge, glue the seal plate on, glue the wire notch.
-4. Lay the boards on the two rails, USB-C in the notch. Put the battery in its column.
+4. Lay the guide between the rails and the boards on it, USB-C in the notch. Put the battery in its column.
 5. Snap the lid on (four bumps). To open, use the pry notch on the side.
 6. Slide the microSD door into its slot in the side wall, grip grooves outwards, until it clicks.
 
