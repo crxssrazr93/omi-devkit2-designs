@@ -252,7 +252,7 @@ def pod_assembly(design, data):
             "and solder them flat onto the tinned BAT pads, with both guides still loose on the leads. " + POLARITY +
             " From here on the board is live: keep the iron and loose ends away from the BAT pads.", "",
             i("g7_battery", "B+ and B- through both guides, on the BAT pads"), "",
-            "4. **First guide onto the boards.** Lay `wire_guide_1` on the boards' backs, its holes over the pad holes, and glue it at its corners. Cure.", "",
+            "4. **First guide onto the boards.** Lay `wire_guide_1` on the boards' backs, its holes over the pad holes, and glue it at its corners. Cure. Fold `wire_guide_2` back on the battery leads, like turning a page, so it is out of the way of the slots.", "",
             i("g1_guide1", "wire_guide_1 glued on the boards"), "",
             f"5. **Wires {A[0]['no']} to {A[-1]['no']}.** Push one bent end of each through its hole, press the wire into its slot, and the other end through its hole: "
             "D0 to A0 ... D5 to SCL. Dot UV glue along each slot, clear of the holes, and cure.", "", i("g2_wires1", "W1 to W6 in wire_guide_1"), "",
