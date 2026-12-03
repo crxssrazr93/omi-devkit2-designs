@@ -248,17 +248,17 @@ def pod_assembly(design, data):
             "1. **Prepare the BFF.** Cut the top off its speaker connector with flush cutters, level with the pins.", "", i("p1_bff", "The BFF"), "",
             "2. **Tin the battery pads.** Lay both boards face down, end to end (the XIAO's far end against the BFF). Clean the XIAO's two BAT pads, "
             "flux them and tin them.", "", i("g0_pads", "The two BAT pads"), "",
-            "3. **Battery leads through both guides.** Push **B+** and **B-** through their holes in `wire_guide_2`, then up through `wire_guide_1`'s pocket, "
-            "and solder them flat onto the tinned BAT pads, with both guides still loose on the leads. " + POLARITY +
-            " From here on the board is live: keep the iron and loose ends away from the BAT pads.", "",
-            i("g7_battery", "B+ and B- through both guides, on the BAT pads"), "",
-            "4. **First guide onto the boards.** Lay `wire_guide_1` on the boards' backs, its holes over the pad holes, and glue it at its corners. Cure. Fold `wire_guide_2` back on the battery leads, like turning a page, so it is out of the way of the slots.", "",
+            "3. **Battery leads.** Solder **B+** and **B-** flat onto the tinned BAT pads, no guides on yet. " + POLARITY +
+            " Bend each lead along the boards to the battery side edge, the way the picture shows, and tape both aside with kapton. "
+            "From here on the board is live: keep the iron and loose ends away from the BAT pads.", "",
+            i("g7_battery", "B+ and B- on the BAT pads, bent out to the battery edge"), "",
+            "4. **First guide onto the boards.** Lay `wire_guide_1` on the boards' backs, its holes over the pad holes, and glue it at its corners: its pocket goes round the two battery joints and the leads stay under it. Cure.", "",
             i("g1_guide1", "wire_guide_1 glued on the boards"), "",
             f"5. **Wires {A[0]['no']} to {A[-1]['no']}.** Push one bent end of each through its hole, press the wire into its slot, and the other end through its hole: "
             "D0 to A0 ... D5 to SCL. Dot UV glue along each slot, clear of the holes, and cure.", "", i("g2_wires1", "W1 to W6 in wire_guide_1"), "",
             f"6. **Solder them.** Turn the boards over, flux the pads and solder the twelve joints of {A[0]['no']} to {A[-1]['no']} from the top. Trim flush.", "",
             i("g3_solder1", "The twelve joints"), "",
-            f"7. **Second guide.** Turn them face down again. Slide `wire_guide_2` down the battery leads onto `wire_guide_1` and glue it there. "
+            f"7. **Second guide.** Turn them face down again. Untape the battery leads. Press `wire_guide_2` onto `wire_guide_1` so **B+** and **B-** drop into their slots (they are open slots, running out at the battery side edge), and glue it there. "
             f"Feed each of {B[0]['no']} to {B[-1]['no']} through its hole (they rise through `wire_guide_1`'s short slots), press it into its slot "
             "and the other end through its hole. Glue them and cure. Last, press **B+** and **B-** into their slots in `wire_guide_2` and glue them too.", "",
             i("g4_guide2", "W7 to W11, B+ and B- in wire_guide_2"), "",

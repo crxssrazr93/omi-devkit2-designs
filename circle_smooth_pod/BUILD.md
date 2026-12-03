@@ -118,11 +118,11 @@ The boards lie end to end, face down for most of the wiring. Every picture from 
 
    ![The two BAT pads](renders/build/s02_g0_pads.png)
 
-3. **Battery leads through both guides.** Push **B+** and **B-** through their holes in `wire_guide_2`, then up through `wire_guide_1`'s pocket, and solder them flat onto the tinned BAT pads, with both guides still loose on the leads. **Check the + and - marks beside the XIAO's two battery pads before you solder.** Red goes to **+**. A battery the wrong way round destroys the XIAO at once. From here on the board is live: keep the iron and loose ends away from the BAT pads.
+3. **Battery leads.** Solder **B+** and **B-** flat onto the tinned BAT pads, no guides on yet. **Check the + and - marks beside the XIAO's two battery pads before you solder.** Red goes to **+**. A battery the wrong way round destroys the XIAO at once. Bend each lead along the boards to the battery side edge, the way the picture shows, and tape both aside with kapton. From here on the board is live: keep the iron and loose ends away from the BAT pads.
 
-   ![B+ and B- through both guides, on the BAT pads](renders/build/s03_g7_battery.png)
+   ![B+ and B- on the BAT pads, bent out to the battery edge](renders/build/s03_g7_battery.png)
 
-4. **First guide onto the boards.** Lay `wire_guide_1` on the boards' backs, its holes over the pad holes, and glue it at its corners. Cure. Fold `wire_guide_2` back on the battery leads, like turning a page, so it is out of the way of the slots.
+4. **First guide onto the boards.** Lay `wire_guide_1` on the boards' backs, its holes over the pad holes, and glue it at its corners: its pocket goes round the two battery joints and the leads stay under it. Cure.
 
    ![wire_guide_1 glued on the boards](renders/build/s04_g1_guide1.png)
 
@@ -134,7 +134,7 @@ The boards lie end to end, face down for most of the wiring. Every picture from 
 
    ![The twelve joints](renders/build/s06_g3_solder1.png)
 
-7. **Second guide.** Turn them face down again. Slide `wire_guide_2` down the battery leads onto `wire_guide_1` and glue it there. Feed each of W7 to W11 through its hole (they rise through `wire_guide_1`'s short slots), press it into its slot and the other end through its hole. Glue them and cure. Last, press **B+** and **B-** into their slots in `wire_guide_2` and glue them too.
+7. **Second guide.** Turn them face down again. Untape the battery leads. Press `wire_guide_2` onto `wire_guide_1` so **B+** and **B-** drop into their slots (they are open slots, running out at the battery side edge), and glue it there. Feed each of W7 to W11 through its hole (they rise through `wire_guide_1`'s short slots), press it into its slot and the other end through its hole. Glue them and cure. Last, press **B+** and **B-** into their slots in `wire_guide_2` and glue them too.
 
    ![W7 to W11, B+ and B- in wire_guide_2](renders/build/s07_g4_guide2.png)
 
