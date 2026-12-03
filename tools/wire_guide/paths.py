@@ -170,13 +170,12 @@ def side_by_side(kind, exit_x=1.48):
         bff, xiao = (-17.35, -3.24, 0.43, 17.46), (0.65, -3.37, 18.43, 17.59)
         fences = [corner_fence(bff, R_BFF, zb, 1, -1, 0, 55, end=1.8, foot=0.45), corner_fence(xiao, R_XIAO, zb, -1, -1, 0, 55, end=3.0, foot=0.45),
                   corner_fence(bff, R_BFF, zb, 1, 1, 0, 50, end=3.0, foot=0.7), corner_fence(xiao, R_XIAO, zb, -1, 1, 0, 55, end=3.0, foot=0.75)]
-    else:                                   # the 502030 boards (scene); every corner, on the arc where the case falls away
+    else:                                   # the 502030 boards (scene); on the arc where the case falls away
         bff, xiao, t = (0.09, -27.83, 17.87, -7.13), (-17.79, -27.96, -0.01, -7.00), 0.5
-        fences = [corner_fence(bff, R_BFF, 1.80, -1, sy, 40, 55, foot=1.6, t=t) for sy in (-1, 1)] + \
-                 [corner_fence(bff, R_BFF, 1.80, 1, sy, 40, 60, foot=1.6, t=t) for sy in (-1, 1)] + \
-                 [corner_fence(xiao, R_XIAO, 1.55, -1, -1, 40, 55, foot=1.6, t=0.4), corner_fence(xiao, R_XIAO, 1.55, 1, -1, 40, 65, foot=1.6, t=t),
-                  corner_fence(xiao, R_XIAO, 1.55, -1, 1, 10, 55, foot=1.6, t=t)]
-        # (none at the XIAO's corner by the joint at its battery end: a battery lead runs down past it)
+        # the boards are bridged by now: the four outer corners hold them, the BFF's on the case's long side,
+        # the XIAO's on the other
+        fences = [corner_fence(bff, R_BFF, 1.80, 1, sy, 40, 60, foot=1.6, t=t) for sy in (-1, 1)] + \
+                 [corner_fence(xiao, R_XIAO, 1.55, -1, -1, 40, 55, foot=1.6, t=0.4), corner_fence(xiao, R_XIAO, 1.55, -1, 1, 10, 55, foot=1.6, t=t)]
     return {"fences": fences, "plate": {"outline": outline if kind == "triangle" else (-17.5, -26.7, 17.6, -8.3), "z0": z0, "z1": zb,
                       "r": 1.5, "extra": extra}, "wires": wires,
             "pockets": pockets, "bat_pads": bat_pads, "bat_pocket": pocket, "groove": groove, "zw": zw,

@@ -114,7 +114,7 @@ The leads leave the protection board at one corner. Turn the cell so that corner
 
    ![B+ and B- through the guide's pocket, on the BAT pads](renders/build/s05_s3_battery_leads.png)
 
-6. **Guide onto the boards.** Lower the guide onto the boards' backs so the ten bare ends go through their pad holes: the short walls at its corners drop round the boards' rounded corners and square it on them, no lining up by eye. Check that it lies flat all over (if a corner rises, a wire is out of its channel), then glue the guide to the boards at its corners and cure.
+6. **Guide onto the boards.** Lower the guide onto the boards' backs so the ten bare ends go through their pad holes: the short walls at its four outer corners drop round the boards' rounded corners and square it on them, no lining up by eye. Check that it lies flat all over (if a corner rises, a wire is out of its channel), then glue the guide to the boards at its corners and cure.
 
    ![The guide on the boards](renders/build/s06_s4_boards.png)
 
