@@ -20,10 +20,10 @@ Measure the actual battery before printing. 502040 cells vary by about 1 mm in l
 
 ## Wiring
 
-A thin printed wire guide holds the board to board wires and the battery leads in round bottomed channels under the boards (it lies between the base's board rails and the boards rest on it), so nothing crosses the bottom loose. [BUILD.md](BUILD.md) has the cut list (every wire's cut length and how much to strip) and the assembly, step by step.
+A thin printed wire guide holds the board to board wires and the battery leads in round bottomed channels under the boards (it lies between the base's board rails and the boards rest on it), so nothing crosses the bottom loose. A printed `button_seat` locates the button: it drops in between the BFF's microSD socket and the XIAO's shield, and lips over the shield's front and back edges hold it in one place, so the button sits right under the lid's flex ring; the button's leads run in its grooves and down to the D4 and D5 bridges. [BUILD.md](BUILD.md) has the cut list (every wire's cut length and how much to strip) and the assembly, step by step.
 
 ## Files
 
 * `solidcraft/rectangle_502040.sc` is the design and the source of the print files (`python3 tools/solidcraft/export.py rectangle_502040` from the repo root rewrites `export/`).
-* `export/` holds the print files: `base`, `lid_high_tolerance`, `lid_low_tolerance`, `speaker_back_cover`, `sd_door`, `lid_inlay` (black web inlay; STEP and STL, lids already turned top face down), `wire_guide` (STL).
+* `export/` holds the print files: `base`, `lid_high_tolerance`, `lid_low_tolerance`, `speaker_back_cover`, `sd_door`, `lid_inlay` (black web inlay; STEP and STL, lids already turned top face down), `wire_guide` and `button_seat` (STL).
 * `build.py` and `omi_rect_502040.FCStd` are the FreeCAD script and model this version started from, kept for reference and no longer kept in step with the `.sc` design.

@@ -219,18 +219,24 @@ def block_seat(seat, name):
     and two holes from the recess's ends down into the channel for the button's leads."""
     x0, x1 = seat["x"]
     y0, y1 = seat["y"]
-    G, org = grid((x0 - 0.3, y0 - 0.3, 8.3), (x1 + 0.3, y1 + 0.3, seat["top"] + 0.3))
+    T = seat["top"]
+    boxes = [(x0, x1, y0, y1)] + [p[:4] for p in seat["plates"]] + [l[:4] for l in seat["lips"]]
+    zlo = min(seat["rest"].values()) - 0.3
+    G, org = grid((min(b[0] for b in boxes) - 0.3, min(b[2] for b in boxes) - 0.3, zlo),
+                  (max(b[1] for b in boxes) + 0.3, max(b[3] for b in boxes) + 0.3, T + 0.3))
     bx, by = seat["button"]
-    xb, zb = seat["rest"]["bff"]
-    xx, zx = seat["rest"]["xiao"]
-    xm = (xb + xx) / 2
-    bottom = np.where(G[0] < xm, zb, zx)
-    body = np.maximum(box_sdf(G, x0, x1, y0, y1, 0, seat["top"]), bottom - G[2])
+    bottom = np.where(G[0] < seat["xj"], seat["rest"]["lo"], seat["rest"]["hi"])
+    body = np.maximum(box_sdf(G, x0, x1, y0, y1, -99, T), bottom - G[2])
+    for px0, px1, py0, py1, pz in seat["plates"]:          # over the shield and the connector
+        body = np.minimum(body, box_sdf(G, px0, px1, py0, py1, pz, T))
+    for lx0, lx1, ly0, ly1, lz in seat["lips"]:             # down the shield's front and back faces
+        body = np.minimum(body, box_sdf(G, lx0, lx1, ly0, ly1, lz, T))
     c0, c1, ct = seat["channel"]
-    cut = box_sdf(G, c0, c1, y0 - 1, y1 + 1, 0, ct)
+    cut = box_sdf(G, c0, c1, y0 - 1, y1 + 1, -99, ct)
     h = seat["half"] + 0.05
     cut = np.minimum(cut, box_sdf(G, bx - h, bx + h, by - h, by + h, seat["floor"], 99))
     cut = np.minimum(cut, pockets_sdf(G, seat["holes"], r=R_CH + 0.05))
+    cut = np.minimum(cut, channels_sdf(G, seat["wires"]))     # the leads' grooves from the legs to the holes
     return mesh_out(np.maximum(body, -cut), org, name)
 
 
@@ -420,6 +426,18 @@ def shift_y(lay, dy):
     lay["battery"] = {n: (a, b, c + dy, d + dy, e, f) for n, (a, b, c, d, e, f) in lay["battery"].items()}
 
 
+def shift_seat(seat, dy):
+    """The seat moved along y with the boards (rectangle_502040)."""
+    s = dict(seat)
+    s["button"] = (seat["button"][0], seat["button"][1] + dy)
+    s["y"] = (seat["y"][0] + dy, seat["y"][1] + dy)
+    s["holes"] = [(x, y + dy) for x, y in seat["holes"]]
+    s["plates"] = [(a, b, c + dy, d + dy, e) for a, b, c, d, e in seat["plates"]]
+    s["lips"] = [(a, b, c + dy, d + dy, e) for a, b, c, d, e in seat["lips"]]
+    s["wires"] = [{**w, "pts": [(x, y + dy, z) for x, y, z in w["pts"]]} for w in seat["wires"]]
+    return s
+
+
 def build(design):
     print(design)
     exp = os.path.join(ROOT, design, "export")
@@ -434,8 +452,10 @@ def build(design):
         if MESH[0]:
             flat_guide(lay, os.path.join(exp, "wire_guide.stl"))
         parts = {"guide": lay["wires"]}
-        if design.startswith("triangle"):
-            seat = P.tri_seat()
+        seat = P.bridge_seat("triangle" if design.startswith("triangle") else "rectangle")
+        if design == "rectangle_502040":
+            seat = shift_seat(seat, -5.0)
+        if True:
             dense_wires(seat["wires"])
             if MESH[0]:
                 block_seat(seat, os.path.join(exp, "button_seat.stl"))

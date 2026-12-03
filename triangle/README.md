@@ -54,7 +54,7 @@ So the triangle lid already has a reset hole (press it with a SIM tool or paperc
 
 ## Wiring
 
-A thin printed wire guide holds the board to board wires and the battery leads in round bottomed channels under the boards, so nothing crosses the bottom loose, and a printed seat drops in between the cut down PicoBlade connector and the XIAO's shield and centres the button under the lid. [BUILD.md](BUILD.md) is the build guide: the parts to print and buy, the numbered cut list, and the assembly step by step with pictures.
+A thin printed wire guide holds the board to board wires and the battery leads in round bottomed channels under the boards, so nothing crosses the bottom loose, and a printed seat drops in between the BFF's microSD socket and the XIAO's shield, hooks lips over the shield's front and back edges so it sits in one place only, and holds the button right under the lid's button panel (0.15 mm under the lid). [BUILD.md](BUILD.md) is the build guide: the parts to print and buy, the numbered cut list, and the assembly step by step with pictures.
 
 ## Files
 

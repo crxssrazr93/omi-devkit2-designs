@@ -10,8 +10,9 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHOW = os.path.join(HERE, "showcase")
 ROWS = [("triangle", "Triangle v2 plus, arc reactor"), ("triangle_tron", "Triangle v2 plus, Tron Ares"),
-        ("circle", "Circle, arc reactor"), ("circle_tron", "Circle, Tron Legacy"),
-        ("rectangle_502030", "Rectangle 502030, spider web"), ("rectangle_502040", "Rectangle 502040, spider web")]
+        ("rectangle_502030", "Rectangle 502030, spider web"), ("rectangle_502040", "Rectangle 502040, spider web"),
+        ("circle_smooth_pod", "Smooth pod, stock"), ("circle_smooth_pod_reactor", "Smooth pod, arc reactor"),
+        ("circle_smooth_pod_tron", "Smooth pod, Tron Legacy")]
 TW, TH, LABEL = 900, 675, 70
 
 
@@ -41,5 +42,7 @@ for i, (slug, title) in enumerate(rows):
             f = os.path.join(SHOW, sub, f"{slug}_{v}.png")
             if os.path.exists(f):
                 S.paste(Image.open(f).convert("RGB").resize((TW, TH), Image.LANCZOS), ((j * 3 + k) * TW, y + LABEL))
+            elif k == 1:                               # no render in this colourway (the pods come in the case colour only)
+                d.text(((j * 3 + k) * TW + 40, y + LABEL + TH // 2 - 20), "not rendered in this colourway", fill=(150, 150, 150), font=font(28))
 S.save(os.path.join(HERE, "faceplates.png"))
 print("faceplates.png written")

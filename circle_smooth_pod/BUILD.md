@@ -114,67 +114,75 @@ The boards lie end to end, face down for most of the wiring. Every picture from 
 
    ![The BFF](renders/build/s01_p1_bff.png)
 
-2. **First guide.** Lay both boards face down, end to end (the XIAO's far end against the BFF), and lay `wire_guide_1` on their backs. Line its holes up with the pad holes. The XIAO's two BAT pads stay open in its pocket.
+2. **Tin the battery pads.** Lay both boards face down, end to end (the XIAO's far end against the BFF). Clean the XIAO's two BAT pads, flux them and tin them.
 
-   ![wire_guide_1 on the boards](renders/build/s02_g1_guide1.png)
+   ![The two BAT pads](renders/build/s02_g0_pads.png)
 
-3. **Wires W1 to W6.** Push one bent end of each through its hole, press the wire into its slot, and the other end through its hole: D0 to A0 ... D5 to SCL. Dot UV glue along each slot, clear of the holes, and cure.
+3. **Battery leads through both guides.** Push **B+** and **B-** through their holes in `wire_guide_2`, then up through `wire_guide_1`'s pocket, and solder them flat onto the tinned BAT pads, with both guides still loose on the leads. **Check the + and - marks beside the XIAO's two battery pads before you solder.** Red goes to **+**. A battery the wrong way round destroys the XIAO at once. From here on the board is live: keep the iron and loose ends away from the BAT pads.
 
-   ![W1 to W6 in wire_guide_1](renders/build/s03_g2_wires1.png)
+   ![B+ and B- through both guides, on the BAT pads](renders/build/s03_g7_battery.png)
 
-4. **Solder them.** Turn the stack over (hold the guide against the boards) and solder the twelve joints of W1 to W6 from the top. Trim flush.
+4. **First guide onto the boards.** Lay `wire_guide_1` on the boards' backs, its holes over the pad holes, and glue it at its corners. Cure.
 
-   ![The twelve joints](renders/build/s04_g3_solder1.png)
+   ![wire_guide_1 glued on the boards](renders/build/s04_g1_guide1.png)
 
-5. **Battery leads.** Turn the stack face down again. Tin the two BAT pads in `wire_guide_1`'s pocket and solder **B+** and **B-** flat onto them. This has to come now: `wire_guide_2` covers the pocket. **Check the + and - marks beside the XIAO's two battery pads before you solder.** Red goes to **+**. A battery the wrong way round destroys the XIAO at once. From here on the board is live: keep the iron and any loose solder or wire ends away from the BAT pads and the battery's leads, and do not let the battery's bare tabs touch the boards.
+5. **Wires W1 to W6.** Push one bent end of each through its hole, press the wire into its slot, and the other end through its hole: D0 to A0 ... D5 to SCL. Dot UV glue along each slot, clear of the holes, and cure.
 
-   ![B+ and B- on the BAT pads, through the pocket](renders/build/s05_g7_battery.png)
+   ![W1 to W6 in wire_guide_1](renders/build/s05_g2_wires1.png)
 
-6. **Second guide.** Lay `wire_guide_2` on `wire_guide_1`, B+ and B- in their slots along the USB-C end. Feed each of W7 to W11 through its hole (they rise through `wire_guide_1`'s short slots), press it into its slot in `wire_guide_2`, and the other end through its hole. Glue and cure.
+6. **Solder them.** Turn the boards over, flux the pads and solder the twelve joints of W1 to W6 from the top. Trim flush.
 
-   ![W7 to W11, B+ and B- in wire_guide_2](renders/build/s06_g4_guide2.png)
+   ![The twelve joints](renders/build/s06_g3_solder1.png)
 
-7. **Solder them.** Turn it over and solder the ten joints of W7 to W11. Then solder **J1** on top of the BFF from its 5V pad to its 3V pad (its 3V end shares W8's joint). Trim flush.
+7. **Second guide.** Turn them face down again. Slide `wire_guide_2` down the battery leads onto `wire_guide_1` and glue it there. Feed each of W7 to W11 through its hole (they rise through `wire_guide_1`'s short slots), press it into its slot and the other end through its hole. Glue them and cure. Last, press **B+** and **B-** into their slots in `wire_guide_2` and glue them too.
 
-   ![The ten joints and the jumper](renders/build/s07_g5_solder2.png)
+   ![W7 to W11, B+ and B- in wire_guide_2](renders/build/s07_g4_guide2.png)
+
+8. **Solder them.** Turn it over, flux the pads and solder the ten joints of W7 to W11. Trim flush.
+
+   ![The ten joints](renders/build/s08_g5_solder2.png)
 
    The two guides then fill the 1.3 mm between the boards and the battery:
 
-   ![A section across both guides](renders/build/s07_g6_section.png)
+   ![A section across both guides](renders/build/s08_g6_section.png)
 
-8. **Button seat.** Press the seat onto the XIAO's shield: its lips hook over the shield's front, left and right edges and its foot stands on the board.
+9. **The jumper, J1.** Only now: solder **J1** on top of the BFF from its 5V pad to its 3V pad (its 3V end shares W8's joint). Flux first.
 
-   ![The seat on the shield](renders/build/s08_b1_seat.png)
+   ![J1 on the BFF](renders/build/s09_g8_jumper.png)
 
-9. **Button and its leads.** Off the board, solder **W12** to a leg on one side of the button and **W13** to a leg on the other (the switch joins its two sides). Lay the leads along the seat's two grooves and down into D4 and D5 (beside W5 and W6's ends), put a drop of UV glue in the recess, set the button in it actuator up, and cure.
+10. **Button seat.** Press the seat onto the XIAO's shield: its lips hook over the shield's front, left and right edges and its foot stands on the board.
 
-   ![The button and its leads in the seat](renders/build/s09_b2_button.png)
+   ![The seat on the shield](renders/build/s10_b1_seat.png)
 
-10. **Leads to the board.** Solder W12 into D4 and W13 into D5, and trim.
+11. **Button and its leads.** Off the board, solder **W12** to a leg on one side of the button and **W13** to a leg on the other (the switch joins its two sides). Lay the leads along the seat's two grooves and down into D4 and D5 (beside W5 and W6's ends), put a drop of UV glue in the recess, set the button in it actuator up, and cure.
 
-   ![The two joints](renders/build/s10_b3_solder.png)
+   ![The button and its leads in the seat](renders/build/s11_b2_button.png)
 
-11. **Speaker.** The leads run from the notch in the speaker box (under the lid) round the box's end, up beside the XIAO, and through the two grooves in the seat's wing over the BFF's left end: **S1** in the groove nearer the XIAO, **S2** in the other. From the wing they cross the cut connector and come down onto its pins from the far side: solder S1 to the pin nearer the amplifier chip and S2 to the other. Glue them in the grooves. The wing stays clear of the XIAO's microphone: keep glue off it. Clean the flux off with isopropyl alcohol.
+12. **Leads to the board.** Solder W12 into D4 and W13 into D5, and trim.
 
-   ![S1 and S2 on the connector's pins](renders/build/s11_c0_speaker_leads.png)
+   ![The two joints](renders/build/s12_b3_solder.png)
 
-12. **Test** over USB-C before you close anything.
+13. **Speaker.** The leads run from the notch in the speaker box (under the lid) round the box's end, up beside the XIAO, and through the two grooves in the seat's wing over the BFF's left end: **S1** in the groove nearer the XIAO, **S2** in the other. From the wing they cross the cut connector and come down onto its pins from the far side: solder S1 to the pin nearer the amplifier chip and S2 to the other. Glue them in the grooves. The wing stays clear of the XIAO's microphone: keep glue off it. Clean the flux off with isopropyl alcohol.
 
-13. **Speaker into its box.** The box hangs under the lid: turn the lid over and put the speaker in, its face toward the lid and its leads out through the notch in the box's side. A duct in the box carries the sound sideways to the grille in the base's wall.
+   ![S1 and S2 on the connector's pins](renders/build/s13_c0_speaker_leads.png)
 
-   ![The speaker going into the box under the lid](renders/build/s13_c1_speaker.png)
+14. **Test** over USB-C before you close anything.
 
-14. **Close the speaker:** glue `speaker_back_cover` over the speaker, round its edge, and seal the lead notch with a drop of glue. The box must be airtight for good sound.
+15. **Speaker into its box.** The box hangs under the lid: turn the lid over and put the speaker in, its face toward the lid and its leads out through the notch in the box's side. A duct in the box carries the sound sideways to the grille in the base's wall.
 
-   ![The speaker closed](renders/build/s14_c1b_cover.png)
+   ![The speaker going into the box under the lid](renders/build/s15_c1_speaker.png)
 
-15. **Into the base.** One layer of kapton on the battery, the battery under `wire_guide_2`, and lower the whole stack in, USB-C to its opening.
+16. **Close the speaker:** glue `speaker_back_cover` over the speaker, UV glue at its corners and round its edge, and seal the lead notch with a drop. Cure. The box must be airtight for good sound.
 
-   ![Into the base](renders/build/s15_c2_into_base.png)
+   ![The speaker closed](renders/build/s16_c1b_cover.png)
 
-16. **Lid.** Fold the lid over the base, speaker side down, and press it on until it clicks. Press its centre: the button should click then, and not before.
+17. **Into the base.** One layer of kapton on the battery, double sided tape under it, the battery under `wire_guide_2`, and lower the whole stack in, USB-C to its opening.
 
-   ![The lid going on](renders/build/s16_c3_lid.png)
+   ![Into the base](renders/build/s17_c2_into_base.png)
+
+18. **Lid.** Fold the lid over the base, speaker side down, and press it on until it clicks. Press its centre: the button should click then, and not before. For a permanent seal, glue the edge before you press it on and cure it with the UV torch.
+
+   ![The lid going on](renders/build/s18_c3_lid.png)
 
    ![Done: the speaker grille in the side wall](renders/build/c4_grille.png)
 

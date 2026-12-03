@@ -36,13 +36,13 @@ A spider web is cut into the lid top as grooves 0.6 mm wide and 0.4 mm deep. The
 
 ## Wiring
 
-A thin printed wire guide holds the board to board wires and the battery leads in round bottomed channels under the boards (it lies between the base's board rails and the boards rest on it), so nothing crosses the bottom loose. [BUILD.md](BUILD.md) has the cut list (every wire's cut length and how much to strip) and the assembly, step by step.
+A thin printed wire guide holds the board to board wires and the battery leads in round bottomed channels under the boards (it lies between the base's board rails and the boards rest on it), so nothing crosses the bottom loose. A printed `button_seat` locates the button: it drops in between the BFF's microSD socket and the XIAO's shield, and lips over the shield's front and back edges hold it in one place, so the button sits right under the lid's flex ring; the button's leads run in its grooves and down to the D4 and D5 bridges. [BUILD.md](BUILD.md) has the cut list (every wire's cut length and how much to strip) and the assembly, step by step.
 
 ## Files
 
 * `solidcraft/rectangle.sc` is the design and the source of the print files. Change its parameters in [SolidCraft](https://github.com/tangency-labs/solidcraft), then run `python3 tools/solidcraft/export.py rectangle` from the repo root to rewrite `export/`. See [`solidcraft/README.md`](solidcraft/README.md) for the parameters.
 * `omi_rect.py` is the FreeCAD script the design started from, kept for reference and no longer kept in step with the `.sc` design.
-* `export/base`, `lid_high_tolerance`, `lid_low_tolerance`, `speaker_back_cover`, `sd_door`, `lid_inlay` (STEP and STL; lids and the inlay are flipped for printing; the door prints as it is, outside face on the bed), `wire_guide` (STL, prints as it is).
+* `export/base`, `lid_high_tolerance`, `lid_low_tolerance`, `speaker_back_cover`, `sd_door`, `lid_inlay` (STEP and STL; lids and the inlay are flipped for printing; the door prints as it is, outside face on the bed), `wire_guide` (STL, prints as it is) and `button_seat` (STL, flat top on the plate).
 
 ## Assembly differences from the triangle guide
 

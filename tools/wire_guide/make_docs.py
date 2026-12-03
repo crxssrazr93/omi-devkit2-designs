@@ -86,8 +86,7 @@ def printing(design):
         if not tri:
             rows.append(("`sd_door`", "1", "case colour", "as exported, outside face down", "none"))
         rows.append(("`wire_guide`", "1", "any (light shows the wires)", "as exported, channels up", "none"))
-        if tri:
-            rows.append(("`button_seat`", "1", "any", "turned over, its flat top on the plate", "none"))
+        rows.append(("`button_seat`", "1", "any", "turned over, its flat top on the plate", "none"))
     out = ["## 2. Print the parts", "",
            "All the files are in `export/` (STL). Print everything in **PETG**" + (" (the frames' latch springs crack in PLA)" if pod else
            " (PLA is fine for a first fit test)") + ", on a textured PEI plate, with the preset from [`../print_settings`](../print_settings). "
@@ -96,7 +95,7 @@ def printing(design):
            img(design, "k1_printed", "Every printed part, laid out"), "",
            "* **The lid:** print `lid_high_tolerance` (0.10 mm fit) first. If it will not close without real force, print `lid_low_tolerance` (0.25 mm).",
            "* **Two colour face:** load the lid and its inlay together as one object with two parts, one filament each (section 7 of `../PRINTING.md`), or print the lid alone and paint the recess.",
-           "* **The wire guides" + (" and the seat" if (pod or tri) else "") + ":** 0.12 mm layers (Bambu Studio's **0.12 mm Fine**) so the channels and holes come out round. "
+           "* **The wire guides and the seat:** 0.12 mm layers (Bambu Studio's **0.12 mm Fine**) so the channels and holes come out round. "
            "Check each channel before wiring: a wire should press in and sit just below the top face; if one is tight, run a wire end along it once.",
            ]
     if pod:
@@ -182,47 +181,58 @@ def flat_assembly(design, data):
     rect = not tri
     long_ = [w for w in data["guide"] if w["kind"] == "holes"]
     nos = f"{long_[0]['no']} to {long_[-1]['no']}"
+    seat = data["seat"]
+    a, b = seat[0], seat[1]
+    cover = "`speaker_seal`" if tri else "`speaker_back_cover`"
+    socket = "microSD socket"
     s = ["## 5. Assembly", "",
-         "1. **Prepare the BFF.** Cut the top off the PicoBlade connector with flush cutters, level with its pins; the lid only clears what is left. "
-         "Solder **J1** on top of the BFF from its 5V hole to its 3V hole (it bridges over G, insulated).", "", i("s0_bff", "The BFF: connector top off, J1 on top"), "",
+         "1. **Prepare the BFF.** Cut the top off the PicoBlade connector with flush cutters, level with its pins; the lid only clears what is left.", "",
+         i("s0_bff", "The BFF with the connector top cut off"), "",
          "2. **Join the boards.** Lay both boards face up, side by side, edges touching, and solder the six edge pairs into bridges: D0 to A0 ... D5 to SCL. "
          "Keep the bridges flat underneath; they sit over the groove down the middle of the guide.", "", i("s1_bridges", "The six bridges along the joint"), "",
-         "3. **Battery leads.** Turn the boards face down. Tin the two BAT pads, then solder **B+** and **B-** flat onto them. " + POLARITY, "",
-         i("s6_battery_pads", "B+ and B- on the XIAO's back"), "",
-         f"4. **Wires into the guide.** Lay the guide {'in the base' if rect else 'on the bench'}, channels up. Press {nos} into their channels, GND nearest the USB-C end; "
+         "3. **Tin the battery pads.** Turn the boards face down. Clean the two BAT pads, put flux on them and tin them.", "",
+         i("s6_battery_pads", "The two BAT pads on the XIAO's back"), "",
+         f"4. **Wires into the guide.** Lay the guide on the bench, channels up. Press {nos} into their channels, GND nearest the USB-C end; "
          "the bent ends stand up in the round pockets. Dot UV glue every 8 to 10 mm along each channel, clear of the pockets, and cure.", "",
          i("s2_wires", f"{nos} in the guide"), "",
-         "5. **Battery and its leads.** " + ("Put the battery in its column beside the boards' end; lead B+ and B- through the gap in the far XIAO rail, over the tab, into their lanes."
-                                             if rect else "Put one layer of kapton on the battery and the guide on it. Lead B+ and B- from the battery's corner along its side and into their lanes under the pads.") +
-         " Press them in; do not pull them tight round the bends.", "", i("s3_battery_leads", "B+ and B- in their lanes"), "",
-         "6. **Lower the boards** onto the guide, face up, so the ten bare ends come up through their pad holes. Check that the boards lie flat all over; "
-         "if a corner rises, a wire is out of its channel.", "", i("s4_boards", "The boards on the guide"), "",
-         "7. **Solder the ten joints from the top** (2 to 3 s each) and trim flush. Glue B+ and B- in their lanes.", "",
-         i("s5_solder", "The ten joints"), "", i("s7_section", "A section through one joint"), ""]
-    n = 8
-    if tri:
-        seat = data["seat"]
-        a, b = seat[0], seat[1]
-        s += [f"{n}. **Button leads.** Solder **{a['no']}** onto the D4 bridge and **{b['no']}** onto the D5 bridge, from above, standing straight up.", "",
-              i("t1_button_leads", f"{a['no']} and {b['no']} on the bridges"), "",
-              f"{n + 1}. **Button seat.** Thread {a['no']} and {b['no']} up through the seat's two holes and lower it between the cut connector and the XIAO's shield. "
-              "It drops in snug and rests on both boards; the channel underneath clears the bridges.", "", i("t2_seat", "The seat between the connector and the shield"), "",
-              f"{n + 2}. **Button.** Put a drop of UV glue in the recess, set the button in it actuator up, square, and cure. Solder {a['no']} to a leg on one side and "
-              f"{b['no']} to a leg on the other (the switch joins its two sides), and trim.", "", i("t3_button", "The button in its seat"), ""]
-        n += 3
-    s += [f"{n}. **Speaker.** Solder **S1** to the cut connector's pin nearer the amplifier chip and **S2** to the other pin. "
-          "Then clean all the flux off with isopropyl alcohol (gently near the mic hole).", "", i("c0_speaker_leads", "S1 and S2 on the connector's pins"), "",
-          f"{n + 1}. **Test** over USB-C before you close anything: the board should start, the light show, the button respond and the speaker play.", "",
-          f"{n + 2}. **Speaker into the base,** face down " + ("on its ledge" if tri else "in its pocket") + ".", "", i("c1_speaker", "The speaker in the base"), "",
-          f"{n + 3}. **Close the speaker** with " + ("`speaker_seal`" if tri else "`speaker_back_cover`") + ": glue it round its edge and seal the wire notch with a drop of glue.", "",
-          i("c1b_cover", "The speaker closed"), "",
-          f"{n + 4}. **Boards into the base.** Lower the battery, guide and boards in together, USB-C into its notch; the speaker leads lie along the BFF.", "",
-          i("c2_into_base", "Into the base"), "",
-          f"{n + 5}. **Lid.** Line it up with the USB-C notch and press until the four bumps click. To open it, use the pry notch on the side.", "",
-          i("c3_lid", "The lid going on"), ""]
+         "5. **Battery leads through the guide.** Hold the guide over the boards' backs, channels toward the boards. Push **B+** and **B-** up through "
+         "the guide's pocket and solder them flat onto the tinned BAT pads. " + POLARITY + " Then press each lead into its channel in the guide "
+         "and glue it there, so the guide stays put when it goes on the boards. From here on the board is live: keep the iron and loose ends away "
+         "from the BAT pads, and do not let the battery's bare tabs touch the boards.", "",
+         i("s3_battery_leads", "B+ and B- through the guide's pocket, on the BAT pads"), "",
+         "6. **Guide onto the boards.** Lower the guide onto the boards' backs so the ten bare ends go through their pad holes. Check that it lies flat "
+         "all over (if a corner rises, a wire is out of its channel), then glue the guide to the boards at its corners and cure.", "",
+         i("s4_boards", "The guide on the boards"), "",
+         "7. **Solder from the top.** Turn the boards face up. Put flux on the ten pads, solder the ten joints (2 to 3 s each) and trim flush.", "",
+         i("s5_solder", "The ten joints"), "", i("s7_section", "A section through one joint"), "",
+         "8. **The jumper, J1.** Only now, with the ten joints done: solder **J1** on top of the BFF from its 5V hole to its 3V hole "
+         "(it bridges over G, insulated). Flux the pads first.", "", i("s8_jumper", "J1 on the BFF"), "",
+         f"9. **Button and its leads.** Off the board, solder **{a['no']}** to a leg on one side of the button and **{b['no']}** to a leg on the other "
+         "(the switch joins its two sides). Feed both leads down through the seat's two holes, put a drop of UV glue in the recess, "
+         "set the button in it actuator up, square, and cure.", "", i("t1_button", "The button glued in its seat, leads through the holes"), "",
+         f"10. **Leads to D4 and D5.** Hold the seat just above its place and solder {a['no']} onto the **D4** bridge and {b['no']} onto the **D5** bridge, "
+         "flux first, and trim.", "", i("t2_solder", "The two leads on the bridges"), "",
+         f"11. **Seat down.** Lower the seat into place: its block drops between the {socket} and the XIAO's shield, and its plate hooks a lip over "
+         "the shield's front edge and one over its back edge, so it sits in one place only, with the button right under the lid's button. "
+         "Press it flush to the board and put a dot of UV glue at its corners. Cure.", "", i("t3_seat", "The seat located on the shield"), "",
+         "12. **Speaker leads.** Solder **S1** to the cut connector's pin nearer the amplifier chip and **S2** to the other pin. "
+         + ("Angle them toward the shield, glue them to the board with UV glue, run them down beside the button over the seat, "
+            "and glue them again at the board's edge by the end of the shield, so they are tucked in neatly. "
+            if tri else
+            "Run them along the board toward the speaker's end, glue them down with UV glue over the microSD socket and again at the board's edge. ")
+         + "Then clean all the flux off with isopropyl alcohol (gently near the mic hole).", "", i("c0_speaker_leads", "S1 and S2, glued down"), "",
+         "13. **Test** over USB-C before you close anything: the board should start, the light show, the button respond and the speaker play.", "",
+         "14. **Speaker into the base,** face down " + ("on its ledge" if tri else "in its pocket") + ". Run a thin bead of glue round the edge of its "
+         + ("ledge" if tri else "pocket") + " first, and keep the leads toward the boards' end.", "", i("c1_speaker", "The speaker in the base"), "",
+         f"15. **Close the speaker** with {cover}: seat it over the speaker, put UV glue on its corners and round its edge, seal the wire notch "
+         "with a drop, and cure. The box must be airtight for good sound.", "", i("c1b_cover", "The speaker closed"), "",
+         "16. **Into the base.** Put double sided tape on the battery's underside. Lower the battery, guide and boards in together, USB-C into its notch, "
+         "and press the battery down onto the base.", "", i("c2_into_base", "Into the base"), "",
+         "17. **Lid.** Line it up with the USB-C notch and press until it snaps in. For a permanent seal, run glue round its edge before you snap it shut "
+         "and cure it with the UV torch once it is closed. Without glue, the pry notch on the side opens it.", "", i("c3_lid", "The lid going on"), ""]
     if rect:
-        s += [f"{n + 6}. **microSD.** Push the card into the BFF's socket through the slot, then slide `sd_door` in, grip grooves out, until it clicks.", "",
-              i("c3b_sd_door", "The microSD door"), ""]
+        s += ["18. **microSD.** Push the card into the BFF's socket through the slot, then slide `sd_door` in from underneath, grip grooves out, until it clicks.", "",
+              i("c3b_sd_door", "The microSD door, from below"), ""]
     s += [i("c4_done", "Finished").strip(), ""]
     return s
 
@@ -236,44 +246,50 @@ def pod_assembly(design, data):
             "The boards lie end to end, face down for most of the wiring. Every picture from below shows them that way: "
             "it is what you see on the bench with the boards turned over.", "",
             "1. **Prepare the BFF.** Cut the top off its speaker connector with flush cutters, level with the pins.", "", i("p1_bff", "The BFF"), "",
-            "2. **First guide.** Lay both boards face down, end to end (the XIAO's far end against the BFF), and lay `wire_guide_1` on their backs. "
-            "Line its holes up with the pad holes. The XIAO's two BAT pads stay open in its pocket.", "",
-            i("g1_guide1", "wire_guide_1 on the boards"), "",
-            f"3. **Wires {A[0]['no']} to {A[-1]['no']}.** Push one bent end of each through its hole, press the wire into its slot, and the other end through its hole: "
+            "2. **Tin the battery pads.** Lay both boards face down, end to end (the XIAO's far end against the BFF). Clean the XIAO's two BAT pads, "
+            "flux them and tin them.", "", i("g0_pads", "The two BAT pads"), "",
+            "3. **Battery leads through both guides.** Push **B+** and **B-** through their holes in `wire_guide_2`, then up through `wire_guide_1`'s pocket, "
+            "and solder them flat onto the tinned BAT pads, with both guides still loose on the leads. " + POLARITY +
+            " From here on the board is live: keep the iron and loose ends away from the BAT pads.", "",
+            i("g7_battery", "B+ and B- through both guides, on the BAT pads"), "",
+            "4. **First guide onto the boards.** Lay `wire_guide_1` on the boards' backs, its holes over the pad holes, and glue it at its corners. Cure.", "",
+            i("g1_guide1", "wire_guide_1 glued on the boards"), "",
+            f"5. **Wires {A[0]['no']} to {A[-1]['no']}.** Push one bent end of each through its hole, press the wire into its slot, and the other end through its hole: "
             "D0 to A0 ... D5 to SCL. Dot UV glue along each slot, clear of the holes, and cure.", "", i("g2_wires1", "W1 to W6 in wire_guide_1"), "",
-            f"4. **Solder them.** Turn the stack over (hold the guide against the boards) and solder the twelve joints of {A[0]['no']} to {A[-1]['no']} from the top. Trim flush.", "",
+            f"6. **Solder them.** Turn the boards over, flux the pads and solder the twelve joints of {A[0]['no']} to {A[-1]['no']} from the top. Trim flush.", "",
             i("g3_solder1", "The twelve joints"), "",
-            "5. **Battery leads.** Turn the stack face down again. Tin the two BAT pads in `wire_guide_1`'s pocket and solder **B+** and **B-** flat onto them. "
-            "This has to come now: `wire_guide_2` covers the pocket. " + POLARITY + " From here on the board is live: keep the iron and any loose "
-            "solder or wire ends away from the BAT pads and the battery's leads, and do not let the battery's bare tabs touch the boards.", "",
-            i("g7_battery", "B+ and B- on the BAT pads, through the pocket"), "",
-            f"6. **Second guide.** Lay `wire_guide_2` on `wire_guide_1`, B+ and B- in their slots along the USB-C end. Feed each of {B[0]['no']} to {B[-1]['no']} "
-            "through its hole (they rise through `wire_guide_1`'s short slots), press it into its slot in `wire_guide_2`, and the other end through its hole. Glue and cure.", "",
+            f"7. **Second guide.** Turn them face down again. Slide `wire_guide_2` down the battery leads onto `wire_guide_1` and glue it there. "
+            f"Feed each of {B[0]['no']} to {B[-1]['no']} through its hole (they rise through `wire_guide_1`'s short slots), press it into its slot "
+            "and the other end through its hole. Glue them and cure. Last, press **B+** and **B-** into their slots in `wire_guide_2` and glue them too.", "",
             i("g4_guide2", "W7 to W11, B+ and B- in wire_guide_2"), "",
-            f"7. **Solder them.** Turn it over and solder the ten joints of {B[0]['no']} to {B[-1]['no']}. Then solder **J1** on top of the BFF from its 5V pad to its 3V pad "
-            "(its 3V end shares W8's joint). Trim flush.", "", i("g5_solder2", "The ten joints and the jumper"), "",
+            f"8. **Solder them.** Turn it over, flux the pads and solder the ten joints of {B[0]['no']} to {B[-1]['no']}. Trim flush.", "",
+            i("g5_solder2", "The ten joints"), "",
             "   The two guides then fill the 1.3 mm between the boards and the battery:", "", i("g6_section", "A section across both guides"), "",
-            "8. **Button seat.** Press the seat onto the XIAO's shield: its lips hook over the shield's front, left and right edges and its foot stands on the board.", "",
+            "9. **The jumper, J1.** Only now: solder **J1** on top of the BFF from its 5V pad to its 3V pad (its 3V end shares W8's joint). Flux first.", "",
+            i("g8_jumper", "J1 on the BFF"), "",
+            "10. **Button seat.** Press the seat onto the XIAO's shield: its lips hook over the shield's front, left and right edges and its foot stands on the board.", "",
             i("b1_seat", "The seat on the shield"), "",
-            f"9. **Button and its leads.** Off the board, solder **{seat[0]['no']}** to a leg on one side of the button and **{seat[1]['no']}** to a leg on the other "
+            f"11. **Button and its leads.** Off the board, solder **{seat[0]['no']}** to a leg on one side of the button and **{seat[1]['no']}** to a leg on the other "
             "(the switch joins its two sides). Lay the leads along the seat's two grooves and down into D4 and D5 (beside W5 and W6's ends), "
             "put a drop of UV glue in the recess, set the button in it actuator up, and cure.", "", i("b2_button", "The button and its leads in the seat"), "",
-            f"10. **Leads to the board.** Solder {seat[0]['no']} into D4 and {seat[1]['no']} into D5, and trim.", "",
+            f"12. **Leads to the board.** Solder {seat[0]['no']} into D4 and {seat[1]['no']} into D5, and trim.", "",
             i("b3_solder", "The two joints"), "",
-            "11. **Speaker.** The leads run from the notch in the speaker box (under the lid) round the box's end, up beside the XIAO, "
+            "13. **Speaker.** The leads run from the notch in the speaker box (under the lid) round the box's end, up beside the XIAO, "
             "and through the two grooves in the seat's wing over the BFF's left end: **S1** in the groove nearer the XIAO, **S2** in the other. "
             "From the wing they cross the cut connector and come down onto its pins from the far side: solder S1 to the pin nearer the amplifier chip "
             "and S2 to the other. Glue them in the grooves. The wing stays clear of the XIAO's microphone: keep glue off it. "
             "Clean the flux off with isopropyl alcohol.", "", i("c0_speaker_leads", "S1 and S2 on the connector's pins"), "",
-            "12. **Test** over USB-C before you close anything.", "",
-            "13. **Speaker into its box.** The box hangs under the lid: turn the lid over and put the speaker in, its face toward the lid "
+            "14. **Test** over USB-C before you close anything.", "",
+            "15. **Speaker into its box.** The box hangs under the lid: turn the lid over and put the speaker in, its face toward the lid "
             "and its leads out through the notch in the box's side. A duct in the box carries the sound sideways to the grille in the base's wall.", "",
             i("c1_speaker", "The speaker going into the box under the lid"), "",
-            "14. **Close the speaker:** glue `speaker_back_cover` over the speaker, round its edge, and seal the lead notch with a drop of glue. The box must be airtight for good sound.", "",
+            "16. **Close the speaker:** glue `speaker_back_cover` over the speaker, UV glue at its corners and round its edge, and seal the lead notch with a drop. "
+            "Cure. The box must be airtight for good sound.", "",
             i("c1b_cover", "The speaker closed"), "",
-            "15. **Into the base.** One layer of kapton on the battery, the battery under `wire_guide_2`, and lower the whole stack in, USB-C to its opening.", "",
+            "17. **Into the base.** One layer of kapton on the battery, double sided tape under it, the battery under `wire_guide_2`, and lower the whole stack in, USB-C to its opening.", "",
             i("c2_into_base", "Into the base"), "",
-            "16. **Lid.** Fold the lid over the base, speaker side down, and press it on until it clicks. Press its centre: the button should click then, and not before.", "",
+            "18. **Lid.** Fold the lid over the base, speaker side down, and press it on until it clicks. Press its centre: the button should click then, and not before. "
+            "For a permanent seal, glue the edge before you press it on and cure it with the UV torch.", "",
             i("c3_lid", "The lid going on"), "", i("c4_grille", "Done: the speaker grille in the side wall"), ""]
 
 

@@ -171,26 +171,69 @@ def side_by_side(kind, exit_x=1.48):
             "battery": battery, "floor_leads": kind != "triangle"}
 
 
+def bridge_seat(kind):
+    """The button seat of the side by side builds. The button sits between the BFF's cut down PicoBlade
+    connector and the XIAO's shield, and the seat is located by both: a block drops in between their two
+    faces (0.12 mm clear of each) and rests on both boards, and a plate over the shield's top hooks a lip
+    down its front and its back face (0.12 mm clear), so it can only go in one place. A channel under the
+    block clears the solder bridges along the joint. The button's two leads leave its legs in grooves in
+    the seat's top and go down two holes into that channel, to the D4 and D5 bridges (the switch joins
+    its two sides).
+
+    triangle: lid underside flat at 12.40 over the button. The button is lifted 0.4 mm (floor 10.75), so
+    its actuator stops 0.15 mm under the lid and the plate (0.4 mm) clears both ledge tops.
+    rectangle: lid underside 6.40, actuator 6.30, so the button stays on the shield (z 4.80) where it
+    is; the seat is a collar round it whose block carries the part of the button past the shield's edge."""
+    if kind == "triangle":
+        xj, xc, xs = 0.543, -2.61, 3.24                 # the joint, the connector's face, the shield's face
+        shield_y, shield_top = (0.05, 10.65), 10.6
+        conn_top = 10.37
+        rest = {"lo": 8.92, "hi": 8.6}                  # board tops: x below the joint (BFF), above it (XIAO)
+        button, floor, lift = (-0.01, 2.13), 10.75, 0.4
+        top = floor + 0.3
+        ys = [14.666 - 2.54 * k for k in range(7)]
+        yd4, yd5 = ys[4], ys[5]                         # 4.506, 1.966
+        zc = 9.0
+        y = (-0.95, 5.15)
+        legs = {"D4": (1.2, button[1] + 2.0), "D5": (-1.2, button[1] - 2.0)}
+        holes = {"D4": (xj, 4.6), "D5": (xj, -0.3)}
+        plate_x = (xs - 0.12, xs + 2.2)                 # over the shield's left edge
+        over_conn = (xc - 1.0, xc + 0.12)               # and a ledge over the connector's top
+    else:
+        xj, xc, xs = 0.04, 3.13, -2.60                  # here the connector is at +x and the shield at -x
+        shield_y, shield_top = (-21.02, -10.42), 4.80
+        conn_top = 4.82
+        rest = {"lo": 2.8, "hi": 3.37}                  # XIAO below the joint, BFF above it
+        button, floor, lift = (-3.5, -16.01), 4.80, 0.0
+        top = 5.40
+        ys = [-10.37 - (14.666 - 2.54 * k) for k in range(7)]
+        yd4, yd5 = ys[4], ys[5]                         # -14.876, -12.336
+        zc = 3.45
+        y = (-19.1, -11.7)
+        legs = {"D5": (button[0] + 1.2, button[1] + 2.0), "D4": (button[0] - 1.2, button[1] - 2.0)}
+        holes = {"D5": (xj, -13.5), "D4": (xj, -18.6)}
+        plate_x = (button[0] - 3.1, xs + 0.12)          # over the shield round the button
+        over_conn = (xc - 0.12, xc + 1.0)
+    x = tuple(sorted((xc + 0.12 * (1 if xc < xs else -1), xs - 0.12 * (1 if xc < xs else -1))))
+    zt = floor + 0.27                                   # a lead's centre where it leaves the button's leg
+    lead_y = {"D4": yd4, "D5": yd5}
+    wires = []
+    for to in ("D4", "D5"):
+        (lx, ly), (hx, hy) = legs[to], holes[to]
+        wires.append({"name": f"button to {to}", "from": "button", "to": to, "group": "button",
+                      "pts": [(lx, ly, zt), (hx, hy, zt), (hx, hy, zc), (xj, lead_y[to], zc)]})
+    y0, y1 = shield_y
+    plates = [(plate_x[0], plate_x[1], y0 - 0.6, y1 + 0.6, shield_top + 0.05),
+              (over_conn[0], over_conn[1], y[0], y[1], conn_top + 0.05)]
+    lips = [(plate_x[0], plate_x[1], y0 - 0.6, y0 - 0.12, shield_top - 0.8),
+            (plate_x[0], plate_x[1], y1 + 0.12, y1 + 0.6, shield_top - 0.8)]
+    return {"kind": kind, "button": button, "half": 2.0, "floor": floor, "top": top, "lift": lift,
+            "x": x, "y": y, "xj": xj, "rest": rest, "channel": (xj - 0.9, xj + 0.9, max(rest.values()) + 0.45),
+            "holes": list(holes.values()), "plates": plates, "lips": lips, "wires": wires}
+
+
 def tri_seat():
-    """The triangle's button seat. The button sits over the boards' joint (x -2.01..1.99, y 0.13..4.13 in the
-    model, its body's underside at z 10.35), between the BFF's cut down PicoBlade connector (face at x -2.61,
-    top 10.37) and the XIAO's shield (face at x 3.24, top 10.6). Neither top leaves room for a lip, so the
-    seat is a block that drops in between those two faces (0.12 mm clear of each) and rests on both boards
-    (BFF top 8.92, XIAO top 8.6), with a recess the button sits in, its floor where the button sits now. A
-    channel under it clears the solder bridges along the joint. The button's two leads go down holes at
-    the recess's ends into that channel, to the D4 and D5 bridges (the switch joins its two sides)."""
-    xj = 0.543                                       # the joint (the bridges)
-    yd4, yd5 = 14.666 - 2.54 * 4, 14.666 - 2.54 * 5  # 4.506, 1.966
-    zc = 9.0                                         # a lead's centre in the channel, on the bridge
-    zt = 10.62                                       # a lead's centre where it leaves the button's side
-    wires = [{"name": "button to D4", "from": "button", "to": "D4", "group": "button",
-              "pts": [(1.2, 4.13, zt), (xj, 4.6, zt), (xj, 4.6, zc), (xj, yd4, zc)]},
-             {"name": "button to D5", "from": "button", "to": "D5", "group": "button",
-              "pts": [(-1.2, 0.13, zt), (xj, -0.3, zt), (xj, -0.3, zc), (xj, yd5, zc)]}]
-    return {"button": (-0.01, 2.13), "half": 2.0, "floor": 10.35, "top": 10.65,
-            "x": (-2.61 + 0.12, 3.24 - 0.12), "y": (-0.95, 5.15),
-            "rest": {"bff": (0.43, 8.92), "xiao": (0.65, 8.6)}, "channel": (xj - 0.9, xj + 0.9, 9.35),
-            "holes": [(xj, 4.6), (xj, -0.3)], "wires": wires}
+    return bridge_seat("triangle")
 
 
 # ----------------------------------------------------------------------------- smooth pod
