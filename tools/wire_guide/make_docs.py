@@ -201,7 +201,8 @@ def flat_assembly(design, data):
          "from the BAT pads, and do not let the battery's bare tabs touch the boards.", "",
          i("s3_battery_leads", "B+ and B- through the guide's pocket, on the BAT pads"), "",
          "6. **Guide onto the boards.** Lower the guide onto the boards' backs so the ten bare ends go through their pad holes"
-         + (": the four short walls at its ends drop round the corners where the boards meet and square it on them, no lining up by eye. " if tri else ". ")
+         + (": the four short walls at its ends drop round the corners where the boards meet and square it on them, no lining up by eye. " if tri else
+            ": the short walls at its corners drop round the boards' rounded corners and square it on them, no lining up by eye. ")
          + "Check that it lies flat "
          "all over (if a corner rises, a wire is out of its channel), then glue the guide to the boards at its corners and cure.", "",
          i("s4_boards", "The guide on the boards"), "",

@@ -170,6 +170,13 @@ def side_by_side(kind, exit_x=1.48):
         bff, xiao = (-17.35, -3.24, 0.43, 17.46), (0.65, -3.37, 18.43, 17.59)
         fences = [corner_fence(bff, R_BFF, zb, 1, -1, 0, 55, end=1.8, foot=0.45), corner_fence(xiao, R_XIAO, zb, -1, -1, 0, 55, end=3.0, foot=0.45),
                   corner_fence(bff, R_BFF, zb, 1, 1, 0, 50, end=3.0, foot=0.7), corner_fence(xiao, R_XIAO, zb, -1, 1, 0, 55, end=3.0, foot=0.75)]
+    else:                                   # the 502030 boards (scene); every corner, on the arc where the case falls away
+        bff, xiao, t = (0.09, -27.83, 17.87, -7.13), (-17.79, -27.96, -0.01, -7.00), 0.5
+        fences = [corner_fence(bff, R_BFF, 1.80, -1, sy, 40, 55, foot=1.6, t=t) for sy in (-1, 1)] + \
+                 [corner_fence(bff, R_BFF, 1.80, 1, sy, 40, 60, foot=1.6, t=t) for sy in (-1, 1)] + \
+                 [corner_fence(xiao, R_XIAO, 1.55, -1, -1, 40, 55, foot=1.6, t=0.4), corner_fence(xiao, R_XIAO, 1.55, 1, -1, 40, 65, foot=1.6, t=t),
+                  corner_fence(xiao, R_XIAO, 1.55, -1, 1, 10, 55, foot=1.6, t=t)]
+        # (none at the XIAO's corner by the joint at its battery end: a battery lead runs down past it)
     return {"fences": fences, "plate": {"outline": outline if kind == "triangle" else (-17.5, -26.7, 17.6, -8.3), "z0": z0, "z1": zb,
                       "r": 1.5, "extra": extra}, "wires": wires,
             "pockets": pockets, "bat_pads": bat_pads, "bat_pocket": pocket, "groove": groove, "zw": zw,
@@ -263,7 +270,8 @@ S_PARTS = {
 }
 # --- locating walls: short walls on the wire guide round the boards' rounded corners, so the boards
 # drop into place on the guide instead of being lined up by eye. Measured clear of the case, lid,
-# battery and USB-C in each scene; the rectangles have no room (their case is 0.05 to 0.4 mm off the boards).
+# battery and USB-C in each scene. The rectangles' case is 0.05 to 0.4 mm off the boards' straight edges, so
+# theirs are thinner walls on the stretch of each corner arc where it falls away (about 40 to 60 degrees).
 FENCE_T, FENCE_C, FENCE_H = 0.6, 0.12, 1.0                    # thickness, clearance to the board, height over its underside
 R_XIAO, R_BFF = 1.90, 2.55                                    # the boards' corner radii (measured on the makers' models)
 
@@ -282,18 +290,18 @@ def _arc_line(rect, R, sx, sy, a0, a1, off, end=0.0, side=0.0):
     return pts
 
 
-def corner_fence(rect, R, zb, sx, sy, a0, a1, end=0.0, side=0.0, foot=0.7):
-    """A wall round one corner and its footing into the plate (reaching `foot` mm in under the board)."""
-    w = _arc_line(rect, R, sx, sy, a0, a1, FENCE_C + FENCE_T / 2, end, side)
-    f = _arc_line(rect, R, sx, sy, a0, a1, (FENCE_C + FENCE_T - foot) / 2, end, side)
-    return {"wall": w, "foot": f, "foot_w": FENCE_T + FENCE_C + foot, "zb": zb}
+def corner_fence(rect, R, zb, sx, sy, a0, a1, end=0.0, side=0.0, foot=0.7, t=FENCE_T):
+    """A wall `t` thick round one corner and its footing into the plate (reaching `foot` mm in under the board)."""
+    w = _arc_line(rect, R, sx, sy, a0, a1, FENCE_C + t / 2, end, side)
+    f = _arc_line(rect, R, sx, sy, a0, a1, (FENCE_C + t - foot) / 2, end, side)
+    return {"wall": w, "foot": f, "foot_w": t + FENCE_C + foot, "zb": zb, "t": t}
 
 
 def side_fence(x, sx, y0, y1, zb, foot=0.3):
     """A straight wall along a side at x (sx: which way is out), y0..y1."""
     o = sx * (FENCE_C + FENCE_T / 2)
     of = sx * (FENCE_C + FENCE_T - foot) / 2
-    return {"wall": [(x + o, y0), (x + o, y1)], "foot": [(x + of, y0), (x + of, y1)], "foot_w": FENCE_T + FENCE_C + foot, "zb": zb}
+    return {"wall": [(x + o, y0), (x + o, y1)], "foot": [(x + of, y0), (x + of, y1)], "foot_w": FENCE_T + FENCE_C + foot, "zb": zb, "t": FENCE_T}
 
 
 XIAO_TOP, BFF_TOP = 8.35, 8.67

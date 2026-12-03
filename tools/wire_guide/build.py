@@ -120,7 +120,7 @@ def fences_sdf(G, fences, z0, z1):
     q = np.stack([G[0][:, :, 0].ravel(), G[1][:, :, 0].ravel()], axis=1)
     d = np.full(G[0].shape, 1e9)
     for f in fences:
-        for key, half, za, zc in (("wall", P.FENCE_T / 2, z1 - 0.05, f["zb"] + P.FENCE_H), ("foot", f["foot_w"] / 2, z0, z1)):
+        for key, half, za, zc in (("wall", f["t"] / 2, z1 - 0.05, f["zb"] + P.FENCE_H), ("foot", f["foot_w"] / 2, z0, z1)):
             line = np.array(f[key], float)
             pts = np.concatenate([np.linspace(a, b, max(2, int(np.hypot(*(b - a)) / 0.03))) for a, b in zip(line[:-1], line[1:])])
             r, _ = cKDTree(pts).query(q)
@@ -135,25 +135,28 @@ def fence_extent(fences, lo, hi):
         return lo, hi
     xy = np.array([p for f in fences for p in f["wall"] + f["foot"]])
     top = max(f["zb"] for f in fences) + P.FENCE_H
-    m = P.FENCE_T + 0.6
+    m = max(f["foot_w"] for f in fences) + 0.6
     return ((min(lo[0], xy[:, 0].min() - m), min(lo[1], xy[:, 1].min() - m), lo[2]),
             (max(hi[0], xy[:, 0].max() + m), max(hi[1], xy[:, 1].max() + m), max(hi[2], top + 0.3)))
 
 
-def check_fences(design, fences, wires, holes):
-    """The walls clear every wire's channel and every pad hole's pocket."""
+def check_fences(design, fences, wires, holes, z1):
+    """The walls clear every wire's channel and every pad hole's pocket: the footings (in the plate, up to z1)
+    the wires at the plate's level, the walls the wires up to just over their tops."""
     if not fences:
         return
     W = np.concatenate([w["dense"] for w in wires])
     for i, f in enumerate(fences):
-        for key, half in (("wall", P.FENCE_T / 2), ("foot", f["foot_w"] / 2)):
+        for key, half in (("wall", f["t"] / 2), ("foot", f["foot_w"] / 2)):
             line = np.array(f[key], float)
             pts = np.concatenate([np.linspace(a, b, 40) for a, b in zip(line[:-1], line[1:])])
             t = cKDTree(pts)
             r, _ = t.query(W[:, :2])
             near = (r < half + R_CH + 0.1)
             if key == "wall":
-                near &= W[:, 2] > f["zb"] - 0.6           # a wire passing under the wall's top, not below the plate
+                near &= (W[:, 2] > z1 - R_CH - 0.1) & (W[:, 2] < f["zb"] + P.FENCE_H + R_CH + 0.1)
+            else:
+                near &= W[:, 2] < z1 + R_CH + 0.1
             if near.any():
                 FAIL.append(f"{design}: wall {i} {key} meets a wire at {W[near][0].round(2).tolist()}")
             if holes:
@@ -478,6 +481,9 @@ def shift_y(lay, dy):
     gx, gy0, gy1 = lay["groove"]
     lay["groove"] = (gx, gy0 + dy, gy1 + dy)
     lay["battery"] = {n: (a, b, c + dy, d + dy, e, f) for n, (a, b, c, d, e, f) in lay["battery"].items()}
+    for fe in lay.get("fences", []):
+        fe["wall"] = [(x, y + dy) for x, y in fe["wall"]]
+        fe["foot"] = [(x, y + dy) for x, y in fe["foot"]]
 
 
 def shift_seat(seat, dy):
@@ -503,7 +509,7 @@ def build(design):
         dense_wires(lay["wires"])
         check(design, lay["wires"])
         check_case(design, lay["wires"], lay["battery"])
-        check_fences(design, lay.get("fences", []), lay["wires"], lay["pockets"])
+        check_fences(design, lay.get("fences", []), lay["wires"], lay["pockets"], lay["plate"]["z1"])
         if MESH[0]:
             flat_guide(lay, os.path.join(exp, "wire_guide.stl"))
         parts = {"guide": lay["wires"]}
@@ -522,7 +528,7 @@ def build(design):
         dense_wires(lay["wires"])
         check(design, lay["wires"])
         check_case(design, lay["wires"], lay["battery"])
-        check_fences(design, lay["fences"], [w for w in lay["wires"] if w["guide"] == 1], lay["holes"])
+        check_fences(design, lay["fences"], [w for w in lay["wires"] if w["guide"] == 1], lay["holes"], lay["plates"][1][1])
         seat = P.smooth_seat()
         for w in seat["wires"] + seat["speaker"]:
             w["drop"] = True
